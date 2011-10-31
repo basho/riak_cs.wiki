@@ -6,3 +6,4 @@ should be changed to:
 
     {storage_backend, riak_kv_eleveldb_backend}
 
+More eleveldb tuning options can be found [here](http://wiki.basho.com/LevelDB.html).
