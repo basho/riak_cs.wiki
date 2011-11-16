@@ -35,9 +35,23 @@ If there are any metadata objects that are not marked as deleted, order them by 
 
 3. Perform GC on any metadata objects that "lost" in the most recently updated ordering. QUESTION: How do we make sure there is only a singleton(ish) GC for any given UUID?
 
+### Deletes
+
+1. Retrieve the object at `{Bucket, Key}`, if it is a normal object, delete it as usual. If it is a metadata object, proceed to step 2.
+
+2. Perform sibling resolution. Mark all remaining metadata docs (which will have different UUIDS) as deleted. We can do this because we are last-write-wins. If another process is in the middle of uploading a large file and then another one issues delete, tough luck. Launch processes to begin GC of each of the versions (w/ UUID) of the object.
+
+### GC
+
+1. If it's not already, mark the metadata document as deleted. Begin launching processes to delete the individual blocks, as they are deleted, add to a set called `blocks_deleted` (or remove items from `blocks_written`?). Conflict resolution of metadata docs should be straightforward.
+
+2. When the metadata doc has been marked as deleted and there are no remaining blocks to be deleted, the metadata doc itself can be deleted.
+
 ## Questions
 
 * What should the block size be?
+* We currently only have plans to launch GC on DELETE/GET/PUT. Do we need to occasionally scan the cluster for 
+cases where there was a crash during GC and the object hasn't been touched since (no GET or PUT)?
 
 ## Longer-Term Ideas
 
