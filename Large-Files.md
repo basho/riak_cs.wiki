@@ -24,6 +24,10 @@ This page will document our ideas and questions for large-file support.
 
 4. Webmachine will begin reading in chunks of the PUT request, which a coordinator will write to Riak and update the manifest object accordingly when each (or perhaps in batches) chunk has been written. If the coordinator process dies, the request fails.
 
+### Reads
+
+1. Retrieve the object at `{Bucket, Key`}. Inspect the object to determine if it is a "normal" object, or a metadata/manifest doc.
+
 ## Questions
 
 * What should the block size be?
