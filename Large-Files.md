@@ -17,7 +17,9 @@ time created
 time finished # if complete
 blocks remaining # a set of the blocks to-be-written to Riak
 ```
-to the same `{Bucket, Key}` that the object would
+
+The object will be written to the same `{Bucket, Key}` that the object would. It is expected that there will be siblings occasionally created a this key. Sometimes the siblings will share a UUID and be merged (via a deterministic algo) and sometimes they will have different UUIDs. Depending on the circumstance, we may purposely keep siblings with different UUIDs around (ex. while doing GC on an old version of an object). Reads will be done with the most recent "completed" manifest object.
+
 ## Questions
 
 * What should the block size be?
