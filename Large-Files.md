@@ -60,3 +60,4 @@ cases where there was a crash during GC and the object hasn't been touched since
 * larger block size
 * multiple-disk support
 * dedup!
+* How do we avoid storing 9 copies with `N=3` and 3 DCs?
