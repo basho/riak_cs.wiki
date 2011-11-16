@@ -11,7 +11,7 @@ This page will document our ideas and questions for large-file support.
 3. Create a metadata/manifest object. This object will have several fields, and be updated as the file is chunked up and written to Riak. The fields are (tentatively):
 
     ```
-    schema-version # useful for things like migrating block size
+    schema-version # useful for things like changing block size
     uuid
     bucket
     key
