@@ -28,7 +28,7 @@ This page will document our ideas and questions for large-file support.
 
 ### Reads
 
-1. Retrieve the object at `{Bucket, Key`}. Inspect the object to determine if it is a "normal" object, or a metadata/manifest doc. If this object is "norma", return it, otherwise proceed to step 2.
+1. Retrieve the object at `{Bucket, Key`}. Inspect the object to determine if it is a "normal" object, or a metadata/manifest doc. If this object is "normal", return it, otherwise proceed to step 2.
 
 2. There might be metadata/manifest siblings. If so, resolve all of the groups of siblings with the same UUID.
 If there are any metadata objects that are not marked as deleted, order them by date-created (or maybe date-finished) and choose the most recent one. If all of the manifest objects are marked as deleted, return 404. Calculate the chunks the be requested with the `Content-Length`, block size and UUID. Begin requesting chunks and stream them back to the user as they are returned (in order). Perhaps we have a limit on allowing no more than `N` outstanding chunk requests. For example, when the request comes in we parallelize and start fetching the first five chunks. Somewhere down the line, we don't hear back from chunk 42 in a timely manner, we don't want to have sent requests out for chunks 43-288.
