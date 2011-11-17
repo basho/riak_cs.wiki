@@ -63,6 +63,7 @@ If there are any metadata objects that are not marked as deleted, order them by 
 * We currently only have plans to launch GC on DELETE/GET/PUT. Do we need to occasionally scan the cluster for 
 cases where there was a crash during GC and the object hasn't been touched since (no GET or PUT)?
 * What kind of concurrency can we use to store and retrieve the chunks?
+* What are the N/R/W etc. params for metadata and chunks?
 
 ## Longer-Term Ideas
 
