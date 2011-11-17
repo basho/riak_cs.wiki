@@ -56,6 +56,7 @@ If there are any metadata objects that are not marked as deleted, order them by 
     * cons
         * manifest file needs to store hashes, instead of individual block names being generated like range(0 - (content-length / block-size))
 * Should/can we be doing any compression?
+    * can we speed things up by opting out of compression for certain MIME types?
 * We currently only have plans to launch GC on DELETE/GET/PUT. Do we need to occasionally scan the cluster for 
 cases where there was a crash during GC and the object hasn't been touched since (no GET or PUT)?
 
