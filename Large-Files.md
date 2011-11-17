@@ -64,6 +64,7 @@ If there are any metadata objects that are not marked as deleted, order them by 
 cases where there was a crash during GC and the object hasn't been touched since (no GET or PUT)?
 * What kind of concurrency can we use to store and retrieve the chunks?
 * What are the N/R/W etc. params for metadata and chunks?
+* What sort of checksumming (if any) do we need?
 
 ## Longer-Term Ideas
 
