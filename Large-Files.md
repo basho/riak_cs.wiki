@@ -50,6 +50,11 @@ If there are any metadata objects that are not marked as deleted, order them by 
 ## Questions
 
 * What should the block size be?
+* What are the pro/cons of CAS?
+    * pros
+        * intelligent caching (w/ Andy's filename stripping idea)
+    * cons
+        * manifest file needs to store hashes, instead of individual block names being generated like range(0 - (content-length / block-size))
 * Should/can we be doing any compression?
 * We currently only have plans to launch GC on DELETE/GET/PUT. Do we need to occasionally scan the cluster for 
 cases where there was a crash during GC and the object hasn't been touched since (no GET or PUT)?
