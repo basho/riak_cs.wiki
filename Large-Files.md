@@ -69,6 +69,7 @@ cases where there was a crash during GC and the object hasn't been touched since
     * riak object must be deserialized "at once"
     * we pass full riak objects into erlang mailboxes, not streamed
     * ?
+* should we be recommending any particular file system?
 
 ## Longer-Term Ideas
 
