@@ -66,3 +66,4 @@ cases where there was a crash during GC and the object hasn't been touched since
 * multiple-disk support
 * dedup!
 * How do we avoid storing 9 copies with `N=3` and 3 DCs?
+* Consider Brewer's idea: distinguish between storage nodes and "data-serving" cache nodes so they can be scaled separately
