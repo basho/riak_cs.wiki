@@ -67,6 +67,8 @@ cases where there was a crash during GC and the object hasn't been touched since
 ## Longer-Term Ideas
 
 * Rack awareness
+    * in terms of storing data on *multiple* racks
+    * in terms of retrieving chunks from the same rack when possible
 * larger block size
 * multiple-disk support
 * dedup!
