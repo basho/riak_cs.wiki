@@ -16,6 +16,7 @@ This page will document our ideas and questions for large-file support.
     bucket
     key
     content-length
+    content-md5 # for vtag, maybe otherwise useful too
     time created
     time finished # if complete
     blocks remaining # a set of the blocks to-be-written to Riak
