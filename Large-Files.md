@@ -28,6 +28,8 @@ This page will document our ideas and questions for large-file support.
 
 ### Reads
 
+Question: How do byte-range requests work?
+
 1. Retrieve the object at `{Bucket, Key`}. Inspect the object to determine if it is a "normal" object, or a metadata/manifest doc. If this object is "normal", return it, otherwise proceed to step 2.
 
 2. There might be metadata/manifest siblings. If so, resolve all of the groups of siblings with the same UUID.
