@@ -23,11 +23,10 @@ The workflow is always:
     been marked as deleted and is still around after
     N seconds, where N is some configurable time. This
     also means that when manifests are marked as deleted,
-    a delete timestamp is written as well.
-
-    Note that there are two scenarios that can happen
-    when two actors have the same view of a deleted manifest.
-    Both are OK.
+    a delete timestamp is written as well. Note that there
+    are two scenarios that can happen when two actors
+    have the same view of a deleted manifest. Both are
+    OK.
 
         1. Both actors decide that the manifest is old
         enough to be pruned. There are no issues here
