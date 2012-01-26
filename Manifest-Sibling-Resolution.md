@@ -39,6 +39,24 @@ The workflow is always:
         simply delete it again when our clock says it's
         time for it to be deleted.
 
-4. spawn any procs based on info in manifests (ie. deletes)
+4. spawn any procs based on info in manifests (ie. cleanup after
+delete procs that crashed)
+
+    1. Sometimes a deletion process will die, and we want to
+    start the delete over again later once we realize this has
+    happened. When we're performing a delete, the first thing
+    we do is write to the manifest taking out a "lease" on
+    deleting the manifest. We check-in occasionaly (every couple
+    seconds) to show that we're still alive and deleting.
+    So when we are examining the dict of manifests after doing
+    a read and resolve, we might find that a deletion process
+    has taken out the lease but hasn't checked in after N seconds.
+    When this happens, we'll launch a deletion process ourselves
+    and take out a new lease (maybe leases are a list?). There is
+    a scenario here when two or more actors can decide to perform a
+    delete. This isn't ideal from a resource point of view, but since
+    deleting blocks is idempotent, it doesn't matter from a correctness
+    point of view.
+
 5. add new information (that was stored in-memory)
 6. write back to Riak
