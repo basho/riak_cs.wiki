@@ -5,7 +5,7 @@
  * Create a user using the same name and verify the user credentials are different.
 
 * ### S3 Compliance
-  * Run the `prototype_parity.py` test. The file will first need to be edited to replace the default credentials with the credentials for the test user that was created.
+  * Run the [`prototype_parity.py`](https://github.com/basho/riak_moss/blob/master/test/prototype_parity.py) test. The file can be found in the `test` subdirectory of the `riak_moss` repo. The file will first need to be edited to replace the default credentials with the credentials for the test user that was created.
   * Verify `s3cmd` commands. Information on configuring `s3cmd` can be found [[here|S3cmd-Configuration]].
       1. Verify the user has no bucket
       1. Create a bucket
