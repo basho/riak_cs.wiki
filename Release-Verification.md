@@ -12,6 +12,7 @@
       1. Verify the bucket is now listed for the user
       1. Delete the bucket
       1. Verify the bucket is no longer listed for the user
+      1. Re-create the bucket
       1. Verify the bucket is empty
       1. Store a file
       1. List the bucket contents and verify the file is listed
