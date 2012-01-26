@@ -8,7 +8,7 @@ Welcome to the MOSS wiki!
 * [[Riak Configuration]]
 
 ## Testing
-* [[Release Verification Steps]]
+* [[Release Verification]]
 
 ## Internals
 * [[Large Files]]
