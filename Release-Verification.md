@@ -40,6 +40,12 @@
 * ### Globally Unique Bucket Names
   * `Pending code completion`
 
+* ### Stats Testing
+  * `Pending code completion`
+
+* ### Replication Testing
+  * `Pending code completion`
+
 ## Test Setups
 * Test with `Riak` and `MOSS` running locally without the use of any load balancers.
 * Test using the *SilverLining* configuration (*e.g.* test1.moss.basho.com).
