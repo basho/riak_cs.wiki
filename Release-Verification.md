@@ -10,6 +10,8 @@
       1. Verify the user has no bucket
       1. Create a bucket
       1. Verify the bucket is now listed for the user
+      1. Delete the bucket
+      1. Verify the bucket is no longer listed for the user
       1. Verify the bucket is empty
       1. Store a file
       1. List the bucket contents and verify the file is listed
@@ -29,6 +31,7 @@
   * Use `s3cmd` subcommands `get`, `put`, and `del` to store, retrieve, and delete a file of at least 2 GB (max 4 GB) in size. Ensure that the size and cryptographic hash of the retrieved file matches that of the original.
   * Upload at least 2 different files of size greater than 2GB simultaneously and verify there are no errors or timeouts. Then retrieve the files simultaneously. 
   * Begin the upload of a file of at least 2 GB using `s3cmd put` and give it several seconds to begin uploading. In a different shell load a much smaller file (maybe a few KB) to the same location. Wait for the loading of the first file to complete and then fetch the location and verify that the size and cryptographic hash of the retrieved file matches those of the smaller file. 
+  * Attempt to upload a file of size greater than 4 GB and ensure that an error about the file being too large is generated.
 
 * ### Billing and Usage Testing
   * `Pending code completion`
