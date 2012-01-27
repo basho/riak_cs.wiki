@@ -15,7 +15,7 @@ The workflow is always:
     1. use dict:merge/3 with a fun that merges two
     manifests with the same UUID together.
 
-        1. TODO: detail the merge fun here...
+        1. The merge function is detailed in the second half of this page, under the "merge algorithm heading"
 
 3. perform any pruning
     
@@ -61,6 +61,7 @@ delete procs that crashed)
 5. add new information (that was stored in-memory)
 6. write back to Riak
 
+# Merge Algorithm
 
 ## Legend:
 
