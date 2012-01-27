@@ -60,3 +60,81 @@ delete procs that crashed)
 
 5. add new information (that was stored in-memory)
 6. write back to Riak
+
+
+## Legend:
+
+W = Writing
+A = Active
+P = Pending-Delete
+D = Deleted
+
+## {W, W} = W
+
+```erlang
+BlocksRemaining = sets:intersection(Rem1, Rem2).
+LastWrittenTime = helper:latest(Time1, Time2).
+```
+
+## {W, A} = A
+
+Simply choose the `A` manifest, as `A` _must_
+causally happen after `W`.
+
+## {W, P} = P
+
+Simply choose the `P` manifest, as `P` _must_
+causally happen after `W`.
+
+## {W, D} = D
+
+Simply choose the `D` manifest, as `D` _must_
+causally happen after `W`.
+
+## {A, A} = A
+
+These _must_ be equivalent, because only
+a single actor can take a given manifest
+from the `W` to `A` state. We should assert
+this.
+
+## {A, P} = P
+
+Simply choose the `P` manifest, as `P` _must_
+causally happen after `W`.
+
+## {A, D} = D
+
+Simply choose the `D` manifest, as `D` _must_
+causally happen after `W`.
+
+## {P, P} = P
+
+This case happens in two scenarios, which we 
+treat the same.
+
+1. Two actors are deleting the same manifest
+
+2. The last write from the deleting process didn't
+update every replica.
+
+```erlang
+BlocksRemainingToDelete = sets:intersection(Rem1, Rem2).
+LastDeletedTime = helper:latest(Time1, Time2).
+```
+
+## {P, D} = D
+
+Simply choose the `D` manifest, as `D` _must_
+causally happen after `W`.
+
+## {D, D} = D
+
+Either the manifests are identical, or two
+actors have successfully deleted the same
+manifest. In this case, choose the earliest
+delete completion time.
+
+```erlang
+EarliestDeletedTime = helper:earliest(Time1, Time2).
+```
