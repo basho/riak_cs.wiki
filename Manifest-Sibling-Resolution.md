@@ -73,7 +73,7 @@ D = Deleted
 ## {W, W} = W
 
 ```erlang
-BlocksRemaining = sets:intersection(Rem1, Rem2).
+BlocksRemainingToWrite = sets:intersection(Rem1, Rem2).
 LastWrittenTime = helper:latest(Time1, Time2).
 ```
 
