@@ -3,6 +3,7 @@ Welcome to the MOSS wiki!
 ## General
 * [[Migrating from other Providers|Cloud Migration]]
 * [[Creating a User]]
+* [[Querying Access Stats]]
 
 ## Setup
 * [[Riak Configuration]]
@@ -13,3 +14,4 @@ Welcome to the MOSS wiki!
 ## Internals
 * [[Large Files]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
+* [[Logging Access Stats]]
