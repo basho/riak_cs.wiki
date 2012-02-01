@@ -7,6 +7,7 @@ Welcome to the MOSS wiki!
 
 ## Setup
 * [[Riak Configuration]]
+* [[Package Downloads]]
 
 ## Testing
 * [[Release Verification]]
