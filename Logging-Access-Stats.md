@@ -88,6 +88,17 @@ ownership of its accumlated ETS table to `riak_moss_access_archiver`.
 The logger module then opens a fresh ETS table for logging the next
 slice's accsses.
 
+### Timeslice Duration
+
+The size of a timeslice is configured by the `riak_moss` application
+environment variable `access_archive_period`.  The value is expressed
+as an integer number of seconds.  The number given must evenly divide
+one day (86400 seconds), in order to make uniform key generation for
+the archive objects simple.
+
+The default value for `access_archive_period`, specified in
+`riak_moss.app`, is 3600 (one hour).
+
 ## Log Archival
 
 When `riak_moss_access_archiver` receives an ETS table, it iterates
