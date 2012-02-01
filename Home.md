@@ -16,3 +16,4 @@ Welcome to the MOSS wiki!
 * [[Large Files]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Logging Access Stats]]
+* [[Large-File FSM Checkpointing]]
