@@ -16,7 +16,9 @@ similar to the Riak get/put/delete
 FSMs. This FSM only concerns itself
 with the "active manifest", and should
 not have knowledge of siblings or manifests
-with other UUIDs.
+with other UUIDs. The coordinator FSM
+is also responsible for launching the
+other two types of processes.
 
 ## Manifest FSM
 
