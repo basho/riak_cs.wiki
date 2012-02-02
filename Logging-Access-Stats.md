@@ -99,6 +99,23 @@ the archive objects simple.
 The default value for `access_archive_period`, specified in
 `riak_moss.app`, is 3600 (one hour).
 
+### Backlog Caveat
+
+If the logger finds itself so far behind that it would need to
+schedule its next archive in the past (that is, after sending a log
+accumulation for slice N to the archiver, it finds that the end of
+slice N+1 has already passed), the logger will drop the backlog in its
+message box by exiting, and allowing its supervisor to restart it.
+Just befor exiting, it will print an error message describing how far
+behind it was:
+
+    09:56:02.584 [error] Access logger is running 302 seconds behind, skipping 0 log messages to catch up
+
+With the default one-hour archive period, this case will only be
+encountered when the logger is an hour behind.  This behavior is meant
+as a safety valve to prevent that hour lag from growing due to memory
+pressure from the logger's mailbox.
+
 ## Log Archival
 
 When `riak_moss_access_archiver` receives an ETS table, it iterates
