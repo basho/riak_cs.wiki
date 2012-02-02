@@ -73,7 +73,8 @@ JSON (reformatted for easy reading):
              {"start_time":"20120131T200700Z",
               "end_time":"20120131T200800Z",
               "bytes_out":0,
-              "in_bytes":8721}]}],
+              "in_bytes":8721}]},
+        {"errors":[]}],
      "storage":"not_requested"}
 
 XML (reformatted for easy reading):
@@ -87,6 +88,7 @@ XML (reformatted for easy reading):
                     <in_bytes>8721</in_bytes>
                 </Sample>
             </Node>
+            <Errors/>
         </Access>
         <Storage>not_requested</Storage>
     </Usage>
@@ -125,8 +127,9 @@ JSON:
               "in_bytes":8721},
              {"start_time":"20120130T140900Z",
               "end_time":"20120130T141000Z",
-               "bytes_out":8721}]}],
-         "storage":"not_requested"}
+               "bytes_out":8721}]},
+        {"errors":[]}],
+     "storage":"not_requested"}
 
 XML:
 
@@ -142,6 +145,7 @@ XML:
                     <BytesOut>8721</BytesOut>
                 </Sample>
             </Node>
+            <Errors/>
         </Access>
         <Storage>not_requested</Storage>
     </Usage>
@@ -188,3 +192,50 @@ XML Name):
    the user's files during this slice
  - `bytes_out` / `BytesOut` : The number of bytes that were donwloaded
    from the user's files during this slice
+
+### Lookup Errors
+
+In addition to the node entries in the access results, there is also
+an entry for errors that MOSS encountered while fetching access
+archives.  The errors list is very similar to the samples of a node
+list: each entry will contain the start and end times of the period,
+as well as the "reason" the lookup failed.
+
+For example, if the Riak lookups that MOSS uses end in timeout instead
+of success, the result including an errors list might look like the
+following.
+
+JSON:
+
+    {"access":[
+        {"node":"riak_moss@127.0.0.1",
+         "samples":[
+             {"start_time":"20120130T140800Z",
+              "end_time":"20120130T140900Z",
+              "bytes_out":0,
+              "in_bytes":8721}]},
+        {"errors":[
+             {"start_time":"20120130T140900Z",
+              "end_time":"20120130T141000Z",
+              "reason":"timeout"}]}],
+     "storage":"not_requested"}
+
+XML:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Usage>
+        <Access>
+            <Node name="riak_moss@127.0.0.1">
+                <Sample start="20120130T140800Z" end="20120130T140900Z">
+                    <BytesOut>0</BytesOut>
+                    <in_bytes>8721</in_bytes>
+                </Sample>
+            </Node>
+            <Errors>
+                <Sample start="20120130T140900Z" end="20120130T141000Z">
+                    <Reason>timeout</Reason>
+                </Sample>
+            </Errors>
+        </Access>
+        <Storage>not_requested</Storage>
+    </Usage>
