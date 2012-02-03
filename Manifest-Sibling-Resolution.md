@@ -58,7 +58,8 @@ delete procs that crashed)
     deleting blocks is idempotent, it doesn't matter from a correctness
     point of view.
 
-5. add new information (that was stored in-memory)
+5. add new information (that was stored in-memory), this new information also needs to be resolved with the manifest that was retrieved from Riak.
+
 6. write back to Riak
 
 # Merge Algorithm
