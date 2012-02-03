@@ -4,6 +4,10 @@ Access Control Lists (ACL) are a means to grant and deny access to buckets and o
 
 ### Representations
 
+Initially XML will be the only support external format for the ACLs. In the future other formats such as [JSON](http://www.json.org) may be supported.
+
+Internally the ACLs will be represented as an Erlang record. This will be more space efficient and facilitate access to the ACL data while processing requests. 
+
 * Example XML representation of an ACL
 ```
 <?xml version="1.0" encoding="UTF-8"?>
