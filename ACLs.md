@@ -48,7 +48,7 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 * Erlang record structure for an ACL
 ```
 -record(acl_v1, {owner :: {string(), string()},
-                 grantees :: [acl_grantee()]}).
+                 grants :: [acl_grant()]}).
 ```
 
 * Example Erlang representation of an ACL
