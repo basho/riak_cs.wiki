@@ -2,6 +2,23 @@
 
 Access Control Lists (ACL) are a means to grant and deny access to buckets and objects. Each bucket and object will have an ACL associated with it. A default ACL is created when a bucket or object is created that grants full control to the creating party and denies access to all other parties. The MOSS ACLs are modeled after S3 ACLs. More information on S3 ACLs can be found [here](http://docs.amazonwebservices.com/AmazonS3/latest/dev/ACLOverview.html).
 
+## Prerequisites
+
+#### Serialization of Bucket Requests
+Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
+
+#### Admin User
+An admin user is needed to properly sign requests from MOSS to the *bouncer* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
+
+#### Changes to structure of User Accounts
+The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
+ The updated account representation has the following fields: *email*, *name*, *display_name*, *key_id*, *key_secret*, *canonical_id*, *buckets*.
+
+#### Changes to the processing of User Accounts
+Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
+
+User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
+
 ## Representations
 
 XML is the only supported external format for ACLs. In the future other formats such as [JSON](http://www.json.org) may be supported.
@@ -39,23 +56,6 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 {acl_v1,{"joebob","abcd123"},                                          
         [{{"joebob","abcd123"},['FULL_CONTROL']}]}
 ```
-
-## Prerequisites
-
-#### Serialization of Bucket Requests
-Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
-
-#### Admin User
-An admin user is needed to properly sign requests from MOSS to the *bouncer* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
-
-#### Changes to structure of User Accounts
-The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
- The updated account representation has the following fields: *email*, *name*, *display_name*, *key_id*, *key_secret*, *canonical_id*, *buckets* 
-
-#### Changes to the processing of User Accounts
-Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
-
-User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
 
 ## Permissions
 #### Bucket Permissions
