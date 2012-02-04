@@ -41,9 +41,22 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 ```
 
 ## Prerequisites
+
 #### Serialization of Bucket Requests
-#### Changes to structure and processing of User Accounts
- 
+Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
+
+#### Admin User
+An admin user is needed to properly sign requests from MOSS to the *bouncer* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
+
+#### Changes to structure of User Accounts
+The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
+ The updated account representation has the following fields: *email*, *name*, *display_name*, *key_id*, *key_secret*, *canonical_id*, *buckets* 
+
+#### Changes to the processing of User Accounts
+Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
+
+User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
+
 ## Permissions
 #### Bucket Permissions
   * *READ* - Grantee may list the objects in the bucket
