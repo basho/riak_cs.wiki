@@ -49,6 +49,10 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 ```
 -record(acl_v1, {owner :: {string(), string()},
                  grants :: [acl_grant()]}).
+
+-type acl_grant() :: {{string(), string()}, acl_perms()}.
+-type acl_perms() :: [acl_perm()].
+-type acl_perm() :: 'READ' | 'WRITE' | 'READ_ACP' | 'WRITE_ACP' | 'FULL_CONTROL'.
 ```
 
 * Example Erlang representation of an ACL
