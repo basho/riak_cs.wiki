@@ -72,5 +72,11 @@ Internally the ACLs are represented as Erlang records. This is more space effici
   * *FULL_CONTROL* - Grantee has *READ*, *READ_ACP*, and *WRITE_ACP* permissions on the object
 
 ## Buckets
+The bucket ACL is stored as object metadata for a bucket ownership object in the `<<moss.buckets>>` bucket. This bucket should only be written by the *bouncer* application; therefore, all requests for modification of a bucket ACL *should be* serialized through *bouncer*. While this will cause undesirable serialization of these requests, I believe it is appropriate based on the following statement from [this](http://docs.amazonwebservices.com/AmazonS3/2006-03-01/dev/BucketRestrictions.html) information from Amazon regarding restrictions on bucket operations:
+
+  > Because bucket operations work against a centralized, global resource space, it is not appropriate to make bucket create or delete calls on the high availability code path of your application.
+
+This statement only directly references create or delete calls, but I have taken a more broad interpretation to include requests that modify the ACL.
 
 ## Objects
+The object ACL is stored with each object as a metadata field. If no ACL information is present in the object creation request a default ACL is created granting the creator both ownership and full access control and denying access to all other parties. Object ACLs need to be able to deal with sibling conflict resolution. 
