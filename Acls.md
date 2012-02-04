@@ -1,12 +1,12 @@
-## Access Control Lists
+# Access Control Lists
 
 Access Control Lists (ACL) are a means to grant and deny access to buckets and objects. Each bucket and object will have an ACL associated with it. A default ACL is created when a bucket or object is created that grants full control to the creating party and denies access to all other parties. The MOSS ACLs are modeled after S3 ACLs. More information on S3 ACLs can be found [here](http://docs.amazonwebservices.com/AmazonS3/latest/dev/ACLOverview.html).
 
-### Representations
+## Representations
 
-Initially XML will be the only support external format for the ACLs. In the future other formats such as [JSON](http://www.json.org) may be supported.
+XML is the only supported external format for ACLs. In the future other formats such as [JSON](http://www.json.org) may be supported.
 
-Internally the ACLs will be represented as an Erlang record. This will be more space efficient and facilitate access to the ACL data while processing requests. 
+Internally the ACLs are represented as Erlang records. This is more space efficient and facilitates access to the ACL data while processing requests. 
 
 * Example XML representation of an ACL
 ```
@@ -40,10 +40,24 @@ Internally the ACLs will be represented as an Erlang record. This will be more s
         [{{"joebob","abcd123"},['FULL_CONTROL']}]}
 ```
 
-### Prerequisites
+## Prerequisites
+#### Serialization of Bucket Requests
+#### Changes to structure and processing of User Accounts
+ 
+## Permissions
+#### Bucket Permissions
+  * *READ* - Grantee may list the objects in the bucket
+  * *READ_ACP* - Grantee may read the bucket ACL
+  * *WRITE* - Grantee may create, overwrite, and delete any object in the bucket
+  * *WRITE_ACP* - Grantee may write the ACL for the applicable bucket
+  * *FULL_CONTROL* - Grantee has *READ*, *WRITE*, *READ_ACP*, and *WRITE_ACP* permissions on the bucket
 
-### Permissions
+#### Object Permissions
+  * *READ* - Grantee may read the object data and its metadata
+  * *READ_ACP* - Grantee may read the object ACL
+  * *WRITE_ACP* - Grantee may write the ACL for the applicable object
+  * *FULL_CONTROL* - Grantee has *READ*, *READ_ACP*, and *WRITE_ACP* permissions on the object
 
-### Buckets
+## Buckets
 
-### Objects
+## Objects
