@@ -12,7 +12,9 @@ An admin user is needed to properly sign requests from MOSS to the *bouncer* as 
 
 #### Changes to structure of User Accounts
 The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
- The updated account representation has the following fields: *email*, *name*, *display_name*, *key_id*, *key_secret*, *canonical_id*, *buckets*.
+ The updated account representation has the following fields: *email*, *name*, *display_name*, *key_id*, *key_secret*, *canonical_id*. The *email* address must be globally unique and the *display_name* is just the user portion of the email address.
+
+The bucket ownership information is now stored in the `<<moss.buckets>>` bucket. Each key in the `<<moss.buckets>>` bucket is the name of a bucket and the value is the *key_id* of the owner. Applications needing bucket ownership information can query this bucket instead of relying on lists of buckets stored with each individual user account.
 
 #### Changes to the processing of User Accounts
 Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
