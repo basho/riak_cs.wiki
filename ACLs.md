@@ -5,10 +5,10 @@ Access Control Lists (ACL) are a means to grant and deny access to buckets and o
 ## Prerequisites
 
 #### Serialization of Bucket Requests
-Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
+Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
 
 #### Admin User
-An admin user is needed to properly sign requests from MOSS to the *bouncer* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
+An admin user is needed to properly sign requests from MOSS to the *stanchion* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
 
 #### Changes to structure of User Accounts
 The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
@@ -19,7 +19,7 @@ The bucket ownership information is now stored in the `<<moss.buckets>>` bucket.
 #### Changes to the processing of User Accounts
 Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
 
-User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*bouncer*](https://github.com/basho/bucket_bouncer) application. It is up to the *bouncer* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
+User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
 
 ## Representations
 
@@ -78,7 +78,7 @@ Internally the ACLs are represented as Erlang records. This is more space effici
   * *FULL_CONTROL* - Grantee has *READ*, *READ_ACP*, and *WRITE_ACP* permissions on the object
 
 ## Buckets
-The bucket ACL is stored as object metadata for a bucket ownership object in the `<<moss.buckets>>` bucket. This bucket should only be written by the *bouncer* application; therefore, all requests for modification of a bucket ACL *should be* serialized through *bouncer*. While this will cause undesirable serialization of these requests, I believe it is appropriate based on the following statement from [this](http://docs.amazonwebservices.com/AmazonS3/2006-03-01/dev/BucketRestrictions.html) information from Amazon regarding restrictions on bucket operations:
+The bucket ACL is stored as object metadata for a bucket ownership object in the `<<moss.buckets>>` bucket. This bucket should only be written by the *stanchion* application; therefore, all requests for modification of a bucket ACL *should be* serialized through *stanchion*. While this will cause undesirable serialization of these requests, I believe it is appropriate based on the following statement from [this](http://docs.amazonwebservices.com/AmazonS3/2006-03-01/dev/BucketRestrictions.html) information from Amazon regarding restrictions on bucket operations:
 
   > Because bucket operations work against a centralized, global resource space, it is not appropriate to make bucket create or delete calls on the high availability code path of your application.
 
