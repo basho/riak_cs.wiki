@@ -19,3 +19,4 @@ Welcome to the MOSS wiki!
 * [[Large-File FSM Checkpointing]]
 * [[Large-File Process Responsibilities]]
 * [[ACLs]]
+* [[Globally-Unique-Entities]]
