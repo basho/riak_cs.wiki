@@ -14,3 +14,7 @@ The response will be JSON and look something like:
 ```
 
 The `key_id` and `key_secret` can then be used for authenticating requests with MOSS.
+Use them for the following values in your `~/.s3cmd` configuration file:
+
+* JSON `key_id` -> `~/.s3cmd` `access_key` field
+* JSON `key_secret` -> `~/.s3cmd` `secret_key` field
