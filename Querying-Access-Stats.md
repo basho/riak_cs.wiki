@@ -163,9 +163,9 @@ Results of the access query are grouped by node.  That is, within the
 access field of the result will be one entry for each MOSS node that
 had data for the requested time span.
 
-Each node entry will contain one or more "samples", one for each time
-slice that the user accessed that MOSS node.  The sample will have a
-start time and end time describing what span the sample covers.
+Each node entry will contain one or more "samples" for each time slice
+that the user accessed that MOSS node.  The sample will have a start
+time and end time describing what span the sample covers.
 
 The other entries of each sample are sums of the named access type for
 that time slice.  For example, the "bytes out" field is the total
