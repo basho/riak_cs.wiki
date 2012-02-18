@@ -120,7 +120,7 @@ pressure from the logger's mailbox.
 
 When taking a machine out of service, it may be desirable to trigger
 log archival before the end of the slice.  To do so, use the
-`riak_moss` script with the command `flush_access`.
+`moss_usage` script with the command `flush_access`.
 
 By default, the script will wait up to 50 seconds for the logger to
 acknowledge that it has passed its accumulation to the archiver, and
@@ -130,7 +130,7 @@ use the `-w` parameter on the command line with an integer number of
 5-second intervals to wait.  That is, to wait for 100 seconds for each
 phase, use:
 
-    riak_moss flush_access -w 20
+    moss_usage flush_access -w 20
 
 ## Log Archival
 
