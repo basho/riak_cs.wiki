@@ -33,29 +33,29 @@
       1. Attempt to delete one of the buckets and verify that an error is generated due to the bucket not being empty - `s3cmd rb s3://testbucket2`
 
   * Verify bucket ACL operations
-    1. Create an ACL test bucket using the first user's credentials - `s3cmd mb s3://acltest`
-    1. Attempt to delete the bucket using the second user's credentials and verify that a message denying access is returned - `s3cmd rb s3://acltest`. Also use the first user's credentials to list their buckets and verify the bucket is still listed - `s3cmd ls`.
-    1. Store a file in the bucket - `s3cmd put <filename> s3://acltest/`
-    1. Attempt to fetch a file from the bucket using the second user's credentials and verify that access is denied - `s3cmd get s3://acltest/<filename_from_step_3>`
-    1. Attempt to list the bucket contents using the second user's credentials and verify that access is denied - `s3cmd ls s3://acltest`
-    1. Attempt to store a file in the bucket using the second user's credentials and verify that access is denied - `s3cmd put <filename> s3://acltest/`
-    1. Attempt to read the bucket's acl using the second user's credentials and verify access is denied - `s3cmd info s3://acltest`
-    1. Attempt to modify the bucket's acl using the second user's credentials and verify access is denied - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
-    1. Grant the second user read permissions on the bucket - `s3cmd setacl --acl-grant=read:<second_users_email_here> s3://acltest`.
-    1. List the bucket's info and confirm the second user is listed with `READ` permissions - `s3cmd info s3://acltest`
-    1. Attempt to list the bucket contents using the second user's credentials and verify that access is now granted - `s3cmd ls s3://acltest`
-    1. Repeat steps 6-8
-    1. Grant the second user write permissions on the bucket - `s3cmd setacl --acl-grant=write:<second_users_email_here> s3://acltest`
-    1. Attempt to store a file in the bucket using the second user's credentials and verify that access is now granted - `s3cmd put <filename> s3://acltest/`
-    1. Repeat steps 7-8
-    1. Grant the second user read_acp permissions on the bucket - `s3cmd setacl --acl-grant=read_acp:<second_users_email_here> s3://acltest`
-    1. Attempt to read the bucket's acl using the second user's credentials and verify access is now granted - `s3cmd info s3://acltest`
-    1. Repeat step 8
-    1. Grant the second user write_acp permissions on the bucket - `s3cmd setacl --acl-grant=write_acp:<second_users_email_here> s3://acltest`
-    1. Attempt to modify the bucket's acl using the second user's credentials and verify access is denied - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
-    1. The second user should now have `FULL_CONTROL` of the bucket, but full control at the bucket level does not allow for fetching objects from the bucket. Attempt to fetch a file from the bucket using the second user's credentials and verify that access is denied - `s3cmd get s3://acltest/<filename_from_step_3>`
-    1. Using the first user's credentials, revoke all permissions on the bucket for the second user - `s3cmd setacl --acl-revoke=all:<second_users_email_here> s3://acltest`
-    1. Repeat steps 6-8.
+      1. Create an ACL test bucket using the first user's credentials - `s3cmd mb s3://acltest`
+      1. Attempt to delete the bucket using the second user's credentials and verify that a message denying access is returned - `s3cmd rb s3://acltest`. Also use the first user's credentials to list their buckets and verify the bucket is still listed - `s3cmd ls`.
+      1. Store a file in the bucket - `s3cmd put <filename> s3://acltest/`
+      1. Attempt to fetch a file from the bucket using the second user's credentials and verify that access is denied - `s3cmd get s3://acltest/<filename_from_step_3>`
+      1. Attempt to list the bucket contents using the second user's credentials and verify that access is denied - `s3cmd ls s3://acltest`
+      1. Attempt to store a file in the bucket using the second user's credentials and verify that access is denied - `s3cmd put <filename> s3://acltest/`
+      1. Attempt to read the bucket's acl using the second user's credentials and verify access is denied - `s3cmd info s3://acltest`
+      1. Attempt to modify the bucket's acl using the second user's credentials and verify access is denied - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
+      1. Grant the second user read permissions on the bucket - `s3cmd setacl --acl-grant=read:<second_users_email_here> s3://acltest`.
+      1. List the bucket's info and confirm the second user is listed with `READ` permissions - `s3cmd info s3://acltest`
+      1. Attempt to list the bucket contents using the second user's credentials and verify that access is now granted - `s3cmd ls s3://acltest`
+      1. Repeat steps 6-8
+      1. Grant the second user write permissions on the bucket - `s3cmd setacl --acl-grant=write:<second_users_email_here> s3://acltest`
+      1. Attempt to store a file in the bucket using the second user's credentials and verify that access is now granted - `s3cmd put <filename> s3://acltest/`
+      1. Repeat steps 7-8
+      1. Grant the second user read_acp permissions on the bucket - `s3cmd setacl --acl-grant=read_acp:<second_users_email_here> s3://acltest`
+      1. Attempt to read the bucket's acl using the second user's credentials and verify access is now granted - `s3cmd info s3://acltest`
+      1. Repeat step 8
+      1. Grant the second user write_acp permissions on the bucket - `s3cmd setacl --acl-grant=write_acp:<second_users_email_here> s3://acltest`
+      1. Attempt to modify the bucket's acl using the second user's credentials and verify access is denied - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
+      1. The second user should now have `FULL_CONTROL` of the bucket, but full control at the bucket level does not allow for fetching objects from the bucket. Attempt to fetch a file from the bucket using the second user's credentials and verify that access is denied - `s3cmd get s3://acltest/<filename_from_step_3>`
+      1. Using the first user's credentials, revoke all permissions on the bucket for the second user - `s3cmd setacl --acl-revoke=all:<second_users_email_here> s3://acltest`
+      1. Repeat steps 6-8.
 
 * ### Large File Testing
   * Use `s3cmd` subcommands `get`, `put`, and `del` to store,
