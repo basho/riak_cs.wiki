@@ -10,7 +10,7 @@ The response will be JSON and look something like:
     "display_name": "foobar"
     "key_id": "324ABC0713CD0B420EFC086821BFAE7ED81442C",
     "key_secret": "5BE84D7EEA1AEEAACF070A1982DDA74DA0AA5DA7",
-    "name": "foo bar,
+    "name": "foo bar",
     "id":"8d6f05190095117120d4449484f5d87691aa03801cc4914411ab432e6ee0fd6b",
     "buckets": []
 }
