@@ -20,3 +20,4 @@ Welcome to the MOSS wiki!
 * [[Large-File Process Responsibilities]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
+* [[Canopy + Riak KV backend storage manager manifesto]]
