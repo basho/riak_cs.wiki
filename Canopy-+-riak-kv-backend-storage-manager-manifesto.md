@@ -1,4 +1,3 @@
-
 Canopy + Riak KV backend storage manager manifesto
 ==================================================
 
@@ -40,7 +39,7 @@ Goals:
   - Chunks are written exactly once and never updated.
   - Chunks are typically read in sequential order, usually for
     streaming the entire file back to the S3 client.
-* (stretch) Make replication more efficient bydenormalizing/duplicating
+* (stretch) Make replication more efficient by denormalizing/duplicating
   metadata for quicker access.
 * (stretch) Make active anti-entropy more efficient for the same
   reasons as full sync's case.
