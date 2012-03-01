@@ -1,6 +1,38 @@
 Canopy + Riak KV backend storage manager manifesto
 ==================================================
 
+SLF: This is just a maybe/maybe-not crazy idea.  No decisions made,
+     though there's general agreement that we need to spend more
+     time looking at the issue.  (2012-03-01)
+
+2012-03-01 Thursday 30 minute meeting to discuss current LevelDB
+pain, meeting notes:
+
+* Scott's tests likely don't show the result of Bitcask merge overhead.
+  - Good point, Dizzy.  Scott will try to work on getting merges to
+    happen and measure their impact.
+* Yes, there appears to be a LevelDB bottleneck.  Is it bad enough
+  to warrant action now instead of waiting until after 1.0.
+  - No answers yet, more study required
+* What about testing the now-deprecated file system backend,
+  `riak_kv_fs_backend.erl` in the same way multi-backend scheme?
+  - Scott will try later today.
+* An anonymous participant wondered about CouchDB's b-tree implementation
+  and if it might be suitable for the bulk data.
+  - This sounds mostly-crazy?
+* A testing recipe to measure effects on different systems than Scott's
+  home lab would be good.
+  - Scott will write up a summary of his lab system's hardware details
+  and testing methodology.  At least a couple of participants said that
+  they hoped to have time over the weekend to try to reproduce the
+  results that Scott is seeing.
+  - Gist used during the conference call, summarizing the MOSS file
+  upload behaviors that Scott has been seeing:
+  https://gist.github.com/32d91dbb137adf68e85a
+
+The manifesto....
+-----------------
+
 I believe that the eleveldb backend cannot be used as-is for Canopy.
 
 It may or may not be feasible to hack around eleveldb's worst warts by
