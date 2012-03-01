@@ -17,9 +17,11 @@ pain, meeting notes:
 * What about testing the now-deprecated file system backend,
   `riak_kv_fs_backend.erl` in the same way multi-backend scheme?
   - Scott will try later today.
-* An anonymous participant wondered about CouchDB's b-tree implementation
+* Greg wondered (privately to Scott who asked more broadly) about CouchDB's b-tree implementation
   and if it might be suitable for the bulk data.
-  - This sounds mostly-crazy?
+  - This sounds mostly-crazy, but might be worth measuring to be sure(?)
+* WiredTiger was put forth
+  - No one has confidence that it will be production ready for a launch end of the Month
 * A testing recipe to measure effects on different systems than Scott's
   home lab would be good.
   - Scott will write up a summary of his lab system's hardware details
