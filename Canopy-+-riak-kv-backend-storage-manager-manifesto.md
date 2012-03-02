@@ -17,7 +17,7 @@ pain, meeting notes:
 * What about testing the now-deprecated file system backend,
   `riak_kv_fs_backend.erl` in the same way multi-backend scheme?
   - Scott will try later today.
-    *UPDATE:* SLF: Early results for write-only workload: the FS backend
+    **UPDATE:** SLF: Early results for write-only workload: the FS backend
     is only slightly slower than bitcask and only slight more jitter.
     See results at the end of the benchmark recipe gist (mentioned below)
 * Greg wondered (privately to Scott who asked more broadly) about CouchDB's b-tree implementation
@@ -30,7 +30,8 @@ pain, meeting notes:
   - Scott will write up a summary of his lab system's hardware details
   and testing methodology.  At least a couple of participants said that
   they hoped to have time over the weekend to try to reproduce the
-  results that Scott is seeing.  *UPDATE:* SLF: My test notes & recipe are now at: 
+  results that Scott is seeing.
+  **UPDATE:** SLF: My test notes & recipe are now at: 
   https://gist.github.com/64ab383c32f97724f1d5
   - Gist used during the conference call, summarizing the MOSS file
   upload behaviors that Scott has been seeing:
