@@ -1,4 +1,3 @@
-
 Canopy + Riak KV backend storage manager manifesto
 ==================================================
 
@@ -18,7 +17,7 @@ pain, meeting notes:
 * What about testing the now-deprecated file system backend,
   `riak_kv_fs_backend.erl` in the same way multi-backend scheme?
   - Scott will try later today.
-  - SLF: Early results for write-only workload: the FS backend
+    *UPDATE:* SLF: Early results for write-only workload: the FS backend
     is only slightly slower than bitcask and only slight more jitter.
     See results at the end of the benchmark recipe gist (mentioned below)
 * Greg wondered (privately to Scott who asked more broadly) about CouchDB's b-tree implementation
