@@ -2,7 +2,7 @@
 * ACLs
   * Objects ACLs (*Kelly*)
   * Support non-default ACL at bucket creation time (`x-amz-acl` header) (*Kelly*)
-* Usage and billing (*Brian*)
+* Usage and billing (*Bryan*)
 * Sibling resolution
   * Completion and merging of get and put fsm changes including resolution code. (*Reid*, *Kelly*)
   * Changes to delete fsm (*Reid* or *Kelly*)
