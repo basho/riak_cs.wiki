@@ -15,6 +15,7 @@
   * Changes to delete fsm (*Reid* or *Kelly*)
   * Finish updates for fsm tests (*Reid*, *Kelly*)
 * Make adjustments so bucket and key names are more concise (*Scott* and/or *Reid*)
+  * Migration/conversion process for AT&T and anybody else (*Scott* and/or DAs?)
 * Updates to fs backend for async folding, etc. (*Scott*)
 * Document multi-backend setup and communicate to Bonnie for inclusion in official docs (*Scott*)
 * Add verbose/debugging option to MOSS FSMs to return additional
