@@ -15,9 +15,6 @@
   count. *Is adding lager statements at debug level and using
   `lager:set_loglevel` sufficient?*
 * More graceful handling of `moss -> riak` connection failures
-* Increase block size default to 4MB? There is an outstanding pr to make
-  the max content length configurable via the app.config. Perhaps that is sufficient
-  for now?
 * Automate release verification script. Include any useful regression scripts from prs as appropriate
 * Testing (*All*)
 
