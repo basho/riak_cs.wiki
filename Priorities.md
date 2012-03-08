@@ -1,4 +1,11 @@
 ## 1.0
+* Manifest changes: (late edit by SLF 08 March 2012): (*Scott*)
+  * Add cluster-id member to manifest record
+  * Add proplist() member to manifest record, to allow greater flexibility for not-present-in-every-record
+    data as well as for additions to the record where we don't yet want to change the size of the record.
+  * Migration/conversion func for AT&T and anybody else (*Scott*)
+* Data structure version numbering review (*Scott*)
+* gen_server & related call timeout review: use `infinity` for all 100% intra-VM calls (*Scott*)
 * ACLs
   * Objects ACLs (*Kelly*)
   * Support non-default ACL at bucket creation time (`x-amz-acl` header) (*Kelly*)
