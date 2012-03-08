@@ -15,6 +15,7 @@
   * Changes to delete fsm (*Reid* or *Kelly*)
   * Finish updates for fsm tests (*Reid*, *Kelly*)
 * Make adjustments so bucket and key names are more concise (*Scott* and/or *Reid*)
+  * S3 bucket -> fixed length ID assignment by Stanchion? (SLF: Kelly, please confirm)
   * Migration/conversion process for AT&T and anybody else (*Scott* and/or DAs?)
 * Updates to fs backend for async folding, etc. (*Scott*)
 * Document multi-backend setup and communicate to Bonnie for inclusion in official docs (*Scott*)
@@ -28,7 +29,11 @@
 
 ## Immediately post-1.0
 * Small file optimization (for objects < block size)
-* Repl - TODO: add page with Scott's ideas and link to it here. *Can this wait post-1.0? What are SoftBank's expectations?*
+  * SLF: Kelly, if Bitcask should be viable option for 1.0, then this is a very desirable 1.0 feature.
+* Repl - TODO: add page with Scott's ideas and link to it here. 
+  * SLF: Customer expectations for Repl and 1.0/immediately-post-1.0 are (as best we know) zero.
+  My questions this week about cheap but generally useful Repl enhancements have been been only
+  for insurance against changing customer whims/demands.
 * GC for failed or canceled uploads
 * Key listing performance improvments using m/r
 * Some change to stanchion to relieve the risk of it as a spof
