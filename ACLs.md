@@ -73,8 +73,8 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 
 #### Object Permissions
   * *READ* - Grantee may read the object data and its metadata
-  * *READ_ACP* - Grantee may read the object ACL
-  * *WRITE_ACP* - Grantee may write the ACL for the applicable object
+  * *READ_ACP* - Grantee may read the object ACL. *Note* The object owner may read the object ACL even if not explicitly granted *READ_ACP* permission.
+  * *WRITE_ACP* - Grantee may write the ACL for the applicable object. *Note* The object owner may write the object ACL even if not explicitly granted *WRITE_ACP* permission.
   * *FULL_CONTROL* - Grantee has *READ*, *READ_ACP*, and *WRITE_ACP* permissions on the object
 
 ## Buckets
