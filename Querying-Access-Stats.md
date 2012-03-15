@@ -12,15 +12,17 @@ For information about access stats are logged, please read
 ## Choosing the Result Format
 
 Results are available as either JSON or XML.  Request the appropriate
-one by using the HTTP `Accept` header.
+one by using the HTTP `Accept` header (with either `application/json`
+or `application/xml`, respectively).
 
 ## Specifying the User
 
 Access stats are provided on a per-user basis.  Specify which user's
 stats you want by providing that user's `key_id` in the URL.  For
-example, to get access stats for the user key `1FF+PA1RZ+QM/FCVET64`,
-use the URL `/usage/1FF%2bPA1RZ%2bQM%2fFCVET64`. *Notice that the* `+`
-*and* `/` *characters have been escaped*.
+example, to get access stats for the user key `8NK4FH2SGKJJM8JIP2GU`,
+use the URL `/usage/8NK4FH2SGKJJM8JIP2GU`. *Note*: the new user id
+generator should not include non-URL-safe characters, but if it does,
+those characters will need to be escaped in this url.
 
 An 404 code with an error message body will be returned if the user
 does not exist.  For example, there is no `ASDF` user in my cluster,
@@ -30,14 +32,14 @@ JSON:
 
     HTTP/1.1 404 Object Not Found
     
-    {"error":{"message":"Unknown user"}}
+    {"Error":{"Message":"Unknown user"}}
 
 XML (reformatted for easy reading):
 
     HTTP/1.1 404 Object Not Found
     
     <?xml version="1.0" encoding="UTF-8"?>
-    <Error><Messsage>Unknown user</Messsage></Error>
+    <Error><Message>Unknown user</Message></Error>
     
 ## Enable Access Results
 
@@ -45,11 +47,11 @@ The usage HTTP resource provides both access and storage statistics.
 Since each of these queries can be taxing in its own right, they are
 both omitted from the result by default:
 
-    curl http://localhost:8080/usage/1FF%2bPA1RZ%2bQM%2fFCVET64
+    curl http://localhost:8080/usage/8NK4FH2SGKJJM8JIP2GU
 
 JSON:
 
-    {"access":"not_requested","storage":"not_requested"}
+    {"Access":"not_requested","Storage":"not_requested"}
 
 XML (reformatted for easy reading):
 
@@ -63,35 +65,23 @@ To request that access results be included, pass the query parameter
 `a` to the resource (any true-ish value will work, including just the
 bare `a`, `t`, `true`, `1`, `y`, and `yes`):
 
-    curl http://localhost:8080/usage/1FF%2bPA1RZ%2bQM%2fFCVET64?a
+    curl http://localhost:8080/usage/8NK4FH2SGKJJM8JIP2GU
 
 JSON (reformatted for easy reading):
 
-    {"access":[
-        {"node":"riak_moss@127.0.0.1",
-         "samples":[
-             {"start_time":"20120131T200700Z",
-              "end_time":"20120131T200800Z",
-              "bytes_out":0,
-              "in_bytes":8721}]},
-        {"errors":[]}],
-     "storage":"not_requested"}
+    {"Access":[{"Errors":[]}],
+     "Storage":"not_requested"}
 
 XML (reformatted for easy reading):
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
-        <Access>
-            <Node name="riak_moss@127.0.0.1">
-                <Sample start="20120131T200700Z" end="20120131T200800Z">
-                    <BytesOut>0</BytesOut>
-                    <in_bytes>8721</in_bytes>
-                </Sample>
-            </Node>
-            <Errors/>
-        </Access>
-        <Storage>not_requested</Storage>
+      <Access><Errors/></Access>
+      <Storage>not_requested</Storage>
     </Usage>
+
+There are no stats included in this report because the default time
+span is "now", which is not available in the archives.
 
 ## Specifying the Time Span to Report
 
@@ -111,43 +101,47 @@ falls somewhere in slice `F` means that data for slices `C`, `D`, `E`,
 and `F` will be returned.
 
 Each should be provided in ISO8601 format (`yyyymmddThhmmssZ`).  For
-example, the following values would request the span between 2 and
-2:15pm (GMT) on January 30, 2012:
+example, the following values would request the span between 2:00pm
+and 4:00pm (GMT) on January 30, 2012:
 
-    http://localhost:8080/usage/1FF%2bPA1RZ%2bQM%2fFCVET64?a&s=20120130T140000Z&e=20120130T141500Z
+     http://localhost:8080/usage/8NK4FH2SGKJJM8JIP2GU?a&s=20120315T140000Z&e=20120315T160000Z
 
 JSON:
 
-    {"access":[
-        {"node":"riak_moss@127.0.0.1",
-         "samples":[
-             {"start_time":"20120130T140800Z",
-              "end_time":"20120130T140900Z",
-              "bytes_out":0,
-              "in_bytes":8721},
-             {"start_time":"20120130T140900Z",
-              "end_time":"20120130T141000Z",
-               "bytes_out":8721}]},
-        {"errors":[]}],
-     "storage":"not_requested"}
+    {"Access":[
+       {"Node":"riak_moss@127.0.0.1",
+        "Samples":[{"StartTime":"20120315T150000Z",
+                    "EndTime":"20120315T152931Z",
+                    "KeyWrite":{"BytesIn":32505856,"Count":1},
+                    "KeyRead":{"BytesOut":32505856,"Count":1},
+                    "BucketRead":{"BytesOut":3633,"Count":5}}]},
+       {"Errors":[]}],
+     "Storage":"not_requested"}
 
 XML:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
-        <Access>
-            <Node name="riak_moss@127.0.0.1">
-                <Sample start="20120130T140800Z" end="20120130T140900Z">
-                    <BytesOut>0</BytesOut>
-                    <in_bytes>8721</in_bytes>
-                </Sample>
-                <Sample start="20120130T140900Z" end="20120130T141000Z">
-                    <BytesOut>8721</BytesOut>
-                </Sample>
-            </Node>
-            <Errors/>
-        </Access>
-        <Storage>not_requested</Storage>
+      <Access>
+        <Node name="riak_moss@127.0.0.1">
+          <Sample StartTime="20120315T150000Z" EndTime="20120315T152931Z">
+            <Operation type="KeyWrite">
+              <BytesIn>32505856</BytesIn>
+              <Count>1</Count>
+            </Operation>
+            <Operation type="KeyRead">
+              <BytesOut>32505856</BytesOut>
+              <Count>1</Count>
+            </Operation>
+            <Operation type="BucketRead">
+              <BytesOut>3633</BytesOut>
+              <Count>5</Count>
+            </Operation>
+          </Sample>
+        </Node>
+        <Errors/>
+      </Access>
+      <Storage>not_requested</Storage>
     </Usage>
 
 The behavior of the resource when the `s` or `e` parameter is omitted
@@ -171,11 +165,33 @@ Each node entry will contain one or more "samples" for each time slice
 that the user accessed that MOSS node.  The sample will have a start
 time and end time describing what span the sample covers.
 
-The other entries of each sample are sums of the named access type for
-that time slice.  For example, the "bytes out" field is the total
-number of file bytes that the user downloaded from MOSS during that
-timeslice.
+The other entires of each sample are the operations the user performed
+during the sampled time.  Operation stats are provided as rollups for
+each operation type.  The rollup includes one or more of the following
+fields:
 
+ * `Count` -- the number of times this operation was used successfully
+ * `UserErrorCount` -- the number of times this operation was used,
+   but ended in a 400-499 response code
+ * `SystemErrorCount` -- the number of times this operation was used,
+   but ended in a 500-599 response code
+ * `BytesIn` -- the number of bytes that were included in the request
+   bodies of successful operations
+ * `UserErrorBytesIn` -- the number of bytes that were included in the
+   request bodies of operations that ended in 400-499 response codes
+ * `SystemErrorBytesIn` -- the number of bytes that were included in the
+   request bodies of operations that ended in 500-599 response codes
+ * `BytesOut` -- the number of bytes that were included in the response
+   bodies of successful operations
+ * `UserErrorBytesOut` -- the number of bytes that were included in the
+   response bodies of operations that ended in 400-499 response codes
+ * `SystemErrorBytesOut` -- the number of bytes that were included in the
+   response bodies of operations that ended in 500-599 response codes
+ * `BytesOutIncomplete` -- the number of bytes that were sent in
+   response bodies before the client disconnected, if there was more
+   that could have been sent afterward (i.e. the byte count of partial
+   downloads)
+   
 It's important to note that accesses are only logged with the
 webmachine request finishes.  This means that, for example, an upload
 started in one time slice but ended in another will only add to the
@@ -183,15 +199,39 @@ started in one time slice but ended in another will only add to the
 splitting the stats between the slices in which they actually
 happened.
 
-### Current Sample Fields
+### Operation Types
 
-The fields currently available in an access sample are (JSON Name /
-XML Name):
+The operation types that are currently tracked are:
 
- - `in_bytes` / `in_bytes` : The number of bytes that were uploaded to
-   the user's files during this slice
- - `bytes_out` / `BytesOut` : The number of bytes that were donwloaded
-   from the user's files during this slice
+ * `BucketRead` -- listing the files in a bucket (`GET /bucket`)
+ * `BucketStat` -- checking the existence of a bucket (`HEAD /bucket`)
+ * `BucketCreate` -- creating a bucket (`PUT /bucket`)
+ * `BucketDelete` -- deleting a bucket (`DELETE /bucket`)
+ * `BucketUnknown` -- unknown bucket operation (`?? /bucket`)
+ 
+ * `BucketReadACL` -- retrieving the ACL of a bucket (`GET /bucket?acl`)
+ * `BucketStatACL` -- checking the existence of a bucket (`HEAD /bucket?acl`)
+ * `BucketWriteACL` -- changing the ACL of a bucket (`PUT /bucket?acl`)
+ * `BucketUnknownACL` -- unknown bucket ACL operation (`?? /bucket?acl`)
+ 
+ * `KeyRead` -- fetching a object (`GET /bucket/key`)
+ * `KeyStat` -- checking the existence of a object (`HEAD /bucket/key`)
+ * `KeyWrite` -- uploading a object (`PUT /bucket/key`)
+ * `KeyDelete` -- deleting a object (`DELETE /bucket/key`)
+ * `KeyUnknown` -- unknown object operation (`?? /bucket/key`)
+ 
+ * `KeyReadACL` -- retrieving the ACL of a key (`GET /bucket/key?acl`)
+ * `KeyStatACL` -- checking the existence of a object (`HEAD /bucket/key?acl`)
+ * `KeyWriteACL` -- changing the ACL of a object (`PUT /bucket/key?acl`)
+ * `KeyUnknownACL` - unknown key ACL operation (`?? /bucket/key?acl`)
+ 
+ * `UnknownGET` -- a `GET` was issued on an unrecognized resource;
+   likely means that the `riak_moss_access_logger:operation/1`
+   function is out of date
+ * `UnknownHEAD` -- see `UnknownGET`
+ * `UnknownPUT` -- see `UnknownGET`
+ * `UnknownPOST` -- see `UnknownGET`
+ * `UnknownDELETE` -- see `UnknownGET`
 
 ### Lookup Errors
 
@@ -207,35 +247,23 @@ following.
 
 JSON:
 
-    {"access":[
-        {"node":"riak_moss@127.0.0.1",
-         "samples":[
-             {"start_time":"20120130T140800Z",
-              "end_time":"20120130T140900Z",
-              "bytes_out":0,
-              "in_bytes":8721}]},
-        {"errors":[
-             {"start_time":"20120130T140900Z",
-              "end_time":"20120130T141000Z",
-              "reason":"timeout"}]}],
-     "storage":"not_requested"}
+    {"Access":[
+       {"Errors":[
+          {"StartTime":"20120315T160000Z",
+           "EndTime":"20120315T170000Z",
+           "Reason":"timeout"}]}],
+     "Storage":"not_requested"}
 
 XML:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
-        <Access>
-            <Node name="riak_moss@127.0.0.1">
-                <Sample start="20120130T140800Z" end="20120130T140900Z">
-                    <BytesOut>0</BytesOut>
-                    <in_bytes>8721</in_bytes>
-                </Sample>
-            </Node>
-            <Errors>
-                <Sample start="20120130T140900Z" end="20120130T141000Z">
-                    <Reason>timeout</Reason>
-                </Sample>
-            </Errors>
-        </Access>
-        <Storage>not_requested</Storage>
+      <Access>
+        <Errors>
+          <Sample StartTime="20120315T160000Z" EndTime="20120315T170000Z">
+            <Reason>timeout</Reason>
+          </Sample>
+        </Errors>
+      </Access>
+      <Storage>not_requested</Storage>
     </Usage>
