@@ -15,7 +15,7 @@ The 10k ft. view of RCS storage logging is:
 
  1. Storage is calculated for all users either:
     1. on a regular schedule
-    1. or when manually triggered with the `moss_usage` script
+    1. or when manually triggered with the `riak-cs-storage` script
  1. Each user's sum is stored in an object named for the timeslice in
  which the aggregation happened.  Sums are broken down by bucket.
 
@@ -67,7 +67,7 @@ Riak cluster.
 ## Scheduling and Manual Triggering
 
 Triggering the storage calculation is a matter of setting up a regular
-schedule or manually starting the process via the `moss_usage` script.
+schedule or manually starting the process via the `riak-cs-storage` script.
 
 ### Regular Schedules
 
@@ -96,14 +96,48 @@ automatically.
 ### Manual Triggering
 
 If you would rather trigger storage calculations manually, simply use
-the `start_storage` command in the `moss_usage` script:
+the `batch` command in the `riak-cs-storage` script:
 
-    $ moss_usage start_storage
+    $ riak-cs-storage batch
     Batch storage calculation started.
 
 If there is already a calculation in progress, or if starting the
 calculation fails for some other reason, the script will print an
 error message saying so.
+
+### Further Control
+
+In-process batch calulations can also be paused or canceled using the
+`riak-cs-storage` script.
+
+To pause an in-process batch, use:
+
+    $ riak-cs-storage pause
+    The calculation was paused.
+
+To resume a paused batch, use:
+
+    $ riak-cs-storage resume
+    The calculation was resumed.
+    
+To cancel an in-process batch (whether paused or active), use:
+
+    $ riak-cs-storage cancel
+    The calculation was canceled.
+
+You can also retrieve the current state of the daemon by using the
+`status` command.  The first line will indicate whether the daemon is
+idle, active, or paused, and it will be followed by further details
+based on progress.  For example:
+
+    A storage calculation is in progress
+      Schedule: none defined
+      Last run started at: 20120316T204135Z
+      Current run started at: 20120316T204203Z
+      Next run scheduled for: unknown/never
+      Elapsed time of current run: 3
+      Users completed in current run: 1
+      Users left in current run: 4
 
 ## Results
 
