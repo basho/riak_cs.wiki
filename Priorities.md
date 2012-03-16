@@ -49,6 +49,7 @@
 ## Medium to long term post-1.0
 * Even more testing.
 * Decouple from the s3 api and authentication schemes so we are not permanently bound in that regard
+* Break out modules of code used by `riak_cs` and `stanchion` into something like `riak_cs_core`.
 * Investigate and decide on a more long-term solution for request serialization for things requiring global namespacing
 * Expand s3 api support.
 * Other authentication options OOTB
