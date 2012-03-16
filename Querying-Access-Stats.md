@@ -65,7 +65,7 @@ To request that access results be included, pass the query parameter
 `a` to the resource (any true-ish value will work, including just the
 bare `a`, `t`, `true`, `1`, `y`, and `yes`):
 
-    curl http://localhost:8080/usage/8NK4FH2SGKJJM8JIP2GU
+    curl http://localhost:8080/usage/8NK4FH2SGKJJM8JIP2GU?a
 
 JSON (reformatted for easy reading):
 
