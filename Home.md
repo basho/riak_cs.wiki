@@ -4,6 +4,7 @@ Welcome to the MOSS wiki!
 * [[Migrating from other Providers|Cloud Migration]]
 * [[Creating a User]]
 * [[Querying Access Stats]]
+* [[Querying Storage Stats]]
 
 ## Setup
 * [[Riak Configuration]]
@@ -16,6 +17,7 @@ Welcome to the MOSS wiki!
 * [[Large Files]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Logging Access Stats]]
+* [[Logging Storage Stats]]
 * [[Large-File FSM Checkpointing]]
 * [[Large-File Process Responsibilities]]
 * [[ACLs]]
