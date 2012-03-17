@@ -9,6 +9,12 @@ resource.
 For information about access stats are logged, please read
 [[Logging Access Stats]].
 
+The following sections discuss accessing the access stats using bare
+HTTP requests, using query parameters to specify the types and date
+ranges of information to include.  For information on using `s3cmd`
+(or other tools) to fetch stats as S3 objects, skip to the section
+titled "The Magic `usage` Bucket".
+
 ## Choosing the Result Format
 
 Results are available as either JSON or XML.  Request the appropriate
@@ -154,6 +160,42 @@ may change, but is currently:
 
 Or, more simply, the default `s` is "now" and the default `e` is equal
 to `s`.
+
+## The Magic `usage` Bucket
+
+If you would prefer to use `s3cmd` or another S3 library to fetch
+access stats, you may do so by referencing objects in the global
+`usage` bucket.  The format for objects in the usage bucket is:
+
+    s3://usage/UserKeyId/Options/StartTime/EndTime
+
+That is, in the usage bucket, this is a sub-bucket named for the
+user's `key_id` (the `UserKeyId` part of the path).
+
+Inside the user's bucket is a sub-bucket named for the contents and
+their representation (the `Options` part of the path).  This portion
+should be:
+
+ * `aj` to receive access stats as JSON data
+ * `ax` to receive access stats as XML data
+
+The next two portions of the path, `StartTime` and `EndTime` are the
+start and end times for the window to report, respectively.  These
+take the same ISO8601 format that the `s` and `e` query parameters
+take in the other request method.
+
+As an example, making the same request as the last example, for
+JSON-format access stats between 2:00pm and 4:00pm GMT on January 30,
+2012, looks like this:
+
+    s3cmd get s3://usage/8NK4FH2SGKJJM8JIP2GU/aj/20120315T140000Z/20120315T160000Z
+
+*NOTE*: All objects in the `usage` bucket are read-only.  `PUT` and
+`DELETE` requests will fail for them.
+ 
+*NOTE*: Regular users are only allowed to accss the stats bucket for
+ their own `key_id`.  The admin user is allowed to access any stat
+ bucket.
 
 ## Interpretting the Results
 

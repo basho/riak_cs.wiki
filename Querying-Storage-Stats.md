@@ -15,7 +15,6 @@ the parameters for specifying the time slice, are the same as they are
 for [[Querying Storage Stats]].  Please refer to the descriptions
 there for more details.
 
-    
 ## Enable Storage Results
 
 The usage HTTP resource provides both access and storage statistics.
@@ -57,6 +56,21 @@ XML (reformatted for easy reading):
 
 There are no stats included in this report because the default time
 span is "now", which is not available in the archives.
+
+### S3 Object-style Access
+
+As described in [[Querying Access Stats]], these stats are also
+available as S3 objects.  To add storage statistics to the result, at
+the character `b` to the `Options` portion of the object's path.  For
+example, the following command would produce storage statistics in XML
+format:
+
+    s3cmd get s3://usage/8NK4FH2SGKJJM8JIP2GU/bx/20120315T140000Z/20120315T160000Z
+
+You may also pass both `b` and `a` as `Options` to fetch both types of
+stats, as in:
+
+    s3cmd get s3://usage/8NK4FH2SGKJJM8JIP2GU/abx/20120315T140000Z/20120315T160000Z
 
 ## Interpretting the Results
 
