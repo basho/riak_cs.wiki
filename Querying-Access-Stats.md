@@ -247,6 +247,8 @@ The operation types that are currently tracked are:
 
  * `ListBuckets` -- listing a user's buckets (`GET /`)
 
+ * `UsageRead` -- reading a user's usage stats (`GET /usage/user/*`)
+
  * `BucketRead` -- listing the files in a bucket (`GET /bucket`)
  * `BucketStat` -- checking the existence of a bucket (`HEAD /bucket`)
  * `BucketCreate` -- creating a bucket (`PUT /bucket`)
