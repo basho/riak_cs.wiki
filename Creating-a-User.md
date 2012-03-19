@@ -1,6 +1,6 @@
 To create a user account you simply need to provide a username and do an HTTP POST. Here's an example:
 
-    curl http://localhost:8080/user --data "email=foobar@foobar.com&name=foo%20bar"
+    curl -X POST http://localhost:8080/user --data "email=foobar@foobar.com&name=foo%20bar"
 
 The response will be JSON and look something like:
 
