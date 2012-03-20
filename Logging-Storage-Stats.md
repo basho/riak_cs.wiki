@@ -189,7 +189,7 @@ per bucket.  The key is a combination of the user's `key_id` and the
 timestamp of the timeslice for which the calculation was run.
 
 The period for storage archival is separate from the period for access
-archival.  The storage archival period is configured the byte
+archival.  The storage archival period is configured by the
 `riak_moss` application environment variable `storage_archive_period`.
 The default is 86400 (one day).  This is because storage calculations
 are expected to be archived much less often than access logs, so
