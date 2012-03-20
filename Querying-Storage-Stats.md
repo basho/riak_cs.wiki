@@ -60,7 +60,7 @@ span is "now", which is not available in the archives.
 ### S3 Object-style Access
 
 As described in [[Querying Access Stats]], these stats are also
-available as S3 objects.  To add storage statistics to the result, at
+available as S3 objects.  To add storage statistics to the result, add
 the character `b` to the `Options` portion of the object's path.  For
 example, the following command would produce storage statistics in XML
 format:
