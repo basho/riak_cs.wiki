@@ -59,10 +59,10 @@ If the path that you added to Riak's `app.config` is returned, your
 node is configured correct.  If instead, the atom `non_existing` is
 returned, Riak was unable to find the RCS code.
 
-*Note*: currently the only two RCS modules needed for the storage
-calculation are `riak_moss_storage` and `riak_moss_lfs_utils`.  If
-necessary, it will suffice to expose only these two modules to the
-Riak cluster.
+*Note*: currently the only three RCS modules needed for the storage
+calculation are `riak_moss_storage`, `riak_moss_manifest`, and
+`riak_moss_manifest_resolution`.  If necessary, it will suffice to
+expose only these three modules to the Riak cluster.
 
 ## Scheduling and Manual Triggering
 
@@ -168,7 +168,7 @@ For each bucket that a user owns, a MapReduce query is run.  The
 query's inputs are the list of the keys in the bucket (the input is
 `<<"BucketName">>`, so the keys stay on the server).  The query then
 has two phases: a map that produces tuples of the form `{1,
-ByteSize(File)}` (if active, `{0,0}` if inactive), and a reduce that
+ByteSize(File)}` (if active; nothing if inactive), and a reduce that
 sums those tuples element-wise.  The result is one tuple whose first
 element is the number of files in the bucket, and whose second is the
 total number of bytes stored in that file.
