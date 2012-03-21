@@ -143,7 +143,7 @@ schedule its next archival in the past (that is, after sending a log
 accumulation for interval N to the archiver, it finds that the end of
 interval N+1 has already passed), the logger will drop the backlog in
 its message box by exiting and allowing its supervisor to restart it.
-Just befor exiting, it will print an error message describing how far
+Just before exiting, it will print an error message describing how far
 behind it was:
 
     09:56:02.584 [error] Access logger is running 302 seconds behind, skipping 0 log messages to catch up
