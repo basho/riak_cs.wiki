@@ -11,9 +11,9 @@
   * Support non-default ACL at bucket creation time (`x-amz-acl` header) (*Kelly*) **Merged**
 * Usage and billing (*Bryan*)
 * Sibling resolution
-  * Completion and merging of get and put fsm changes including resolution code. (*Reid*, *Kelly*)
+  * Completion and merging of get and put fsm changes including resolution code. (*Reid*, *Kelly*) **Merged**
   * Changes to delete fsm (*Reid* or *Kelly*)
-  * Finish updates for fsm tests (*Reid*, *Kelly*)
+  * Finish updates for fsm tests (*Reid*, *Kelly*) **Merged**
 * Make adjustments so bucket and key names are more concise (*Scott* and/or *Reid*)
   * S3 bucket -> fixed length ID assignment by Stanchion? (SLF: Kelly, please confirm) (Kelly: Yes)
   * Migration/conversion process for AT&T and anybody else (*Scott* and/or DAs?) *This may become unnecessary if AT&T does let us start from scratch. Will have to check with Tony for more on this.*
