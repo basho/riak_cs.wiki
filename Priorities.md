@@ -22,7 +22,7 @@
 * Add verbose/debugging option to MOSS FSMs to return additional
   info. E.g. underlying UUID, # failures to write chunks, PB reconnect
   count. *Is adding lager statements at debug level and using
-  `lager:set_loglevel` sufficient?*
+  `lager:set_loglevel` sufficient?* **Started**
 * More graceful handling of `moss -> riak` connection failures 
 * Automate release verification script. Include any useful regression scripts from prs as appropriate **Started**
 * Testing (*All*)
