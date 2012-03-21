@@ -13,7 +13,7 @@ Welcome to the MOSS wiki!
 
 ## Testing
 * [[Release Verification]]
-* [[1.0 Test Plan|1.0-Test-Plan]]
+* [[1.0 Test Plan|1.0-Testing-Checklist]]
 
 ## Internals
 * [[Large Files]]
