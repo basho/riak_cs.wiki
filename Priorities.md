@@ -1,30 +1,30 @@
 ## 1.0
 * Manifest changes: (late edit by SLF 08 March 2012): (*Scott*)
-  * Add cluster-id member to manifest record
+  * Add cluster-id member to manifest record **Merged**
   * Add proplist() member to manifest record, to allow greater flexibility for not-present-in-every-record
-    data as well as for additions to the record where we don't yet want to change the size of the record.
+    data as well as for additions to the record where we don't yet want to change the size of the record. **Merged**
   * Migration/conversion func for AT&T and anybody else (*Scott*) *This may become unnecessary if AT&T does let us start from scratch. Will have to check with Tony for more on this.*
-* Data structure version numbering review (*Scott*)
+* Data structure version numbering review (*Scott*) **Done**
 * gen_server & related call timeout review: use `infinity` for all 100% intra-VM calls (*Scott*)
 * ACLs
-  * Objects ACLs (*Kelly*)
+  * Objects ACLs (*Kelly*) **Merged**
   * Support non-default ACL at bucket creation time (`x-amz-acl` header) (*Kelly*) **Merged**
-* Usage and billing (*Bryan*)
+* Usage and billing (*Bryan*) **In Review**
 * Sibling resolution
   * Completion and merging of get and put fsm changes including resolution code. (*Reid*, *Kelly*) **Merged**
-  * Changes to delete fsm (*Reid* or *Kelly*)
+  * Changes to delete fsm (*Reid* or *Kelly*) **Merged**
   * Finish updates for fsm tests (*Reid*, *Kelly*) **Merged**
-* Make adjustments so bucket and key names are more concise (*Scott* and/or *Reid*)
+* Make adjustments so bucket and key names are more concise (*Scott* and/or *Reid*) **Merged**
   * S3 bucket -> fixed length ID assignment by Stanchion? (SLF: Kelly, please confirm) (Kelly: Yes)
   * Migration/conversion process for AT&T and anybody else (*Scott* and/or DAs?) *This may become unnecessary if AT&T does let us start from scratch. Will have to check with Tony for more on this.*
-* Updates to fs backend for async folding, etc. (*Scott*)
-* Document multi-backend setup and communicate to Bonnie for inclusion in official docs (*Scott*)
+* Updates to fs backend for async folding, etc. (*Scott*) **Done**
+* Document multi-backend setup and communicate to Bonnie for inclusion in official docs (*Scott*) 
 * Add verbose/debugging option to MOSS FSMs to return additional
   info. E.g. underlying UUID, # failures to write chunks, PB reconnect
   count. *Is adding lager statements at debug level and using
   `lager:set_loglevel` sufficient?*
-* More graceful handling of `moss -> riak` connection failures
-* Automate release verification script. Include any useful regression scripts from prs as appropriate
+* More graceful handling of `moss -> riak` connection failures 
+* Automate release verification script. Include any useful regression scripts from prs as appropriate **Started**
 * Testing (*All*)
 
 ## Immediately post-1.0
