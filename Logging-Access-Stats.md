@@ -92,7 +92,7 @@ disconnecting).
 The `BytesOut` stat is normally extracted from the log information
 automatically, by using the value that Webmachine has counted for the
 response length.  A resource may also hint to the logger how many
-bytes it *expects* to send in the response by returninging the
+bytes it *expects* to send in the response by returning the
 modified `wrq` structure returned by calling
 `riak_moss_access_logger:expect_bytes_out(Count, RD)`.  If this hint
 is present, then the number that Webmachine has counted will be
