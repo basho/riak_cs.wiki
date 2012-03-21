@@ -1,6 +1,7 @@
 Welcome to the MOSS wiki!
 
 ## General
+* [[Current Priorities|Priorities]]
 * [[Migrating from other Providers|Cloud Migration]]
 * [[Creating a User]]
 * [[Querying Access Stats]]
@@ -12,6 +13,7 @@ Welcome to the MOSS wiki!
 
 ## Testing
 * [[Release Verification]]
+* [[1.0 Test Plan|1.0-Test-Plan]]
 
 ## Internals
 * [[Large Files]]
