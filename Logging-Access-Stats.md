@@ -126,15 +126,19 @@ slice's accsses.
 
 The length of the log flushing interval is configured by the
 `riak_moss` application environment variable
-`access_log_flush_interval`.  The value is expressed as an integer
-number of seconds.
+`access_log_flush_factor`.  The value is expressed as an integer
+divisor of the `access_archive_period` setting.  That is, if
+`access_log_flush_factor` is 5, and `access_archive_period` is 3600
+(== 1 hour) seconds, the log will be flushed every 720 seconds (== 12
+minutes), which is 5 times per archive period.
 
-All intervals start at midnight, and then repeat through the day,
-regardless of when MOSS is started.  That is, an interval of 30
-minutes will mean archival is triggered at 12:30am, 1:00am, 1:30am,
-etc.
+The value of `access_log_flush_factor` must be an integer factor of
+`access_archive_period`.  If the factor does not divide the period
+evenly, an error will be printed in the log, and the Riak CS node will
+refuse to start.
 
-The default value for `access_log_flush_interval` is 3600 (one hour).
+The default value for `access_log_flush_factor` is 1 (once per archive
+period).
 
 ### Backlog Caveat
 
