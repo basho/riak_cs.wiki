@@ -55,3 +55,4 @@
 * Other authentication options OOTB
 * Encryption support
 * Much, much more...
+* Look into compression
