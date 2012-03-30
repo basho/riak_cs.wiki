@@ -90,6 +90,15 @@ use:
 
     {storage_schedule, ["0600", "1800"]}
 
+*Important*: When using multiple times in a storage schedule, they
+must be scheduled for different archive periods (see details for
+`storage_archive_period` in the Archival section below).  Extra
+scheduled times in the same archive period are skipped.  This is
+intended to allow more than one Riak CS node to calculate storage
+stats concurrently, as they will take notice of users already
+calcuated by other nodes and skip them (see details in the Manual
+Triggering section about overriding this behavior).
+
 By default, no schedule is specified, so the calculation is never done
 automatically.
 
@@ -104,6 +113,15 @@ the `batch` command in the `riak-cs-storage` script:
 If there is already a calculation in progress, or if starting the
 calculation fails for some other reason, the script will print an
 error message saying so.
+
+By default, a manually-triggered calculation run will skip users that
+have already been calculated in the current archive period (see the
+Archival section below for details about `storage_archive_period`).
+If you would rather calculate an additional sample for every user in
+this period, add the `--recalc` (or `-r` for short) option to the
+commandline:
+
+    $ riak-cs-storage batch -r  # force recalculation of every user
 
 ### Further Control
 
