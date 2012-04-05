@@ -167,6 +167,12 @@ access stats, you may do so by referencing objects in the global
 
     s3://usage/UserKeyId/Options/StartTime/EndTime
 
+Or, if `/` is automatically quoted (`%2f`) by your client, the `.`
+character may be used (this is also nicer for s3cmd, since it will
+automatically choose a more useful name for the file it creates):
+
+    s3://usage/UserKeyId.Options.StartTime.EndTime
+
 That is, in the usage bucket, this is a sub-bucket named for the
 user's `key_id` (the `UserKeyId` part of the path).
 
