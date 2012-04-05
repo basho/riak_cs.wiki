@@ -138,6 +138,20 @@ refuse to start.
 The default value for `access_log_flush_factor` is 1 (once per archive
 period).
 
+### Log Size Trigger for Archival
+
+Archival of the access log will also be triggered if the number of
+records waiting to be archived reaches a configurable level.  When the
+threshold is reached, all accumulated records are transfered to the
+archiver, which writes out a sample with "now" as the end-time.
+Accumulation is then restarted with "now" as the start-time, and will
+continue until either the end of the time interval, or until the log
+threshold is reached again.
+
+This level is configured by the `riak_moss` application environment
+variable `access_log_flush_size`.  Its default value is `1000000` (one
+million).
+
 ### Backlog Caveat
 
 If the logger finds itself so far behind that it would need to
