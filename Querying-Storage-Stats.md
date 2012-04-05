@@ -1,7 +1,5 @@
 # Querying a User's Storage Statistics
 
-**Unreleased Feature**
-
 Storage stats are tracked on a per-user basis, as rollups for slices of
 time.  Querying these stats is done via the `/usage/$USER_KEY_ID`
 resource.

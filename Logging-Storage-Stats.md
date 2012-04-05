@@ -1,7 +1,5 @@
 # Logging User Storage Statistics
 
-**Unreleased Feature**
-
 Storage stats are tracked on a per-user basis, as rollups for slices of
 time.  They are stored in the same Riak cluster as other MOSS data, in
 the `moss.storage` bucket.
