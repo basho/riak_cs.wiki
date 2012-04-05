@@ -159,6 +159,19 @@ may change, but is currently:
 Or, more simply, the default `s` is "now" and the default `e` is equal
 to `s`.
 
+### Time Span Limit
+
+To prevent excessive time and memory from being consumed accidentally,
+the amount of time that may be retrieved in any request is limited.
+
+The limit is configured by the `riak_moss` application environment
+variable `usage_request_limit`.  The value is expressed as an integer
+number of archive intervals (see [[Logging Access Stats]] for a
+description of archive intervals).
+
+The default value is `744`, which is 31 days at the default archive
+interval of one hour.
+
 ## The Magic `usage` Bucket
 
 If you would prefer to use `s3cmd` or another S3 library to fetch
