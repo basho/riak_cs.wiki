@@ -156,3 +156,31 @@ to tune things like "slow" and "long", used previously:
 4. `partial_upload_delete_time`
 
 They're commenting [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
+
+The typical lifecycle for a file that has
+been deleted (or overwritten) is to first go
+into the `pending_delete` state. It stays here
+for (by default) 24-hours before the actual
+blocks are deleted. This is so that we don't
+delete the blocks out from under slow readers,
+or actors that are in network partitions. The
+`delete_leeway_time` allows for control over
+the minimum time that manifests remain
+in this state. Once all of the blocks have been
+deleted, the manifest enters the `deleted` state,
+where it remains, as a tombstone, for
+`delete_tombstone_time`.
+
+We call the GC implementation lazy because collection
+only happens when you observe a manifest that needs
+garbage collecting. We don't, for example, set a
+timer for 24-hours when you delete something, for the
+blocks to be deleted 24-hours later. This means that there
+are certain access patterns that can cause garbage to get
+accumulated. We might consider a reaper process that occasionaly
+goes through the cluster, looking for these situations.
+
+There is pure function that determines whether
+a manifest needs GC or not, [located here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/src/riak_moss_manifest.erl#L121-L161).
+
+### TODO: document pruning of delete tombstones
