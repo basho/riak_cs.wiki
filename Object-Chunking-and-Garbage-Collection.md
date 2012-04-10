@@ -62,6 +62,8 @@ not just a single manifest. Furthermore, `{allow_mult, true}` is
 set on this bucket, so there may be several siblings, each which
 are a collection of manifests. Depending on the operation, a piece
 of code may examine all of the manifests, or only a particular one.
+The erlang record definition for manifests is well commented
+[here](https://github.com/basho/riak_moss/blob/1.0.0/include/riak_moss.hrl#L65-L186).
 
 Individual blocks are immutable, as they include the UUID
 as part of their key. They can however, be deleted.
@@ -134,8 +136,8 @@ which we'll talk about later.
 
 ## Garbage Collection
 
-Moss implements lazy, distributed probabilistic
-garbage collection. It has a lot in common with
+Moss implements lazy, distributed
+garbage collection, with no consensus. It has a lot in common with
 how we do [vector clock pruning](http://wiki.basho.com/Vector-Clocks.html#Vector-Clock-Pruning).
 Let's start with the negative tradeoffs this
 implementation makes:
@@ -157,9 +159,9 @@ to tune things like "slow" and "long", used previously:
 3. `retry_delete_time`
 4. `partial_upload_delete_time`
 
-They're commenting [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
+They're commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
 
-The typical lifecycle for a file that has
+The lifecycle for a file that has
 been deleted (or overwritten) is to first go
 into the `pending_delete` state. It stays here
 for (by default) 24-hours before the actual
