@@ -99,7 +99,7 @@ Note, each of these operations
 might also spawn off garbage collection,
 which we'll talk about later.
 
-* GET:
+* `GET`:
     1. Retrieve manifests
     2. Resolve siblings
     3. Select all `active` manifests, and
@@ -115,7 +115,7 @@ which we'll talk about later.
     rule-of-thumb, don't make a write to Riak
     _just_ to resolve siblings.
 
-* PUT:
+* `PUT`:
     1. Create a new manifest (with fresh UUID)
     in the `writing` state. Once all of the blocks
     have been written, change the state to `active`.
@@ -124,8 +124,35 @@ which we'll talk about later.
     we resolve siblings, and write back with the correct
     vector clock.
 
-* DELETE:
+* `DELETE`:
     1. Retrieve manifests
     2. Resolve siblings
     3. Select all `active` manifests, and mark them
     as `pending_delete`.
+
+## Garbage Collection
+
+Moss implements lazy, distributed probabilistic
+garbage collection. It has a lot in common with
+how we do [vector clock pruning](http://wiki.basho.com/Vector-Clocks.html#Vector-Clock-Pruning).
+Let's start with the negative tradeoffs this
+implementation makes:
+
+1. A "slow" reader may have blocks GC'd as it's
+reading a file.
+
+2. A read from vnodes that have been in a "long"
+network partition (including machine failure, etc.),
+might return a manifest that claims to be in the
+`active` state, but has since been deleted and had
+some or all of the blocks garbage collected.
+
+The GC implementation gives the deployer four knobs
+to tune things like "slow" and "long", used previously:
+
+1. `delete_leeway_time`
+2. `delete_tombstone_time`
+3. `retry_delete_time`
+4. `partial_upload_delete_time`
+
+They're commenting [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
