@@ -9,6 +9,8 @@ Once it's done, it should subsume these pages:
 * [FSM Checkpointing](https://github.com/basho/riak_moss/wiki/Large-file-fsm-checkpointing)
 * [Garbage Collection](https://github.com/basho/riak_moss/wiki/Garbage-Collection)
 
+----
+
 ### Note:
 The large file material here should
 be valid for Riak CS 1.0, and the GC
