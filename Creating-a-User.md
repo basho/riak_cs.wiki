@@ -27,6 +27,6 @@ as a method of user identification when granting or revoking ACL permissions.
 
 * JSON `id` -> `USER_CANONICAL_ID` for use with `--acl-grant` or `--acl-revoke` options
 
-## Making an existing user into an adamin
+## Making an existing user into an admin
 
 Once a user has been created, you can configure that user as an admin by editing the replacing the ```admin_key``` and ```admin_secret``` in ```etc/app.config``` with the users credentials.  Once done, do not forget to update the same credentials in ```stanchion```.
