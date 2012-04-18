@@ -30,6 +30,7 @@
 * http://s3.amazonaws.com/private.downloads.basho.com/riak_moss/880e98/0.1.2/ubuntu/lucid/riak-moss_0.1.2-1_amd64.deb.sha
 * http://s3.amazonaws.com/private.downloads.basho.com/riak_moss/880e98/0.1.2/ubuntu/natty/riak-moss_0.1.2-1_amd64.deb
 * http://s3.amazonaws.com/private.downloads.basho.com/riak_moss/880e98/0.1.2/ubuntu/natty/riak-moss_0.1.2-1_amd64.deb.sha
+
 ### 0.1.1
  - http://s3.amazonaws.com/private.downloads.basho.com/riak_moss/880e98/0.1.1/riak-moss_0.1.1-1_amd64.deb
  
