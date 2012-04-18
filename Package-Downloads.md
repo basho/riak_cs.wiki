@@ -66,5 +66,6 @@
 * http://s3.amazonaws.com/private.downloads.basho.com/stanchion/bffb2d/0.1.0/ubuntu/lucid/stanchion_0.1.0-1_amd64.deb.sha
 * http://s3.amazonaws.com/private.downloads.basho.com/stanchion/bffb2d/0.1.0/ubuntu/natty/stanchion_0.1.0-1_amd64.deb
 * http://s3.amazonaws.com/private.downloads.basho.com/stanchion/bffb2d/0.1.0/ubuntu/natty/stanchion_0.1.0-1_amd64.deb.sha
+
 ### 0.1.0
  - http://private.downloads.basho.com/stanchion/bffb2d/0.1.0/stanchion_0.1.0-1_amd64.deb
