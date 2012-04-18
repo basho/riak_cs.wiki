@@ -1,18 +1,44 @@
-  
-  
-  
-  
-  
-  
- **Nothing to see here right now, packages are pulled for a pending fix - JM**
-  
-  
-  
-  
-  
-  
-  
-  
+# Current Packages
+
+## Moss
+
+### 1.0.1
+
+#### Internal
+https://corp-ec2.basho/builds/riak-cs/1.0/1.0.1/
+
+#### External
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/rhel/5/riak-cs-1.0.1-1.el5.x86_64.rpm  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/rhel/5/riak-cs-1.0.1-1.el5.x86_64.rpm.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/rhel/6/riak-cs-1.0.1-1.el6.x86_64.rpm  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/rhel/6/riak-cs-1.0.1-1.el6.x86_64.rpm.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/riak-cs-1.0.1.tar.gz  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/ubuntu/lucid/riak-cs_1.0.1-1_amd64.deb  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/ubuntu/lucid/riak-cs_1.0.1-1_amd64.deb.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/ubuntu/natty/riak-cs_1.0.1-1_amd64.deb  
+*  http://s3.amazonaws.com/private.downloads.basho.com/riak-cs/13c531/1.0.1/ubuntu/natty/riak-cs_1.0.1-1_amd64.deb.sha  
+
+
+## Stanchion
+
+### 1.0.1
+
+#### Internal
+https://corp-ec2.basho/builds/stanchion/1.0/1.0.1/
+
+#### External
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/rhel/5/stanchion-1.0.1-1.el5.x86_64.rpm  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/rhel/5/stanchion-1.0.1-1.el5.x86_64.rpm.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/rhel/6/stanchion-1.0.1-1.el6.x86_64.rpm  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/rhel/6/stanchion-1.0.1-1.el6.x86_64.rpm.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/stanchion-1.0.1.tar.gz  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/ubuntu/lucid/stanchion_1.0.1-1_amd64.deb  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/ubuntu/lucid/stanchion_1.0.1-1_amd64.deb.sha  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/ubuntu/natty/stanchion_1.0.1-1_amd64.deb  
+*  http://s3.amazonaws.com/private.downloads.basho.com/stanchion/5bd9d7/1.0.1/ubuntu/natty/stanchion_1.0.1-1_amd64.deb.sha  
+
+----
+
 # Old Packages
 ## Moss
 ### 1.0.0
