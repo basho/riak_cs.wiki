@@ -42,14 +42,14 @@ bare `b`, `t`, `true`, `1`, `y`, and `yes`):
 JSON (reformatted for easy reading):
 
     {"Access":"not_requested",
-     "Storage":[{"Errors":[]}]}
+     "Storage":{"Samples":[],"Errors":[]}}
 
 XML (reformatted for easy reading):
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
       <Access>not_requested</Access>
-      <Storage><Errors/></Storage>
+      <Storage><Samples/><Errors/></Storage>
     </Usage>
 
 There are no stats included in this report because the default time
@@ -92,11 +92,13 @@ have a sample similar to the following.
 JSON (reformatted for easy reading):
 
     {"Access":"not_requested",
-     "Storage":[{"StartTime":"20120316T123318Z",
-                 "EndTime":"20120316T123319Z",
-                 "foo":{"Objects":1,"Bytes":32505856},
-                 "bar":{"Objects":4,"Bytes":130023424}},
-                {"Errors":[]}]}
+     "Storage":{
+        "Samples":[
+           {"StartTime":"20120316T123318Z",
+            "EndTime":"20120316T123319Z",
+            "foo":{"Objects":1,"Bytes":32505856},
+            "bar":{"Objects":4,"Bytes":130023424}}],
+        "Errors":[]}}
 
 XML (reformatted for easy reading):
 
@@ -104,16 +106,18 @@ XML (reformatted for easy reading):
     <Usage>
       <Access>not_requested</Access>
       <Storage>
-        <Sample StartTime="20120316T123318Z" EndTime="20120316T123319Z">
-          <Bucket name="hooray">
-            <Objects>1</Objects>
-            <Bytes>32505856</Bytes>
-          </Bucket>
-          <Bucket name="foo6">
-            <Objects>4</Objects>
-            <Bytes>130023424</Bytes>
-          </Bucket>
-        </Sample>
+        <Samples>
+          <Sample StartTime="20120316T123318Z" EndTime="20120316T123319Z">
+            <Bucket name="hooray">
+              <Objects>1</Objects>
+              <Bytes>32505856</Bytes>
+            </Bucket>
+            <Bucket name="foo6">
+              <Objects>4</Objects>
+              <Bytes>130023424</Bytes>
+            </Bucket>
+          </Sample>
+        </Samples>
         <Errors/>
       </Storage>
     </Usage>
