@@ -9,7 +9,7 @@ To expose the necessary Riak CS modules to Riak and instruct Riak
 to use the custom multibackend, edit Riak's `app.config` file, and
 add this to the `riak_kv` section:
 
-    {add_paths, ["/usr/lib64/riak-cs/lib/riak_moss-X.Y.Z/ebin/"]}
+    {add_paths, ["/usr/lib64/riak-cs/lib/riak_moss-X.Y.Z/ebin/"]},
     {storage_backend, riak_cs_kv_multi_backend},
         {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
         {multi_backend_default, be_default},
