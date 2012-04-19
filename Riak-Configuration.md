@@ -9,7 +9,7 @@ To expose the necessary Riak CS modules to Riak and instruct Riak
 to use the custom multibackend, edit Riak's `app.config` file, and
 add this to the `riak_kv` section:
 
-    {add_paths, ["/usr/lib64/riak-cs/lib/riak_moss-X.Y.Z/ebin/"]},
+    {add_paths, ["RIAK-CS-CODE-PATH"]},
     {storage_backend, riak_cs_kv_multi_backend},
         {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
         {multi_backend_default, be_default},
@@ -25,6 +25,18 @@ add this to the `riak_kv` section:
          ]},
 
 where `X.Y.Z` is the version of Riak CS you have installed.
+
+Replace `RIAK-CS-CODE-PATH` with the appropriate directory listed below.
+
+            Riak CS Linux code path:
+                /usr/lib64/riak-cs/lib/riak_moss-*/ebin
+
+            Riak CS Solaris code path:
+                /opt/riak-cs/lib/riak_moss-*/ebin
+
+            Developer source (after a "make stage" or "make dev" compilation):
+                ./rel/riak-cs/lib/riak_moss-*/ebin
+
 Replace all instances of `DATADIR` with the appropriate directory 
 listed below that will be storing Riak's data.
 
