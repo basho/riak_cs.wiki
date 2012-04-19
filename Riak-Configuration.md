@@ -41,7 +41,7 @@ Replace `RIAK-CS-CODE-PATH` with the appropriate directory listed below.
                 /opt/riak-cs/lib/riak_moss-*/ebin
 
             Developer source (after a "make stage" or "make dev" compilation):
-                ./rel/riak-cs/lib/riak_moss-*/ebin
+                $PATH-TO-MOSS-REPO/rel/riak-cs/lib/riak_moss/ebin
 
 Replace all instances of `DATADIR` with the appropriate directory 
 listed below that will be storing Riak's data.
