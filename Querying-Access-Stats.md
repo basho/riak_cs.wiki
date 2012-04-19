@@ -73,14 +73,14 @@ bare `a`, `t`, `true`, `1`, `y`, and `yes`):
 
 JSON (reformatted for easy reading):
 
-    {"Access":[{"Errors":[]}],
+    {"Access":{"Nodes":[],"Errors":[]},
      "Storage":"not_requested"}
 
 XML (reformatted for easy reading):
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
-      <Access><Errors/></Access>
+      <Access><Nodes/><Errors/></Access>
       <Storage>not_requested</Storage>
     </Usage>
 
@@ -112,14 +112,15 @@ and 4:00pm (GMT) on January 30, 2012:
 
 JSON:
 
-    {"Access":[
-       {"Node":"riak_moss@127.0.0.1",
-        "Samples":[{"StartTime":"20120315T150000Z",
-                    "EndTime":"20120315T152931Z",
-                    "KeyWrite":{"BytesIn":32505856,"Count":1},
-                    "KeyRead":{"BytesOut":32505856,"Count":1},
-                    "BucketRead":{"BytesOut":3633,"Count":5}}]},
-       {"Errors":[]}],
+    {"Access":{
+       "Nodes":[
+          {"Node":"riak_moss@127.0.0.1",
+           "Samples":[{"StartTime":"20120315T150000Z",
+                       "EndTime":"20120315T152931Z",
+                       "KeyWrite":{"BytesIn":32505856,"Count":1},
+                       "KeyRead":{"BytesOut":32505856,"Count":1},
+                       "BucketRead":{"BytesOut":3633,"Count":5}}]}],
+       "Errors":[]},
      "Storage":"not_requested"}
 
 XML:
@@ -127,22 +128,24 @@ XML:
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
       <Access>
-        <Node name="riak_moss@127.0.0.1">
-          <Sample StartTime="20120315T150000Z" EndTime="20120315T152931Z">
-            <Operation type="KeyWrite">
-              <BytesIn>32505856</BytesIn>
-              <Count>1</Count>
-            </Operation>
-            <Operation type="KeyRead">
-              <BytesOut>32505856</BytesOut>
-              <Count>1</Count>
-            </Operation>
-            <Operation type="BucketRead">
-              <BytesOut>3633</BytesOut>
-              <Count>5</Count>
-            </Operation>
-          </Sample>
-        </Node>
+        <Nodes>
+          <Node name="riak_moss@127.0.0.1">
+            <Sample StartTime="20120315T150000Z" EndTime="20120315T152931Z">
+              <Operation type="KeyWrite">
+                <BytesIn>32505856</BytesIn>
+                <Count>1</Count>
+              </Operation>
+              <Operation type="KeyRead">
+                <BytesOut>32505856</BytesOut>
+                <Count>1</Count>
+              </Operation>
+              <Operation type="BucketRead">
+                <BytesOut>3633</BytesOut>
+                <Count>5</Count>
+              </Operation>
+            </Sample>
+          </Node>
+        </Nodes>
         <Errors/>
       </Access>
       <Storage>not_requested</Storage>
@@ -310,11 +313,12 @@ following.
 
 JSON:
 
-    {"Access":[
-       {"Errors":[
+    {"Access":{
+       "Nodes":[],
+       "Errors":[
           {"StartTime":"20120315T160000Z",
            "EndTime":"20120315T170000Z",
-           "Reason":"timeout"}]}],
+           "Reason":"timeout"}]},
      "Storage":"not_requested"}
 
 XML:
@@ -322,6 +326,7 @@ XML:
     <?xml version="1.0" encoding="UTF-8"?>
     <Usage>
       <Access>
+        <Nodes/>
         <Errors>
           <Sample StartTime="20120315T160000Z" EndTime="20120315T170000Z">
             <Reason>timeout</Reason>
