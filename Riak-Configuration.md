@@ -4,9 +4,15 @@ Additionally, the Riak CS storage calculation system uses Riak's MapReduce to su
 bucket. This means you must tell all of your Riak nodes where to find Riak CS's compiled files before calculating storage.
 
 ## Configuring Riak for use with Riak CS
+First, edit Riak's `app.config` file and find and delete the line
+containing the `storage_backend` property in the `riak_kv` section.
+The default setting is for the bitcask backend and would look
+like this:
 
-To expose the necessary Riak CS modules to Riak and instruct Riak 
-to use the custom multibackend, edit Riak's `app.config` file, and
+    {storage_backend, riak_kv_bitcask_backend},
+
+Next, expose the necessary Riak CS modules to Riak and instruct Riak 
+to use the custom multibackend. Continue editing Riak's `app.config` file, and
 add this to the `riak_kv` section:
 
     {add_paths, ["RIAK-CS-CODE-PATH"]},
