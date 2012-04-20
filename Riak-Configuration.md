@@ -17,18 +17,17 @@ add this to the `riak_kv` section:
 
     {add_paths, ["RIAK-CS-CODE-PATH"]},
     {storage_backend, riak_cs_kv_multi_backend},
-        {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
-        {multi_backend_default, be_default},
-        {multi_backend, [
-           % format: {name, module, [Configs]}
-           {be_default, riak_kv_eleveldb_backend, [
-             {max_open_files, 50},
-             {data_root, "DATADIR/leveldb"}
-           ]},
-           {be_blocks, riak_kv_bitcask_backend, [
+    {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
+    {multi_backend_default, be_default},
+    {multi_backend, [
+        {be_default, riak_kv_eleveldb_backend, [
+            {max_open_files, 50},
+            {data_root, "DATADIR/leveldb"}
+        ]},
+        {be_blocks, riak_kv_bitcask_backend, [
              {data_root, "DATADIR/bitcask"}
-          ]}
-         ]},
+        ]}
+    ]},
 
 where `X.Y.Z` is the version of Riak CS you have installed.
 
