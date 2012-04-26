@@ -34,7 +34,7 @@ where `X.Y.Z` is the version of Riak CS you have installed.
 Replace `RIAK-CS-CODE-PATH` with the appropriate directory listed below.
 
             Riak CS Linux code path:
-                /usr/lib64/riak-cs/lib/riak_moss-*/ebin
+                /usr/lib/riak-cs/lib/riak_moss-*/ebin
 
             Riak CS Solaris code path:
                 /opt/riak-cs/lib/riak_moss-*/ebin
@@ -72,7 +72,7 @@ To test that you have configured a Riak node correctly, start Riak
 and connect to its console (using `riak attach`), then run:
 
     (riak@127.0.0.1)1> code:which(riak_cs_kv_multibackend).
-    "/usr/lib64/riak-cs/lib/riak_moss-X.Y.Z/ebin/riak_cs_kv_multi_backend.beam"
+    "/usr/lib/riak-cs/lib/riak_moss-X.Y.Z/ebin/riak_cs_kv_multi_backend.beam"
 
 If the path that you added to Riak's `app.config` is returned, your
 node is configured correct.  If instead, the atom `non_existing` is
