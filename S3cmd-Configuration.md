@@ -1,6 +1,6 @@
 `s3cmd` uses a configuration file *.s3cfg* which should be located in the user's home directory. Running `s3cmd --configure` launches an interactive tool to generate a configuration. Here are a couple of sample .s3cfg files that can be used to configure `s3cmd` to interact with MOSS.
 
-### Sample *.s3cfg* file to interact with MOSS locally via port 8080
+### Sample *.s3cfg* file to interact with Riak CS locally via port 8080
 <pre>
 <code>
 [default]
@@ -43,7 +43,7 @@ use_https = False
 verbosity = WARNING
 </code>
 </pre>
-### Sample *.s3cfg* file to interact with MOSS running in the *SilverLining* configuration
+### Sample *.s3cfg* file to interact with Riak CS running in the *SilverLining* configuration
 <pre>
 <code>
 [default]
