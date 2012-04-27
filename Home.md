@@ -9,6 +9,7 @@ Welcome to the MOSS wiki!
 
 ## Setup
 * [[Riak Configuration]]
+* [[S3cmd Configuration]]
 * [[Package Downloads]]
 
 ## Testing
