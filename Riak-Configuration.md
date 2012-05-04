@@ -34,13 +34,13 @@ where `X.Y.Z` is the version of Riak CS you have installed.
 Replace `RIAK-CS-CODE-PATH` with the appropriate directory listed below.
 
             Riak CS Linux code path:
-                /usr/lib/riak-cs/lib/riak_moss-*/ebin/
+                /usr/lib/riak-cs/lib/riak_moss-*/ebin
 
             Riak CS Solaris code path:
-                /opt/riak-cs/lib/riak_moss-*/ebin/
+                /opt/riak-cs/lib/riak_moss-*/ebin
 
             Developer source (after a "make stage" or "make dev" compilation):
-                $PATH-TO-MOSS-REPO/rel/riak-cs/lib/riak_moss/ebin/
+                $PATH-TO-MOSS-REPO/rel/riak-cs/lib/riak_moss/ebin
 
 Replace all instances of `DATADIR` with the appropriate directory 
 listed below that will be storing Riak's data.
