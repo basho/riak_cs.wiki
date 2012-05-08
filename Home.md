@@ -3,7 +3,7 @@ Welcome to the MOSS wiki!
 ## General
 * [[Current Priorities|Priorities]]
 * [[Migrating from other Providers|Cloud Migration]]
-* [[Creating a User]]
+* [[User Management]]
 * [[Querying Access Stats]]
 * [[Querying Storage Stats]]
 
