@@ -153,7 +153,7 @@ state set to `active`, but in the case of a delete the file is no
 longer externally available.
 
 Once a manifest has been updated to set the state to `pending_delete`
-the relevant information from the manifest written as value to the
+the relevant information from the manifest is written as value to the
 `riak-cs-gc` bucket keyed by a time value representing the current
 system clock time. If that write is successful then the manifest state
 set to `scheduled_delete`. This indicates that the blocks of the file
@@ -173,20 +173,22 @@ manifest enters the `deleted` state it remains as a tombstone for
 `TODO`
 
 ### Tradeoffs
-1. A *slow* reader may have blocks GC'd as it is reading a file.
+1. An **slow** reader may have blocks GC'd as it is reading a
+file if the read exceeds `gc_seconds_per_slice` * `num_leeway_slices`
+seconds.
 
 ### Configuration
 The GC implementation gives the deployer four knobs to tune things
-like *slow* and *long*, used previously:
+like *slow*, used previously:
 
 1. `delete_tombstone_time`
 1. `gc_seconds_per_slice`
 1. `num_leeway_slices`
 1. `retry_move_for_gc_time`
 
-They are commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
+They are commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L263-L273).
 
-There is pure function that determines whether
+There is a pure function that determines whether
 a manifest needs GC or not, [located here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/src/riak_moss_manifest.erl#L121-L161).
 
 ### TODO: document pruning of delete tombstones
