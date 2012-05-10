@@ -17,10 +17,6 @@ be valid for Riak CS 1.0, and the GC
 implementation described is currently
 under development.
 
-Also, I'm going to refer to Riak CS by
-the name Moss, as it's less of a pain to
-type :)
-
 ## Goals
 
 The simple goal is the support objects
@@ -41,17 +37,14 @@ eventual consistency properties.
 
 ## Implementation Overview
 
-Moss splits files up into small chunks,
-and stores each chunk as a separate Riak object.
-Files less than the size of one chunk will simply
-be stored as a single chunk. There is a separate
-manifest object that is used to record metadata
-about the file, such as the key, md5, and how
-many blocks have been written so far. Manifests
-and individual blocks are stored in different buckets.
-A user bucket called "foo", will, for example, correspond
-to two buckets in Riak, one for the manifests, and one for
-the blocks.
+Riak CS splits files up into small blocks, and stores each block as a
+separate Riak object.  Files less than the size of one block will
+simply be stored as a single block. There is a separate manifest
+object that is used to record metadata about the file, such as the
+key, md5, and how many blocks have been written so far. Manifests and
+individual blocks are stored in different buckets.  A user bucket
+called "foo", will, for example, correspond to two buckets in Riak,
+one for the manifests, and one for the blocks.
 
 There is a manifest for each PUT operation
 on a particular key, each with a different
@@ -87,6 +80,10 @@ At this point, the blocks for the manifest are _not_
 yet deleted. After the manifest has been in this state
 for some (configurable) amount of time, the individual
 blocks will start to be deleted.
+
+* `scheduled_delete`: A manifest is in this state when
+its information has been written to the `riak-cs-gc` bucket
+thus scheduling the file blocks for deletion.
 
 * `deleted`: A manifest is in this state
 state when all of the blocks have been deleted.
@@ -130,59 +127,64 @@ which we'll talk about later.
 
 * `DELETE`:
     1. Retrieve manifests
-    2. Resolve siblings
-    3. Select all `active` manifests, and mark them
+    1. Resolve siblings
+    1. Select all `active` manifests, and mark them
     as `pending_delete`.
+    1. Check for any `pending_delete` manifests and
+    attempt to move them to the `scheduled_delete` state.
+    *More details on this in the next section.*
+    1. Check for any `deleted` manifests whose tombstone
+    deletion window has elapsed and remove them.
 
 ## Garbage Collection
 
-Moss implements lazy, distributed
-garbage collection, with no consensus. It has a lot in common with
-how we do [vector clock pruning](http://wiki.basho.com/Vector-Clocks.html#Vector-Clock-Pruning).
-Let's start with the negative tradeoffs this
-implementation makes:
+First, a reminder that for a given named file, multiple internal
+*versions* of that file may be stored in the system at one time. Each
+*version* of the file is accessible by a file manifest that includes a
+UUID identifying that particular version. There is at most 1 *active*
+manifest for a named file at any one time and the active version is
+only one that is externally available to a Riak CS user.
 
-1. A "slow" reader may have blocks GC'd as it's
-reading a file.
+The lifecycle for a file that has been deleted (or overwritten) is to
+change the state of the manifest to `pending_delete` and write a time
+value representing the current time to the `delete_marked_time` field.
+In the case of an overwrite a new file manifest is written with the
+state set to `active`, but in the case of a delete the file is no
+longer externally available.
 
-2. A read from vnodes that have been in a "long"
-network partition (including machine failure, etc.),
-might return a manifest that claims to be in the
-`active` state, but has since been deleted and had
-some or all of the blocks garbage collected.
+Once a manifest has been updated to set the state to `pending_delete`
+the relevant information from the manifest written as value to the
+`riak-cs-gc` bucket keyed by a time value representing the current
+system clock time. If that write is successful then the manifest state
+set to `scheduled_delete`. This indicates that the blocks of the file
+have been scheduled for deletion by the garbage collection daemon and
+avoids other manifest resolution processes for the file from
+scheduling unneccessary deletions.
 
-The GC implementation gives the deployer four knobs
-to tune things like "slow" and "long", used previously:
-
-1. `delete_leeway_time`
-2. `delete_tombstone_time`
-3. `retry_delete_time`
-4. `partial_upload_delete_time`
-
-They're commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
-
-The lifecycle for a file that has
-been deleted (or overwritten) is to first go
-into the `pending_delete` state. It stays here
-for (by default) 24-hours before the actual
-blocks are deleted. This is so that we don't
-delete the blocks out from under slow readers,
-or actors that are in network partitions. The
-`delete_leeway_time` allows for control over
-the minimum time that manifests remain
-in this state. Once all of the blocks have been
-deleted, the manifest enters the `deleted` state,
-where it remains, as a tombstone, for
+The manifest remains in the `scheduled_delete` state until the garbage
+collection daemon completes the deletion of all of the file blocks.
+Once the file blocks are deleted the gc daemon updates the manifest
+and sets the state to `deleted`, updates the `last_block_deleted_time`
+field, and sets `delete_blocks_remaining` to be an empty set. Once the
+manifest enters the `deleted` state it remains as a tombstone for
 `delete_tombstone_time`.
 
-We call the GC implementation lazy because collection
-only happens when you observe a manifest that needs
-garbage collecting. We don't, for example, set a
-timer for 24-hours when you delete something, for the
-blocks to be deleted 24-hours later. This means that there
-are certain access patterns that can cause garbage to get
-accumulated. We might consider a reaper process that occasionaly
-goes through the cluster, looking for these situations.
+### Garbage Collection Daemon
+`TODO`
+
+### Tradeoffs
+1. A *slow* reader may have blocks GC'd as it is reading a file.
+
+### Configuration
+The GC implementation gives the deployer four knobs to tune things
+like *slow* and *long*, used previously:
+
+1. `delete_tombstone_time`
+1. `gc_seconds_per_slice`
+1. `num_leeway_slices`
+1. `retry_move_for_gc_time`
+
+They are commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L211-L240).
 
 There is pure function that determines whether
 a manifest needs GC or not, [located here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/src/riak_moss_manifest.erl#L121-L161).
