@@ -204,6 +204,10 @@ file if the read exceeds the leeway interval.
 1. There is some reliance on system clocks and this could lead to file
 blocks being deleted earlier or later than their intended eligibility window
 dictates due to clock skew.
+1. A network partition (or machine failure) lasting longer than
+`delete_tombstone_time` could cause a manifest to "come back to life"
+and appear active, it would then continually serve requests whose
+blocks could not be found.
 
 ### Configuration
 The GC implementation gives the deployer four knobs to tune things
