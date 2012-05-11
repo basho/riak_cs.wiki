@@ -155,11 +155,11 @@ longer externally available.
 Once a manifest has been updated to set the state to `pending_delete`
 the relevant information from the manifest is written as value to the
 `riak-cs-gc` bucket keyed by a time value representing the current
-system clock time. If that write is successful then the manifest state
-set to `scheduled_delete`. This indicates that the blocks of the file
-have been scheduled for deletion by the garbage collection daemon and
-avoids other manifest resolution processes for the file from
-scheduling unneccessary deletions.
+system clock time plus the leeway interval. If that write is
+successful then the manifest state set to `scheduled_delete`. This
+indicates that the blocks of the file have been scheduled for deletion
+by the garbage collection daemon and avoids other manifest resolution
+processes for the file from scheduling unneccessary deletions.
 
 The manifest remains in the `scheduled_delete` state until the garbage
 collection daemon completes the deletion of all of the file blocks.
@@ -189,9 +189,9 @@ eligible for deletion and the daemon attempts to delete them.
 
 The daemon gathers the eligible keys for deletion by performing a
 secondary index range query on the `$key` index with a lower bound of
-time *0* and an upper bound of `current_time + leeway interval`. This
-allows the daemon to collect all the keys that are eligible for
-deletion and have some way of accounting for clock skew.
+time *0* and an upper bound of the current time. This allows the
+daemon to collect all the keys that are eligible for deletion and have
+some way of accounting for clock skew.
 
 Once the file blocks represented by a key in the `riak-cs-gc` bucket
 have all been deleted, the daemon updates the original file manifest
@@ -214,9 +214,9 @@ like *slow*, used previously:
 1. `num_leeway_slices`
 1. `retry_move_for_gc_time`
 
-They are commented [here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/include/riak_moss.hrl#L263-L273).
+They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L263-273).
 
 There is a pure function that determines whether
-a manifest needs GC or not, [located here](https://github.com/basho/riak_moss/blob/dd7318d28feabca65a99fed6073c3fe942e1c365/src/riak_moss_manifest.erl#L121-L161).
+a manifest needs pruning or not, [located here](https://github.com/basho/riak_moss/blob/gh147-gc/src/riak_moss_manifest.erl#L102).
 
 ### TODO: document pruning of delete tombstones
