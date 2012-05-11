@@ -193,17 +193,17 @@ time *0* and an upper bound of `current_time + leeway interval`. This
 allows the daemon to collect all the keys that are eligible for
 deletion and have some way of accounting for clock skew.
 
-Once the file blocks represent by a key in the `riak-cs-gc` bucket
+Once the file blocks represented by a key in the `riak-cs-gc` bucket
 have all been deleted, the daemon updates the original file manifest
-to set the state to `deleted` and the key and value are deleted from
-the `riak-cs-gc` bucket.
+in the *objects* bucket to set the state to `deleted` and the key and
+value are deleted from the `riak-cs-gc` bucket.
 
 ### Tradeoffs
 1. An **slow** reader may have blocks GC'd as it is reading a
 file if the read exceeds the leeway interval.
 1. There is some reliance on system clocks and this could lead to file
-blocks being deleted earlier than their intended eligibility window
-indicates due to clock skew.
+blocks being deleted earlier or later than their intended eligibility window
+dictates due to clock skew.
 
 ### Configuration
 The GC implementation gives the deployer four knobs to tune things
