@@ -170,12 +170,40 @@ manifest enters the `deleted` state it remains as a tombstone for
 `delete_tombstone_time`.
 
 ### Garbage Collection Daemon
-`TODO`
+The actual deletion of file blocks is handled by a garbage collection
+daemon that wakes up at specific intervals and checks the `riak-cs-gc`
+bucket for any scheduled entries that are eligible for deletion. The
+daemon enters a *working* state and begins to delete the file blocks
+associated with the eligible keys and continues until all keys have
+been processed. The duration of this *working* state varies depending
+on the number of keys involved and the size of the files they
+represent.  The daemon checks for messages after processing each file
+so that the work interval may be manually interrupted if needed.
+
+Deletion eligibility is determined using the key values in
+the `riak-cs-gc` bucket which are time values. If the current time
+according to the daemon is later than the time represented by a key
+plus the leeway interval (`gc_seconds_per_slice` * `num_leeway_slices`
+seconds), the blocks for the file manifest stored at that key are
+eligible for deletion and the daemon attempts to delete them.
+
+The daemon gathers the eligible keys for deletion by performing a
+secondary index range query on the `$key` index with a lower bound of
+time *0* and an upper bound of `current_time + leeway interval`. This
+allows the daemon to collect all the keys that are eligible for
+deletion and have some way of accounting for clock skew.
+
+Once the file blocks represent by a key in the `riak-cs-gc` bucket
+have all been deleted, the daemon updates the original file manifest
+to set the state to `deleted` and the key and value are deleted from
+the `riak-cs-gc` bucket.
 
 ### Tradeoffs
 1. An **slow** reader may have blocks GC'd as it is reading a
-file if the read exceeds `gc_seconds_per_slice` * `num_leeway_slices`
-seconds.
+file if the read exceeds the leeway interval.
+1. There is some reliance on system clocks and this could lead to file
+blocks being deleted earlier than their intended eligibility window
+indicates due to clock skew.
 
 ### Configuration
 The GC implementation gives the deployer four knobs to tune things
