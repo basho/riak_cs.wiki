@@ -152,14 +152,16 @@ In the case of an overwrite a new file manifest is written with the
 state set to `active`, but in the case of a delete the file is no
 longer externally available.
 
-Once a manifest has been updated to set the state to `pending_delete`
-the relevant information from the manifest is written as value to the
-`riak-cs-gc` bucket keyed by a time value representing the current
-system clock time plus the leeway interval. If that write is
-successful then the manifest state set to `scheduled_delete`. This
-indicates that the blocks of the file have been scheduled for deletion
-by the garbage collection daemon and avoids other manifest resolution
-processes for the file from scheduling unneccessary deletions.
+Once a manifest has been updated to set the state of the `active`
+manifest to `pending_delete` the manifest information for any versions
+that are found in the `pending_delete` state are collected into a CRDT
+set and the set is written as a value to the `riak-cs-gc` bucket keyed
+by a time value representing the current epoch time plus the leeway
+interval. If that write is successful then the state for each manifest
+in the set is updated to `scheduled_delete`. This indicates that the
+blocks of the file have been scheduled for deletion by the garbage
+collection daemon and avoids other manifest resolution processes for
+the file from scheduling unnecessary deletions.
 
 The manifest remains in the `scheduled_delete` state until the garbage
 collection daemon completes the deletion of all of the file blocks.
@@ -210,15 +212,13 @@ and appear active, it would then continually serve requests whose
 blocks could not be found.
 
 ### Configuration
-The GC implementation gives the deployer four knobs to tune things
+The GC implementation gives the deployer two knobs to tune things
 like *slow*, used previously:
 
 1. `delete_tombstone_time`
-1. `gc_seconds_per_slice`
-1. `num_leeway_slices`
-1. `retry_move_for_gc_time`
+1. `leeway_seconds`
 
-They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L263-273).
+They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L265-272).
 
 There is a pure function that determines whether
 a manifest needs pruning or not, [located here](https://github.com/basho/riak_moss/blob/gh147-gc/src/riak_moss_manifest.erl#L102).
