@@ -8,7 +8,7 @@ Access Control Lists (ACL) are a means to grant and deny access to buckets and o
 Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document.
 
 #### Admin User
-An admin user is needed to properly sign requests from Riak CS to the *stanchion* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file.
+An admin user is needed to properly sign requests from Riak CS to *stanchion* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file.
 
 #### Changes to structure of User Accounts
 The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
