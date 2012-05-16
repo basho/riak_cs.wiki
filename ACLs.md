@@ -1,14 +1,14 @@
 # Access Control Lists
 
-Access Control Lists (ACL) are a means to grant and deny access to buckets and objects. Each bucket and object will have an ACL associated with it. A default ACL is created when a bucket or object is created that grants full control to the creating party and denies access to all other parties. The MOSS ACLs are modeled after S3 ACLs. More information on S3 ACLs can be found [here](http://docs.amazonwebservices.com/AmazonS3/latest/dev/ACLOverview.html).
+Access Control Lists (ACL) are a means to grant and deny access to buckets and objects. Each bucket and object will have an ACL associated with it. A default ACL is created when a bucket or object is created that grants full control to the creating party and denies access to all other parties. The Riak CS ACLs are modeled after S3 ACLs. More information on S3 ACLs can be found [here](http://docs.amazonwebservices.com/AmazonS3/latest/dev/ACLOverview.html).
 
 ## Prerequisites
 
 #### Serialization of Bucket Requests
-Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document. 
+Bucket names *must* be globally unique. To avoid conflicts all bucket creation requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the bucket creation is serialized and the specific details are outside the scope of this document.
 
 #### Admin User
-An admin user is needed to properly sign requests from MOSS to the *stanchion* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file. 
+An admin user is needed to properly sign requests from Riak CS to the *stanchion* as a means to avoid unauthorized users from creating buckets or tampering with bucket ownership or access information. This can be handled via entries in the *app.config* file.
 
 #### Changes to structure of User Accounts
 The original user account representation had the following fields: *name*, *key_id*, *key_secret*, *buckets*.
@@ -17,15 +17,15 @@ The original user account representation had the following fields: *name*, *key_
 The bucket ownership information is now stored in the `<<moss.buckets>>` bucket. Each key in the `<<moss.buckets>>` bucket is the name of a bucket and the value is the *key_id* of the owner. Applications needing bucket ownership information can query this bucket instead of relying on lists of buckets stored with each individual user account.
 
 #### Changes to the processing of User Accounts
-Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields. 
+Support for *PUT* requests needs to be added to the *users* resource so that existing user account can be modified. This will allow original user account representations to be updated with the new required fields.
 
-User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the user request is serialized and the specific details are outside the scope of this document. 
+User email addresses must be globally unique. To avoid conflicts all user creation and modification requests are made to an instance of the [*stanchion*](https://github.com/basho/stanchion) application. It is up to the *stanchion* application to ensure that the user request is serialized and the specific details are outside the scope of this document.
 
 ## Representations
 
 XML is the only supported external format for ACLs. In the future other formats such as [JSON](http://www.json.org) may be supported.
 
-Internally the ACLs are represented as Erlang records. This is more space efficient and facilitates access to the ACL data while processing requests. 
+Internally the ACLs are represented as Erlang records. This is more space efficient and facilitates access to the ACL data while processing requests.
 
 * Example XML representation of an ACL
 ```
@@ -59,7 +59,7 @@ Internally the ACLs are represented as Erlang records. This is more space effici
 
 * Example Erlang representation of an ACL
 ```
-{acl_v1,{"joebob","abcd123"},                                          
+{acl_v1,{"joebob","abcd123"},
         [{{"joebob","abcd123"},['FULL_CONTROL']}]}
 ```
 
@@ -85,4 +85,4 @@ The bucket ACL is stored as object metadata for a bucket ownership object in the
 This statement only directly references create or delete calls, but I have taken a more broad interpretation to include requests that modify the ACL.
 
 ## Objects
-The object ACL is stored with each object as a metadata field. If no ACL information is present in the object creation request a default ACL is created granting the creator both ownership and full access control and denying access to all other parties. Object ACLs need to be able to deal with sibling conflict resolution. 
+The object ACL is stored with each object as a metadata field. If no ACL information is present in the object creation request a default ACL is created granting the creator both ownership and full access control and denying access to all other parties. Object ACLs need to be able to deal with sibling conflict resolution.
