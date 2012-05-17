@@ -23,6 +23,7 @@ Welcome to the MOSS wiki!
 * [[Logging Storage Stats]]
 * [[Large-File FSM Checkpointing]]
 * [[Large-File Process Responsibilities]]
+* [[Authentication]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
 * [[Canopy + Riak KV backend storage manager manifesto]]
