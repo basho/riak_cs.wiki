@@ -220,7 +220,4 @@ like *slow*, used previously:
 
 They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L265-272).
 
-There is a pure function that determines whether
-a manifest needs pruning or not, [located here](https://github.com/basho/riak_moss/blob/gh147-gc/src/riak_moss_manifest.erl#L102).
-
 ### TODO: document pruning of delete tombstones
