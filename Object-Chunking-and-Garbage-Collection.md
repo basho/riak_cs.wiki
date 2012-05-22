@@ -72,23 +72,18 @@ all of the blocks have been written to Riak.
 This is the only state that a manifest can
 be in and serve GET requests.
 
-* `pending_delete`: A manifest is in this
-state when it has been deleted by the user,
-or a newer manifest has been oberserved in the
-`active` state (ie. this one has been overwritten).
-At this point, the blocks for the manifest are _not_
-yet deleted. After the manifest has been in this state
-for some (configurable) amount of time, the individual
-blocks will start to be deleted.
+* `pending_delete`: When a user deletes a file
+or a file is overwritten, the manifest is first
+put in the `pending_delete` state, before the
+move to the GC bucket is successful. Once the
+manifest has been successfully moved, it will go
+into the `scheduled_delete` state.
 
 * `scheduled_delete`: A manifest is in this state when
 its information has been written to the `riak-cs-gc` bucket
-thus scheduling the file blocks for deletion.
-
-* `deleted`: A manifest is in this state
-state when all of the blocks have been deleted.
-The manifest itself is not removed, for some (configurable)
-time, so that it can act as a tombstone.
+thus scheduling the file blocks for deletion. The manifest
+stays around for as long as `delete_tombstone_time`, and
+is pruned lazily.
 
 When two manifests with the same UUID are in conflict
 (because they came from manifest-collection siblings),
@@ -96,9 +91,6 @@ they are resolved with [this code](https://github.com/basho/riak_moss/blob/1.0.0
 
 ## Operations
 
-Note, each of these operations
-might also spawn off garbage collection,
-which we'll talk about later.
 
 * `GET`:
     1. Retrieve manifests
@@ -120,6 +112,8 @@ which we'll talk about later.
     1. Create a new manifest (with fresh UUID)
     in the `writing` state. Once all of the blocks
     have been written, change the state to `active`.
+    2. Follow the same steps as in `DELETE`, to delete
+    any manifests that this overwrites.
 
     Note, each time the manifest is written back to Riak,
     we resolve siblings, and write back with the correct
@@ -130,11 +124,14 @@ which we'll talk about later.
     1. Resolve siblings
     1. Select all `active` manifests, and mark them
     as `pending_delete`.
-    1. Check for any `pending_delete` manifests and
-    attempt to move them to the `scheduled_delete` state.
-    *More details on this in the next section.*
-    1. Check for any `deleted` manifests whose tombstone
-    deletion window has elapsed and remove them.
+    1. "Move" these manifests to the GC bucket
+    1. Mark them as `scheduled_delete`
+
+**TODO**: when do we retry to move something from the
+`pending_delete` to `scheduled_delete` state? It'd
+be nice to just stick this code into the `manifest_fsm`,
+but that complicates this with regard to synch/asynch and
+putting the connection back into the connection pool.
 
 ## Garbage Collection
 
@@ -163,13 +160,8 @@ blocks of the file have been scheduled for deletion by the garbage
 collection daemon and avoids other manifest resolution processes for
 the file from scheduling unnecessary deletions.
 
-The manifest remains in the `scheduled_delete` state until the garbage
-collection daemon completes the deletion of all of the file blocks.
-Once the file blocks are deleted the gc daemon updates the manifest
-and sets the state to `deleted`, updates the `last_block_deleted_time`
-field, and sets `delete_blocks_remaining` to be an empty set. Once the
-manifest enters the `deleted` state it remains as a tombstone for
-`delete_tombstone_time`.
+Once the manifest enters the `scheduled_delete` state it remains as a
+tombstone for `delete_tombstone_time`.
 
 ### Garbage Collection Daemon
 The actual deletion of file blocks is handled by a garbage collection
@@ -196,9 +188,7 @@ daemon to collect all the keys that are eligible for deletion and have
 some way of accounting for clock skew.
 
 Once the file blocks represented by a key in the `riak-cs-gc` bucket
-have all been deleted, the daemon updates the original file manifest
-in the *objects* bucket to set the state to `deleted` and the key and
-value are deleted from the `riak-cs-gc` bucket.
+have all been deleted, the key is deleted from the `riak-cs-gc` bucket.
 
 ### Tradeoffs
 1. An **slow** reader may have blocks GC'd as it is reading a
