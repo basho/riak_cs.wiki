@@ -29,6 +29,11 @@ add this to the `riak_kv` section:
         ]}
     ]},
 
+Next, add this to the `riak_core` section of the `app.config`
+
+    {default_bucket_props, [{allow_mult, true}]},
+
+
 where `X.Y.Z` is the version of Riak CS you have installed.
 
 Replace `RIAK-CS-CODE-PATH` with the appropriate directory listed below.
