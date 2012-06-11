@@ -118,7 +118,7 @@ for the current interval is desired.
 When the current interval ends, `riak_moss_access_logger` transfers
 ownership of its accumlated ETS table to `riak_moss_access_archiver`.
 The logger module then opens a fresh ETS table for logging the next
-slice's accsses.
+slice's accesses.
 
 ### Interval Duration
 
@@ -197,7 +197,7 @@ four accesses were recorded for a user, with operations like
     {<<"KeyRead">>,[{<<"Count">>,1},{<<"BytesOut">>,42}]}
     {<<"KeyRead">>,[{<<"SystemErrorCount">>,1},
                     {<<"SystemErrorBytesOut">>,80}]}
-    
+
 the archiver will produce a summed operation list of
 
     [{<<"KeyWrite">>,[{<<"Count">>,2},{<<"BytesIn">>,75}]},
