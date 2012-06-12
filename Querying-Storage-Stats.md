@@ -10,7 +10,7 @@ calculation archival.
 
 The basics of querying storage statistics, including the URL used and
 the parameters for specifying the time slice, are the same as they are
-for [[Querying Storage Stats]].  Please refer to the descriptions
+for [[Querying Access Stats]].  Please refer to the descriptions
 there for more details.
 
 ## Enable Storage Results
@@ -32,7 +32,7 @@ XML (reformatted for easy reading):
         <Access>not_requested</Access>
         <Storage>not_requested</Storage>
     </Usage>
-    
+
 To request that storage results be included, pass the query parameter
 `b` to the resource (any true-ish value will work, including just the
 bare `b`, `t`, `true`, `1`, `y`, and `yes`):
@@ -76,7 +76,7 @@ The result of the storage query is one or more "samples" for each time
 slice in which storage was calculated for the user.  The sample will
 have a start time and end time describing what span the sample covers.
 
-The other entires of each sample are the buckets the user owned during
+The other entries of each sample are the buckets the user owned during
 the sampled time.  Bucket stats are provided as rollups including each
 of the following fields:
 

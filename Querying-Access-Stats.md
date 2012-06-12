@@ -35,16 +35,16 @@ so fetching `http://localhost:8080/usage/ASDF` produces:
 JSON:
 
     HTTP/1.1 404 Object Not Found
-    
+
     {"Error":{"Message":"Unknown user"}}
 
 XML (reformatted for easy reading):
 
     HTTP/1.1 404 Object Not Found
-    
+
     <?xml version="1.0" encoding="UTF-8"?>
     <Error><Message>Unknown user</Message></Error>
-    
+
 ## Enable Access Results
 
 The usage HTTP resource provides both access and storage statistics.
@@ -64,7 +64,7 @@ XML (reformatted for easy reading):
         <Access>not_requested</Access>
         <Storage>not_requested</Storage>
     </Usage>
-    
+
 To request that access results be included, pass the query parameter
 `a` to the resource (any true-ish value will work, including just the
 bare `a`, `t`, `true`, `1`, `y`, and `yes`):
@@ -209,7 +209,7 @@ JSON-format access stats between 2:00pm and 4:00pm GMT on January 30,
 
 *NOTE*: All objects in the `usage` bucket are read-only.  `PUT` and
 `DELETE` requests will fail for them.
- 
+
 *NOTE*: Regular users are only allowed to accss the stats bucket for
  their own `key_id`.  The admin user is allowed to access any stat
  bucket.
@@ -224,7 +224,7 @@ Each node entry will contain one or more "samples" for each time slice
 that the user accessed that MOSS node.  The sample will have a start
 time and end time describing what span the sample covers.
 
-The other entires of each sample are the operations the user performed
+The other entries of each sample are the operations the user performed
 during the sampled time.  Operation stats are provided as rollups for
 each operation type.  The rollup includes one or more of the following
 fields:
@@ -250,7 +250,7 @@ fields:
    response bodies before the client disconnected, if there was more
    that could have been sent afterward (i.e. the byte count of partial
    downloads)
-   
+
 It's important to note that accesses are only logged with the
 webmachine request finishes.  This means that, for example, an upload
 started in one time slice but ended in another will only add to the
@@ -271,23 +271,23 @@ The operation types that are currently tracked are:
  * `BucketCreate` -- creating a bucket (`PUT /bucket`)
  * `BucketDelete` -- deleting a bucket (`DELETE /bucket`)
  * `BucketUnknown` -- unknown bucket operation (`?? /bucket`)
- 
+
  * `BucketReadACL` -- retrieving the ACL of a bucket (`GET /bucket?acl`)
  * `BucketStatACL` -- checking the existence of a bucket (`HEAD /bucket?acl`)
  * `BucketWriteACL` -- changing the ACL of a bucket (`PUT /bucket?acl`)
  * `BucketUnknownACL` -- unknown bucket ACL operation (`?? /bucket?acl`)
- 
+
  * `KeyRead` -- fetching a object (`GET /bucket/key`)
  * `KeyStat` -- checking the existence of a object (`HEAD /bucket/key`)
  * `KeyWrite` -- uploading a object (`PUT /bucket/key`)
  * `KeyDelete` -- deleting a object (`DELETE /bucket/key`)
  * `KeyUnknown` -- unknown object operation (`?? /bucket/key`)
- 
+
  * `KeyReadACL` -- retrieving the ACL of a key (`GET /bucket/key?acl`)
  * `KeyStatACL` -- checking the existence of a object (`HEAD /bucket/key?acl`)
  * `KeyWriteACL` -- changing the ACL of a object (`PUT /bucket/key?acl`)
  * `KeyUnknownACL` - unknown key ACL operation (`?? /bucket/key?acl`)
- 
+
  * `UnknownGET` -- a `GET` was issued on an unrecognized resource;
    likely means that the `riak_moss_access_logger:operation/1`
    function is out of date

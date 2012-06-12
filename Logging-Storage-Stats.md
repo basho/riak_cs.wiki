@@ -79,7 +79,7 @@ In the `riak_moss` section of the file, add an entry for
     {storage_schedule, "0600"}
 
 The time is given as a string of the form `HHMM`, representing the
-hour and minute GMT to start the calulation process.  In this example,
+hour and minute GMT to start the calculation process.  In this example,
 the node would start the storage calculation at 6am GMT every day.
 
 To set up multiple times, specify a list in the schedule.  For
@@ -123,7 +123,7 @@ commandline:
 
 ### Further Control
 
-In-process batch calulations can also be paused or canceled using the
+In-process batch calculations can also be paused or canceled using the
 `riak-cs-storage` script.
 
 To pause an in-process batch, use:
