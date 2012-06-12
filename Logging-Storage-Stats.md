@@ -94,7 +94,7 @@ must be scheduled for different archive periods (see details for
 scheduled times in the same archive period are skipped.  This is
 intended to allow more than one Riak CS node to calculate storage
 stats concurrently, as they will take notice of users already
-calcuated by other nodes and skip them (see details in the Manual
+calculated by other nodes and skip them (see details in the Manual
 Triggering section about overriding this behavior).
 
 By default, no schedule is specified, so the calculation is never done
@@ -135,7 +135,7 @@ To resume a paused batch, use:
 
     $ riak-cs-storage resume
     The calculation was resumed.
-    
+
 To cancel an in-process batch (whether paused or active), use:
 
     $ riak-cs-storage cancel
