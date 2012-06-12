@@ -15,7 +15,7 @@ Welcome to the MOSS wiki!
 ## Testing
 * [[Release Verification]]
 * [[1.0 Testing Checklist|1.0-Testing-Checklist]]
-* [[DTrace Scripts|DtraceScripts]]
+* [[DTrace Scripts]]
 
 ## Internals
 * [[Large Files]]
