@@ -1,11 +1,30 @@
 ## Creating a user
 
-To create a user account you simply need to provide a username and do an HTTP POST. Here's an example:
+To create a user account you simply need to provide a unique email address and a username and do an HTTP POST. Here's an example:
 
-    curl -X POST http://localhost:8080/user --data "email=foobar@foobar.com&name=foo%20bar"
+    curl -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
 
-The response will be JSON and look something like:
+The submitted user document may be either JSON or XML, but the type should match the value of the `Content-Type` header used. Examples for JSON and XML follow:
 
+JSON
+```
+{
+  "email" : "foobar@foobar.com",
+  "name" : "foo bar"
+}
+```
+
+XML
+```
+<User>
+  <Email>foobar@foobar.com</Email>
+  <Name>foo bar</Name>
+</User>
+```
+
+The response may be JSON or XML and look something like:
+
+JSON
 ```
 {
     "Email": "joe@bob.com",
@@ -16,6 +35,19 @@ The response will be JSON and look something like:
     "Id":"8d6f05190095117120d4449484f5d87691aa03801cc4914411ab432e6ee0fd6b",
     "Buckets": []
 }
+```
+
+XML
+```
+<User>
+  <Email>joe@bob.com</Email>
+  <DisplayName>foobar</DisplayName>
+  <KeyId>324ABC0713CD0B420EFC086821BFAE7ED81442C</KeyId>
+  <KeySecret>5BE84D7EEA1AEEAACF070A1982DDA74DA0AA5DA7</KeySecret>
+  <Name>foo bar</Name>
+  <Id>8d6f05190095117120d4449484f5d87691aa03801cc4914411ab432e6ee0fd6b</Id>
+  <Buckets></Buckets>
+</User>
 ```
 
 The `KeyId` and `KeySecret` can then be used for authenticating requests with MOSS.
