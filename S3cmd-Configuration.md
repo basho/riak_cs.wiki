@@ -11,6 +11,7 @@ cloudfront_resource = /2010-07-15/distribution
 default_mime_type = binary/octet-stream
 delete_removed = False
 dry_run = False
+enable_multipart = False
 encoding = UTF-8
 encrypt = False
 follow_symlinks = False
