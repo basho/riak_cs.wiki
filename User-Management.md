@@ -2,7 +2,7 @@
 
 To create a user account you simply need to provide a unique email address and a username and do an HTTP POST. Here's an example:
 
-    curl -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
+    curl -H 'Content-Type: application/json' -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
 
 The submitted user document may be either JSON or XML, but the type should match the value of the `Content-Type` header used. Examples for JSON and XML follow:
 
