@@ -1,4 +1,4 @@
-Welcome to the MOSS wiki!
+Welcome to the Riak CS wiki!
 
 ## General
 * [[Current Priorities|Priorities]]
