@@ -82,7 +82,7 @@ into the `scheduled_delete` state.
 * `scheduled_delete`: A manifest is in this state when
 its information has been written to the `riak-cs-gc` bucket
 thus scheduling the file blocks for deletion. The manifest
-stays around for as long as `delete_tombstone_time`, and
+stays around for as long as `leeway_seconds`, and
 is pruned lazily.
 
 When two manifests with the same UUID are in conflict
@@ -161,7 +161,7 @@ collection daemon and avoids other manifest resolution processes for
 the file from scheduling unnecessary deletions.
 
 Once the manifest enters the `scheduled_delete` state it remains as a
-tombstone for `delete_tombstone_time`.
+tombstone for `leeway_seconds`.
 
 ### Garbage Collection Daemon
 The actual deletion of file blocks is handled by a garbage collection
@@ -197,7 +197,7 @@ file if the read exceeds the leeway interval.
 blocks being deleted earlier or later than their intended eligibility window
 dictates due to clock skew.
 1. A network partition (or machine failure) lasting longer than
-`delete_tombstone_time` could cause a manifest to "come back to life"
+`leeway_seconds` could cause a manifest to "come back to life"
 and appear active, it would then continually serve requests whose
 blocks could not be found.
 
@@ -205,8 +205,9 @@ blocks could not be found.
 The GC implementation gives the deployer two knobs to tune things
 like *slow*, used previously:
 
-1. `delete_tombstone_time`
 1. `leeway_seconds`
+1. `gc_interval`
+1. `gc_retry_interval`
 
 They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L265-272).
 
