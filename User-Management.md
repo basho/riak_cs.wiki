@@ -1,5 +1,10 @@
 ## Creating a user
 
+___
+_NOTE_, on Riak CS `master` now, you'll have to enable `{anonymous_user_creation, true}` in the Riak CS
+app.config, if you want to be able to create user without authenticating yourself.
+___
+
 To create a user account you simply need to provide a unique email address and a username and do an HTTP POST. Here's an example:
 
     curl -H 'Content-Type: application/json' -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
