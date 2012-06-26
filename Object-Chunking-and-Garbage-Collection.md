@@ -112,8 +112,10 @@ they are resolved with [this code](https://github.com/basho/riak_moss/blob/1.0.0
     1. Create a new manifest (with fresh UUID)
     in the `writing` state. Once all of the blocks
     have been written, change the state to `active`.
-    2. Follow the same steps as in `DELETE`, to delete
-    any manifests that this overwrites.
+    2. Follow the same steps as in `DELETE`, to delete any manifests
+    that this overwrites with the following exception: Manifests found
+    in the `writing` state are not marked as `pending_delete` unless
+    their `last_block_written_time` is `leeway_seconds` in the past.
 
     Note, each time the manifest is written back to Riak,
     we resolve siblings, and write back with the correct
@@ -122,63 +124,98 @@ they are resolved with [this code](https://github.com/basho/riak_moss/blob/1.0.0
 * `DELETE`:
     1. Retrieve manifests
     1. Resolve siblings
-    1. Select all `active` manifests, and mark them
+    1. Select all `active` and `writing`  manifests, and mark them
     as `pending_delete`.
     1. "Move" these manifests to the GC bucket
     1. Mark them as `scheduled_delete`
 
-**TODO**: when do we retry to move something from the
-`pending_delete` to `scheduled_delete` state? It'd
-be nice to just stick this code into the `manifest_fsm`,
-but that complicates this with regard to synch/asynch and
-putting the connection back into the connection pool.
 
 ## Garbage Collection
 
-First, a reminder that for a given named file, multiple internal
-*versions* of that file may be stored in the system at one time. Each
-*version* of the file is accessible by a file manifest that includes a
-UUID identifying that particular version. There is at most 1 *active*
-manifest for a named file at any one time and the active version is
+### Overview
+First, a reminder that for a given named object, multiple internal
+*versions* of that object may be stored in the system at one time. Each
+*version* of the object is accessible by an object manifest that includes a
+UUID identifying that particular version. There is **at most** one *active*
+manifest for a named object at any one time and the active version is the
 only one that is externally available to a Riak CS user.
 
-The lifecycle for a file that has been deleted (or overwritten) is to
-change the state of the manifest to `pending_delete` and write a time
-value representing the current time to the `delete_marked_time` field.
-In the case of an overwrite a new file manifest is written with the
-state set to `active`, but in the case of a delete the file is no
+Garbage collection of an object version involves several different
+actions. These actions can be divided into synchronous actions that
+occur while the user is waiting for notification of successful command
+completion and asynchronous actions that are not directly tied to user
+actions and occur in the background. These two sets of actions are
+described in more detail in the following sections.
+
+### Synchronous GC Actions
+There are two direct actions a user may take to initiate the garbage
+collection of an object version: overwriting the object with a new
+version or deleting the object.
+
+When an object version is overwritten a new object manifest is written
+with the state set to `active` and this new version becomes what is
+available to the user, but in the case of a delete the object is no
 longer externally available.
 
-Once a manifest has been updated to set the state of the `active`
-manifest to `pending_delete` the manifest information for any versions
-that are found in the `pending_delete` state are collected into a CRDT
-set and the set is written as a value to the `riak-cs-gc` bucket keyed
-by a time value representing the current epoch time plus the leeway
-interval. If that write is successful then the state for each manifest
-in the set is updated to `scheduled_delete`. This indicates that the
-blocks of the file have been scheduled for deletion by the garbage
-collection daemon and avoids other manifest resolution processes for
-the file from scheduling unnecessary deletions.
+Also as part of the overwrite or delete action, a set of eligible
+manifest versions are determined and the state of each eligible
+manifest is changed to `pending_delete` and the `delete_marked_time`
+field is set to a time value representing the current time.
+
+The method for compiling the list of eligible manifests is dependent
+on the operation.
+
+For object overwrites, the previously `active` manifest version is
+selected along with any manifest versions that are in the `writing`
+state where the `last_block_written_time` field (or the
+`write_start_time` if `last_block_written_time` is undefined) of the
+manifest represents a time value greater than `leeway_seconds` ago. If
+a manifest version remains in the `writing` state for greater than
+`leeway_seconds`, it is assumed that that manifest version represents
+a failed upload attempt and that it is therefore acceptable to reap
+any object blocks that may have been written. Manifest versions in the
+`writing` state whose `last_block_written_time` has not exceeded the
+`leeway_seconds` threshold are not deemed eligible because they could
+represent an object version that is still in the progress of writing
+its blocks.
+
+Object deletes are more straightforward. Since no object is externally
+available to the user after the delete operation, then any manifest
+versions in the `active` or `writing` states are eligible to be
+cleaned up. There is no concern about reaping the object version
+that is currently being written to become the next `active` version.
+
+Once the states of the eligible manifests have been updated to
+`pending_delete` the manifest information for any `pending_delete`
+manifest versions are collected into a CRDT set and the set is written
+as a value to the `riak-cs-gc` bucket keyed by a time value
+representing the current epoch time plus the leeway interval (*i.e.*
+the `leeway_seconds` configuration option). If that write is
+successful then the state for each manifest in the set is updated to
+`scheduled_delete`. This indicates that the blocks of the object have
+been scheduled for deletion by the garbage collection daemon and
+avoids other manifest resolution processes for the object from
+scheduling unnecessary deletions.
 
 Once the manifest enters the `scheduled_delete` state it remains as a
-tombstone for `leeway_seconds`.
+tombstone for a minimum of `leeway_seconds`.
 
 ### Garbage Collection Daemon
-The actual deletion of file blocks is handled by a garbage collection
+The actual deletion of object blocks is handled by a garbage collection
 daemon that wakes up at specific intervals and checks the `riak-cs-gc`
 bucket for any scheduled entries that are eligible for deletion. The
-daemon enters a *working* state and begins to delete the file blocks
+daemon enters a *working* state and begins to delete the object blocks
 associated with the eligible keys and continues until all keys have
 been processed. The duration of this *working* state varies depending
-on the number of keys involved and the size of the files they
-represent.  The daemon checks for messages after processing each file
+on the number of keys involved and the size of the objects they
+represent. The daemon checks for messages after processing each object
 so that the work interval may be manually interrupted if needed.
 
 Deletion eligibility is determined using the key values in
 the `riak-cs-gc` bucket which are time values. If the current time
 according to the daemon is later than the time represented by a key
 plus the leeway interval (`gc_seconds_per_slice` * `num_leeway_slices`
-seconds), the blocks for the file manifest stored at that key are
+seconds), the blocks for the object manifest stored at that key are
 eligible for deletion and the daemon attempts to delete them.
 
 The daemon gathers the eligible keys for deletion by performing a
@@ -187,13 +224,48 @@ time *0* and an upper bound of the current time. This allows the
 daemon to collect all the keys that are eligible for deletion and have
 some way of accounting for clock skew.
 
-Once the file blocks represented by a key in the `riak-cs-gc` bucket
+Once the object blocks represented by a key in the `riak-cs-gc` bucket
 have all been deleted, the key is deleted from the `riak-cs-gc` bucket.
 
+### Controlling the GC Daemon
+The garbage collection daemon may be queried and manipulated using the
+`riak-cs-gc` script. The script is installed to the `sbin` directory
+along with the primary `riak-cs` script. The available commands that can
+be used with the `riak-cs-gc` script are listed below. Running the script
+with no command provided displays a list of the available commands.
+
+* **batch** - Manually start garbage collection for a batch of
+    eligible objects
+* **status** - Get the current status of the garbage collection
+    daemon. The output is dependent on the current state of the
+    daemon.
+* **pause** - Pause the current batch of object garbage collection. It
+    has no effect if there is no previously paused batch.
+* **resume** - Resume a paused garbage collection batch. It has no
+    effect if there is no previously paused batch.
+
+### Manifest Updates
+**TODO**
+
+### Object Block Reaping
+The actual deletion of the blocks of an object is managed by the
+`riak_cs_delete_fsm` module. It starts up a number of delete workers
+(based on the configured delete concurrency) and passes off object
+block information to those workers who in turn carry out the actual
+delete operation for that block. Once a worker deletes a block it
+notifies the delete fsm and waits for notification about another block
+to delete.  Once all blocks of an object are deleted then the delete
+fsm starts an instance of the manifest fsm to handle deleting the
+manifest version from the object manifest data structure and if there
+are no remaining manifest versions to delete the entire object
+manifest data structure. The goal of this final step is to avoid the
+cost of scanning through empty manifest keys that could linger
+indefinitely.
+
 ### Tradeoffs
-1. An **slow** reader may have blocks GC'd as it is reading a
-file if the read exceeds the leeway interval.
-1. There is some reliance on system clocks and this could lead to file
+1. An **slow** reader may have blocks GC'd as it is reading an
+object if the read exceeds the leeway interval.
+1. There is some reliance on system clocks and this could lead to object
 blocks being deleted earlier or later than their intended eligibility window
 dictates due to clock skew.
 1. A network partition (or machine failure) lasting longer than
@@ -210,5 +282,3 @@ like *slow*, used previously:
 1. `gc_retry_interval`
 
 They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L265-272).
-
-### TODO: document pruning of delete tombstones
