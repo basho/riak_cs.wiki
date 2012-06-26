@@ -281,4 +281,4 @@ like *slow*, used previously:
 1. `gc_interval`
 1. `gc_retry_interval`
 
-They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L265-272).
+They are commented [here](https://github.com/basho/riak_moss/blob/gh147-gc/include/riak_moss.hrl#L308).
