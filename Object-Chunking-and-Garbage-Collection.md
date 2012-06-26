@@ -41,7 +41,7 @@ Riak CS splits files up into small blocks, and stores each block as a
 separate Riak object.  Files less than the size of one block will
 simply be stored as a single block. There is a separate manifest
 object that is used to record metadata about the file, such as the
-key, md5, and how many blocks have been written so far. Manifests and
+key, MD5, and how many blocks have been written so far. Manifests and
 individual blocks are stored in different buckets.  A user bucket
 called "foo", will, for example, correspond to two buckets in Riak,
 one for the manifests, and one for the blocks.
@@ -98,7 +98,7 @@ they are resolved with [this code](https://github.com/basho/riak_moss/blob/1.0.0
     3. Select all `active` manifests, and
     choose the one with the most recent `write_start_time` (a property of
     the manifest). If there are no `active` manifests,
-    retun `404`.
+    return `404`.
 
     Note, we specifically don't write the
     resolved manifests back to Riak, as this
@@ -144,7 +144,7 @@ Garbage collection of an object version involves several different
 actions. These actions can be divided into synchronous actions that
 occur while the user is waiting for notification of successful command
 completion and asynchronous actions that are not directly tied to user
-actions and occur in the background. These two sets of actions are
+actions and occur in the background. These two action groups are
 described in more detail in the following sections.
 
 ### Synchronous GC Actions
@@ -157,7 +157,7 @@ with the state set to `active` and this new version becomes what is
 available to the user, but in the case of a delete the object is no
 longer externally available.
 
-Also as part of the overwrite or delete action, a set of eligible
+Also, as part of the overwrite or delete action, a set of eligible
 manifest versions are determined and the state of each eligible
 manifest is changed to `pending_delete` and the `delete_marked_time`
 field is set to a time value representing the current time.
@@ -169,19 +169,19 @@ For object overwrites, the previously `active` manifest version is
 selected along with any manifest versions that are in the `writing`
 state where the `last_block_written_time` field (or the
 `write_start_time` if `last_block_written_time` is undefined) of the
-manifest represents a time value greater than `leeway_seconds` ago. If
-a manifest version remains in the `writing` state for greater than
-`leeway_seconds`, it is assumed that that manifest version represents
-a failed upload attempt and that it is therefore acceptable to reap
-any object blocks that may have been written. Manifest versions in the
-`writing` state whose `last_block_written_time` has not exceeded the
-`leeway_seconds` threshold are not deemed eligible because they could
-represent an object version that is still in the progress of writing
-its blocks.
+manifest represents a time value greater than `leeway_seconds` seconds
+ago. If a manifest version remains in the `writing` state for greater
+than `leeway_seconds` seconds, it is assumed that that manifest
+version represents a failed upload attempt and therefore it is
+acceptable to reap any object blocks that may have been
+written. Manifest versions in the `writing` state whose
+`last_block_written_time` has not exceeded the `leeway_seconds`
+threshold are not deemed eligible because they could represent an
+object version that is still in the progress of writing its blocks.
 
 Object deletes are more straightforward. Since no object is externally
 available to the user after the delete operation, then any manifest
-versions in the `active` or `writing` states are eligible to be
+versions in the `active` or `writing` state are eligible to be
 cleaned up. There is no concern about reaping the object version
 that is currently being written to become the next `active` version.
 
@@ -200,14 +200,21 @@ scheduling unnecessary deletions.
 Once the manifest enters the `scheduled_delete` state it remains as a
 tombstone for a minimum of `leeway_seconds`.
 
+After these actions have been attempted, the synchronous portion of the
+garbage collection process is concluded and a response is return to the
+user who issued the request.
+
+### Asynchronous GC Action
+
 ### Garbage Collection Daemon
-The actual deletion of object blocks is handled by a garbage collection
-daemon that wakes up at specific intervals and checks the `riak-cs-gc`
-bucket for any scheduled entries that are eligible for deletion. The
-daemon enters a *working* state and begins to delete the object blocks
-associated with the eligible keys and continues until all keys have
-been processed. The duration of this *working* state varies depending
-on the number of keys involved and the size of the objects they
+The asynchronous portion of the garbage collection process is
+orchestrated by the garbage collection daemon that wakes up at
+specific intervals and checks the `riak-cs-gc` bucket for any
+scheduled entries that are eligible for reaping. The daemon enters a
+*working* state and begins to delete the object blocks associated with
+the eligible keys and continues until all keys have been
+processed. The duration of this *working* state varies depending on
+the number of keys involved and the size of the objects they
 represent. The daemon checks for messages after processing each object
 so that the work interval may be manually interrupted if needed.
 
@@ -245,24 +252,30 @@ with no command provided displays a list of the available commands.
     effect if there is no previously paused batch.
 
 ### Manifest Updates
-**TODO**
+Manifest versions are retrieved and updated by the
+`riak_moss_manifest_fsm` module with very few exceptions. This module
+encapsulates the logic needed to retrieve the manifests, resolve any
+conflicts due to siblings, and write updated manifest versions back to
+Riak.
 
 ### Object Block Reaping
 The actual deletion of the blocks of an object is managed by the
 `riak_cs_delete_fsm` module. It starts up a number of delete workers
 (based on the configured delete concurrency) and passes off object
 block information to those workers who in turn carry out the actual
-delete operation for that block. Once a worker deletes a block it
-notifies the delete fsm and waits for notification about another block
-to delete.  Once all blocks of an object are deleted then the delete
-fsm starts an instance of the manifest fsm to handle deleting the
-manifest version from the object manifest data structure and if there
-are no remaining manifest versions to delete the entire object
-manifest data structure. The goal of this final step is to avoid the
-cost of scanning through empty manifest keys that could linger
-indefinitely.
+delete operation for that block. The delete workers are instances of
+the `riak_moss_block_server` module.
 
-### Tradeoffs
+Once a worker deletes a block it notifies the delete fsm and waits for
+notification about another block to delete.  Once all blocks of an
+object are deleted then the delete fsm starts an instance of the
+manifest fsm to handle deleting the manifest version from the object
+manifest data structure and if there are no remaining manifest
+versions to delete the entire object manifest data structure. The goal
+of this final step is to avoid the cost of scanning through empty
+manifest keys that could linger indefinitely.
+
+### Trade-offs
 1. An **slow** reader may have blocks GC'd as it is reading an
 object if the read exceeds the leeway interval.
 1. There is some reliance on system clocks and this could lead to object
