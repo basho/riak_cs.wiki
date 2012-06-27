@@ -204,8 +204,6 @@ After these actions have been attempted, the synchronous portion of the
 garbage collection process is concluded and a response is return to the
 user who issued the request.
 
-### Asynchronous GC Action
-
 ### Garbage Collection Daemon
 The asynchronous portion of the garbage collection process is
 orchestrated by the garbage collection daemon that wakes up at
