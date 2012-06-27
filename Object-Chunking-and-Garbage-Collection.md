@@ -1,4 +1,4 @@
-# Object Chunking and Garbage Collection
+ # Object Chunking and Garbage Collection
 
 ## _this is a wip_
 
@@ -247,7 +247,7 @@ with no command provided displays a list of the available commands.
     daemon. The output is dependent on the current state of the
     daemon.
 * **pause** - Pause the current batch of object garbage collection. It
-    has no effect if there is no previously paused batch.
+    has no effect if there is no active batch.
 * **resume** - Resume a paused garbage collection batch. It has no
     effect if there is no previously paused batch.
 
