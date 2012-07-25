@@ -1,7 +1,7 @@
 Welcome to the Riak CS wiki!
 
 ## General
-* [[Current Priorities|Priorities]]
+* [[Riak CS Priorities|Riak-CS-Priorities]]
 * [[Migrating from other Providers|Cloud Migration]]
 * [[User Management]]
 * [[Querying Access Stats]]
