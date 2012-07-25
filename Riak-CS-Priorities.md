@@ -1,4 +1,5 @@
-## 1.2
+## *esca quod ignes furor*
+### 1.2
 * MDC replication support (*already in progress*)
 * Filesystem backend - part deux (*Scott*)
 * Transition all remaining `riak_moss` references to `riak_cs`.
@@ -15,12 +16,12 @@
   * more `eqc` tests
   * expand suite of client tests
 
-## 1.3 and beyond
+### 1.3 and beyond
 * OpenStack integration
 * Search capability
 * Improve multi-tenancy
 * Object versioning
 * Object encryption
 
-## Related Tasks
+### Related Tasks
 * Determine if the branch of `webmachine` being used by Riak CS (`wrd-content-length-with-streaming`) could be made suitable to be merged into the mainline
