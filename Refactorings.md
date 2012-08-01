@@ -28,3 +28,7 @@ __Stanchion__:
 * poolboy pools
 * stanchion webmachine code
 * (maybe) stanchion client? (or would this go in stanchion repo, or it's own client repo?)
+
+## FSM refactorings
+
+Compared to the [GC Daemon FSM](https://github.com/basho/riak_moss/blob/master/src/riak_cs_gc_d.erl), some of the other FSMs are a bit hard to follow, and have functions that are far too large.
