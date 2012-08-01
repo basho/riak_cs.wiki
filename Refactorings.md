@@ -23,3 +23,8 @@ __Riak CS__:
 * (maybe) stanchion client? (or would this go in stanchion repo, or it's own client repo?)
 
 __Stanchion__:
+
+* Stanchion supervisor structure
+* poolboy pools
+* stanchion webmachine code
+* (maybe) stanchion client? (or would this go in stanchion repo, or it's own client repo?)
