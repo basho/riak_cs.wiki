@@ -28,3 +28,6 @@ Welcome to the Riak CS wiki!
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
 * [[Canopy + Riak KV backend storage manager manifesto]]
+
+## TODO
+* [[Refactorings]]
