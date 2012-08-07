@@ -31,3 +31,7 @@ Welcome to the Riak CS wiki!
 
 ## TODO
 * [[Refactorings]]
+
+## Pain Points
+* [[Configuring the Storage Backend]]
+* [[Configuring the Admin user]]
