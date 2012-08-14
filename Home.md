@@ -19,12 +19,9 @@ Welcome to the Riak CS wiki!
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
-* [[Large Files]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Logging Access Stats]]
 * [[Logging Storage Stats]]
-* [[Large-File FSM Checkpointing]]
-* [[Large-File Process Responsibilities]]
 * [[Authentication]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
