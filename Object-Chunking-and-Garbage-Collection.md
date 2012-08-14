@@ -1,21 +1,11 @@
  # Object Chunking and Garbage Collection
 
-## _this is a wip_
-
-Once it's done, it should subsume these pages:
-
-* [Large Files](https://github.com/basho/riak_moss/wiki/Large-Files)
-* [Large File Process Responsibilities](https://github.com/basho/riak_moss/wiki/Large-file-process-responsibilities)
-* [FSM Checkpointing](https://github.com/basho/riak_moss/wiki/Large-file-fsm-checkpointing)
-* [Garbage Collection](https://github.com/basho/riak_moss/wiki/Garbage-Collection)
-
-----
-
 ### Note:
 The large file material here should
 be valid for Riak CS 1.0, and the GC
 implementation described is currently
-under development.
+under development, to be released in
+Riak CS 1.1.
 
 ## Goals
 
