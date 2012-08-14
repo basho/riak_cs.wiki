@@ -1,3 +1,7 @@
+# DEPRECATED
+
+This page has been subsumed by [Object Chunking and Garbage Collection](https://github.com/basho/riak_moss/wiki/Object-Chunking-and-Garbage-Collection/)
+
 # FSM Checkpointing
 
 For all of the FSMS, checkpointing
