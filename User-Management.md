@@ -1,15 +1,18 @@
 ## Creating a user
 
-___
-_NOTE_, on Riak CS `master` now, you'll have to enable `{anonymous_user_creation, true}` in the Riak CS
-app.config, if you want to be able to create user without authenticating yourself.
-___
+*NOTE*, As of Riak CS 1.1, you will have to set
+`{anonymous_user_creation, true}` in the Riak CS app.config, if you
+want to be able to create user without authenticating yourself. By
+default, only the admin user may create new user accounts.
 
-To create a user account you simply need to provide a unique email address and a username and do an HTTP POST. Here's an example:
+To create a user account you simply need to provide a unique email
+address and a username and do an HTTP POST. Here's an example:
 
     curl -H 'Content-Type: application/json' -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
 
-The submitted user document may be either JSON or XML, but the type should match the value of the `Content-Type` header used. Examples for JSON and XML follow:
+The submitted user document may be either JSON or XML, but the type
+should match the value of the `Content-Type` header used. Examples for
+JSON and XML follow:
 
 JSON
 ```
@@ -82,13 +85,24 @@ A user may retrieve their account information by sending a properly
 signed request to the `riak-cs/user` resource. Additionally, the admin
 user may request the information for any individual user on the system
 as part of their role as administrator.  Users are only permitted to
-retrieve information for their account. Assuming the proper
-credentials were set in the `.s3cfg` file, an s3cmd request to
-retrieve this information would look like this:
+retrieve information for their account.
+
+Assuming the proper credentials were set in the `.s3cfg` file, an
+s3cmd request to retrieve this information would look like this:
 
 ```
 s3cmd get s3://riak-cs/user -
 ```
+
+Using the admin credentials to retrieve another user's info would look
+like this:
+
+```
+s3cmd -c ~./s3cfg-admin get s3://riak-cs/user/XQKMYF4UL_MMTDFD6NCN
+```
+
+In this example, `XQKMYF4UL_MMTDFD6NCN` is the `key_id` of the user
+whose information the administrator wishes to retrieve.
 
 ## Retrieving a list of all users
 
@@ -105,6 +119,65 @@ would look like this:
 GET http://data.mystorage.me/riak-cs/users -
 ```
 
-## Disabling a user
+An example using `s3-curl` that assumes properly specified credentials for
+the admin user in the `.s3curl` configuration file with an id of
+`admin` is as follows:
 
-TODO
+```
+s3curl --id admin -- http://data.mystorage.me/riak-cs/users
+```
+
+By default the listing of all users includes accounts that are both
+*enabled* and *disabled*. The list can be filtered to only include
+*enabled* or *disabled* accounts by using the `status` query parameter
+with a value of `enabled` or `disabled` respectively.
+
+## Enabling and disabling a user account
+
+A user may use a `PUT` to `/riak-cs/user` to disabled their
+account. The put must include a document with a `status` field whose
+value is *disabled*. JSON or XML formats are supported for this
+document. Samples of each are shown below. The `Content-Type` header
+should also be set appropriately. The admin user may also disable or
+reenable a user's account via a `PUT` to
+`/riak-cs/user/<user-key-id>`. Users may not reenable their own
+account once it is disabled.
+
+### Sample JSON status update document
+```
+{
+  "status" : "enabled"
+}
+```
+
+### Sample XML status update document
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<UserUpdate>
+<Status>disabled</Status>
+</UserUpdate>
+```
+
+## Issuing new user credentials
+The `key_secret` for a user account can be reissued by a `PUT` to
+`/riak-cs/user` with the appropriate JSON or XML document. For admin
+users the `PUT` would be to `/riak-cs/user/<key-id>`. The documents
+should look as follows:
+
+### JSON
+```
+{"new_key_secret":true}
+```
+
+### XML
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<UserUpdate>
+  <NewKeySecret>true</NewKeySecret>
+</UserUpdate>
+```
+
+*NOTE:* The `new_key_secret` field may be combined with other user
+ update fields in the same request. Currently, the only other
+ supported field is `status`, but more may be added in the
+ future. Unsupported fields are simply ignored.
