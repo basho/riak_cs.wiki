@@ -1,5 +1,3 @@
- # Object Chunking and Garbage Collection
-
 ### Note:
 The large file material here should
 be valid for Riak CS 1.0, and the GC
