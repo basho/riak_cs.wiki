@@ -18,6 +18,7 @@ Welcome to the Riak CS wiki!
 * [[DTrace Scripts]]
 
 ## Internals
+* [[Object Chunking and Garbage Collection]]
 * [[Large Files]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Logging Access Stats]]
