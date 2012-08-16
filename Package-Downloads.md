@@ -1,6 +1,6 @@
 # Current Packages
 
-## Moss
+## Riak CS
 
 ### 1.0.1
 
@@ -40,7 +40,7 @@ https://corp-ec2.basho/builds/stanchion/1.0/1.0.1/
 ----
 
 # Old Packages
-## Moss
+## Riak CS
 ### 1.0.0
 #### Internal
 * https://corp-ec2.basho/builds/riak-cs/1.0/1.0.0/
