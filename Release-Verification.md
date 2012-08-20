@@ -1,7 +1,7 @@
 ## Tests to complete
 
 * ### User Creation
- * Create two user accounts ([[instructions|Creating-a-User]]) and
+ * Create two user accounts ([[instructions|User-Management]]) and
    record the credentials for use in other tests. *Note*: It is
    suggested to set up a different `.s3cfg` file for each user account
    and use the `-c` option to `s3cmd` to specify which user's
@@ -98,7 +98,7 @@
   1. Attempt to create the same bucket using another user's
     credentials. The response from *s3cmd* should be `ERROR: Bucket
     'uniquebucket' already exists`.
-  1. Delete the bucket - `s3cmd rm s3://uniquebucket`
+  1. Delete the bucket - `s3cmd rb s3://uniquebucket`
   1. Try again to create the bucket with the user credentials from
   step 2 and it should succeed.
 
@@ -109,5 +109,5 @@
   * `Pending code completion`
 
 ## Test Setups
-* Test with `Riak`, `MOSS`, and `Stanchion` running locally without the use of any load balancers.
+* Test with `Riak`, `Riak CS`, and `Stanchion` running locally without the use of any load balancers.
 * Test using the *SilverLining* configuration (*e.g.* test1.moss.basho.com).
