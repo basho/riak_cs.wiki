@@ -52,7 +52,7 @@
       1. Attempt to read the bucket's acl using the second user's credentials and verify access is now granted - `s3cmd info s3://acltest`
       1. Repeat step 8
       1. Grant the second user write_acp permissions on the bucket - `s3cmd setacl --acl-grant=write_acp:<second_users_email_here> s3://acltest`
-      1. Attempt to modify the bucket's acl using the second user's credentials and verify access is denied - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
+      1. Attempt to modify the bucket's acl using the second user's credentials and verify access is now granted - `s3cmd setacl --acl-grant=full_control:<second_users_email_here> s3://acltest`
       1. The second user should now have `FULL_CONTROL` of the bucket, but full control at the bucket level does not allow for fetching objects from the bucket. Attempt to fetch a file from the bucket using the second user's credentials and verify that access is denied - `s3cmd get s3://acltest/<filename_from_step_3>`
       1. Using the first user's credentials, revoke all permissions on the bucket for the second user - `s3cmd setacl --acl-revoke=all:<second_users_email_here> s3://acltest`
       1. Repeat steps 6-8.
