@@ -13,6 +13,7 @@ Welcome to the Riak CS wiki!
 * [[Package Downloads]]
 
 ## Testing
+* [[Running the automated tests]]
 * [[Release Verification]]
 * [[1.0 Testing Checklist|1.0-Testing-Checklist]]
 * [[DTrace Scripts]]
