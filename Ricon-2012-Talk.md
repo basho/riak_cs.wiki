@@ -103,32 +103,72 @@ be responsible for what happens with their account. (Is this re: concurrency
 control?)
 * multi-dc GC?
 
-*Deletes in Riak*
-
-* talk about `delete_mode`
-* explain why we can't use `{delete_mode, keep`} (they show up in 2i $key and
-list keys)
-* Nice diagram or series of diagrams illustrating the unfortunate case
-  where a primary can respond prior to receiving hinted handoff after
-  a partition event. Discuss what we did to try and ameliorate this
-  race condition.
-
-[This might be tough to explain, but would be really cool if we could
-do a good job. Shows just how hard deletes are in an eventually consistent
-distributed system.]
-
 ### Multi-tenancy considerations
 * process pooling as poor man's resource limiting
 
-### Areas Riak needs to improve for Riak CS
-* Querying, querying, querying - not just performance, but stability.
-* improving options for coverage selection
-* 2i w/ limiting, sorting
+### S3 has global bucket names, how we gonna do that?
+* Problem: How do we handle globally unique bucket names in an eventually consistent system?
+    * Conflict resolution is not adequate. Bad user experience. Can't
+    go to a user at a later time and say 'Sorry, you don't really own
+    that bucket after all'.
+* Answer: stanchion (Find nice pic of stanchions with velvet ropes)
+    * Serialize requests through stanchion
+    * Only needed for bucket and user account operations
+
+### What was good for us about Riak?
+* Low, consistent latency profile. How do we illustrate this? Maybe some customer data?
+* Easy scalability
+* Configurable r, w, pr, pw, etc. Also not_found setting.
+* Pluggable backends, multibackend
+* Extra query options
+
+### What was not so good about Riak for us?
+* 2I/Listkeys - not just performance, but stability.
+    * Do not be fooled. 2I/Listkeys are essentially the same
+      thing. Well, not really, but they share 95% of code path.
+    * Explain coverage behavior with diagram(s)
+    * Illustrate limitations of 2I and listkeys calls using pb client
+      API as example. No way to specify limits or do sorting or
+      pagination.
+* Read-your-writes sorta borked
+    * I do not remember the details around this.
+    * Also should check with @rdb for status of fix.
+* Deletes and understanding deletes is hard
+    * talk about `delete_mode`
+    * explain why we can't use `{delete_mode, keep`} (they show up in
+      2i $key and list keys)
+    * Nice diagram or series of diagrams illustrating the unfortunate
+      case where a primary can respond prior to receiving hinted
+      handoff after a partition event. Discuss what we did to try and
+      ameliorate this race condition.
+    * This might be tough to explain, but would be really cool if we could do a good job. Shows just how hard deletes are in an eventually consistent distributed system.
+     (Completely agree. Helping people understand this would be very
+     valuable.)
+* LevelDB performance - Compaction stalls, oh my!
+* MR timeouts stability fixes during storage calculation when buckets
+  become very large
+
+### What are we going to do about it?
+* 2I/Listkeys
+    * 2I w/ limiting, sorting
+    * 2I backpressure
+    * Resolve issue where coverage plan may involve extra node
+    * Improving options for coverage planning
+    * As of 1.2 the PB client changed so that 2I is a native
+      operation and not shoehorned through MR.
+* MR timeouts and stability
+    * better timeout handling
+    * 2I backpressure
+    * memory mgmt
+    * Maybe show PR/Issue github links
+* LevelDB
+    * Major changes and improvements with Riak 1.2
+    * Basho maintains own fork for now
+    * We (MVM really) continue to make improvements and search for
+      areas to improve.
 * Fix for the delete bug
-* PR/PW bug?
-* MR stability fixes wrt storage calculation (timeouts, 2I backpressure, memory mgmt)
-* Already done, but PB client changes so that 2I is a native operation
-and not shoehorned through MR.
+* PR/PW bug fix
+
 
 ### Bending webmachine to be _not_ be RESTful
 
