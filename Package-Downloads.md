@@ -2,7 +2,7 @@
 
 ## Riak CS
 
-_Note: new packages are being [added here](https://github.com/basho/internal_wiki/wiki/Riakcs-1.2-release).
+## _Note: new packages are being [added here](https://github.com/basho/internal_wiki/wiki/Riakcs-1.2-release)._
 
 ### 1.0.1
 
