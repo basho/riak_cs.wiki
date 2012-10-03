@@ -2,6 +2,8 @@
 
 ## Riak CS
 
+_Note: new packages are being [added here](https://github.com/basho/internal_wiki/wiki/Riakcs-1.2-release).
+
 ### 1.0.1
 
 #### Internal
