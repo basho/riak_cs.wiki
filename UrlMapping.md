@@ -60,8 +60,12 @@ maintaining them needlessly complicated.
 
 * `GET Object`
     * `GET /<object>` -> `GET /buckets/<bucket>/objects/<object>`
+* `HEAD Object`
+    * `HEAD /<object>` -> `HEAD /buckets/<bucket>/objects/<object>`
 * `PUT Object`
     * `PUT /<object>` -> `PUT /buckets/<bucket>/objects/<object>`
+* `DELETE Object`
+    * `DELETE /<object>` -> `DELETE /buckets/<bucket>/objects/<object>`
 * `GET Object acl`
     * `GET /<object>?acl` -> `GET /buckets/<bucket>/objects/<object>/acl`
 * `PUT Object acl`
@@ -70,3 +74,9 @@ maintaining them needlessly complicated.
     * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/upload`
 * `Upload Part`
     * `PUT /<object>?partNumber=<part_num>&uploadId=<upload_id>` -> `PUT /buckets/<bucket>/objects/<object>/upload/<upload_id>?partNumber=<part_num>`
+* `Complete Multipart Upload`
+    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/upload`
+* `Upload Part`
+    * `DELETE /<object>&uploadId=<upload_id>` -> `DELETE /buckets/<bucket>/objects/<object>/upload/<upload_id>`
+* `List Parts`
+    * `GET /<object>?uploadId=<upload_id>` -> `GET /buckets/<bucket>/objects/<object>/upload/<upload_id>`
