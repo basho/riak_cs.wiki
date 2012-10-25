@@ -25,8 +25,12 @@ maintaining them needlessly complicated.
 
 * `GET Bucket`
     * `GET /` or `GET /<bucket>` -> `GET /buckets/<bucket>/objects`
-* `HEAD|PUT|DELETE Bucket` (Common method to specify bucket is to prefix bucket name to `Host` header value)
-    * `<VERB> /` or `<VERB> /<bucket>` -> `<VERB> /buckets/<bucket>`
+* `HEAD Bucket`
+    * `HEAD /` or `HEAD /<bucket>` -> `HEAD /buckets/<bucket>`
+* `PUT Bucket`
+    * `PUT /` or `PUT /<bucket>` -> `PUT /buckets/<bucket>`
+* `DELETE Bucket`
+    * `DELETE /` or `DELETE /<bucket>` -> `DELETE /buckets/<bucket>`
 * `GET Bucket acl`
     * `GET /?acl` -> `GET /buckets/<bucket>/acl`
 * `PUT Bucket acl`
@@ -39,8 +43,16 @@ maintaining them needlessly complicated.
     * `GET /?versioning`-> `GET /buckets/<bucket>/versioning`
 * `PUT Bucket versioning`
     * `PUT /?versioning`-> `PUT /buckets/<bucket>/versioning`
-
-*TODO*  Add multipart mappings and the rest of the subresources
+* `GET Bucket policy`
+    * `GET /?policy`-> `GET /buckets/<bucket>/policy`
+* `PUT Bucket policy`
+    * `PUT /?policy`-> `PUT /buckets/<bucket>/policy`
+* `DELETE Bucket policy`
+    * `DELETE /?policy`-> `DELETE /buckets/<bucket>/policy`
+* `List Multipart Uploads`
+    * `GET /?uploads` -> `GET /buckets/<bucket>/uploads`
+* `Delete Multiple Objects` (This is listed in the S3 docs as an object operation, but it fits better here)
+    * `POST /?delete` -> `POST /buckets/<bucket>/objects`
 
 ### Object Operations
 
@@ -54,5 +66,7 @@ maintaining them needlessly complicated.
     * `GET /<object>?acl` -> `GET /buckets/<bucket>/objects/<object>/acl`
 * `PUT Object acl`
     * `PUT /<object>` -> `PUT /buckets/<bucket>/objects/<object>/acl`
-
-*TODO*  Add multipart mappings
+* `Initiate Multipart Upload`
+    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/upload`
+* `Upload Part`
+    * `PUT /<object>?partNumber=<part_num>&uploadId=<upload_id>` -> `PUT /buckets/<bucket>/objects/<object>/upload/<upload_id>?partNumber=<part_num>`
