@@ -71,12 +71,12 @@ maintaining them needlessly complicated.
 * `PUT Object acl`
     * `PUT /<object>` -> `PUT /buckets/<bucket>/objects/<object>/acl`
 * `Initiate Multipart Upload`
-    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/upload`
+    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/uploads`
 * `Upload Part`
-    * `PUT /<object>?partNumber=<part_num>&uploadId=<upload_id>` -> `PUT /buckets/<bucket>/objects/<object>/upload/<upload_id>?partNumber=<part_num>`
+    * `PUT /<object>?partNumber=<part_num>&uploadId=<upload_id>` -> `PUT /buckets/<bucket>/objects/<object>/uploads/<upload_id>?partNumber=<part_num>`
 * `Complete Multipart Upload`
-    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/upload`
+    * `POST /<object>?uploads` -> `POST /buckets/<bucket>/objects/<object>/uploads`
 * `Upload Part`
-    * `DELETE /<object>&uploadId=<upload_id>` -> `DELETE /buckets/<bucket>/objects/<object>/upload/<upload_id>`
+    * `DELETE /<object>&uploadId=<upload_id>` -> `DELETE /buckets/<bucket>/objects/<object>/uploads/<upload_id>`
 * `List Parts`
-    * `GET /<object>?uploadId=<upload_id>` -> `GET /buckets/<bucket>/objects/<object>/upload/<upload_id>`
+    * `GET /<object>?uploadId=<upload_id>` -> `GET /buckets/<bucket>/objects/<object>/uploads/<upload_id>`
