@@ -12,8 +12,7 @@ The Riak CS `Makefile` has 3 targets to run automated tests. The targets are des
 * `test-client` - This runs the client library tests to verify
   expected functionality of various S3 clients with Riak CS. As with
   the integration tests, a Riak node, a Riak CS node, and a stanchion
-  node should be running.
-
+  node should be running. Before running the tests for the first time on your machine you may need to setup some things. For the clojure client tests see [The README](https://github.com/basho/riak_cs/blob/master/client_tests/clojure/clj-s3/README). For the python tests, you must have the boto module installed (on OS X `sudo easy_install boto). 
 The syntax for running one of the test targets is simply `make <target-name>`.
 
 ## Additional test prerequisites
