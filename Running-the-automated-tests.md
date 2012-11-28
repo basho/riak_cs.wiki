@@ -23,7 +23,7 @@ The syntax for running one of the test targets is simply `make <target-name>`.
   the Riak CS console and enter `application:set_env(riak_moss,
   anonymous_user_creation, true)` or add `{anonymous_user_creation,
   true}` to the Riak CS app.config file and restart the Riak CS node.
-* There is a client test for the erlang S3 library, `erlcloud`. To
+* __The following is not necessary as of 09a2732375583c8171e59f920948df344c9e5401. Keeping for a bit for posterity__. There is a client test for the erlang S3 library, `erlcloud`. To
   successfully run this test, the machine running the test must be
   able to map all sub-domains of *s3.amazonaws.com* to the local
   machine. *i.e.* *\*.s3.amazonaws.com* must resolve to the local
