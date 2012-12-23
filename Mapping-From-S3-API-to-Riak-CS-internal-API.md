@@ -1,5 +1,3 @@
-# Url Mapping for Riak CS 1.3.0 (Proposed)
-
 ## Overview
 
 This document is to outline a mapping of S3 API URLs to their
