@@ -6,7 +6,7 @@ Welcome to the Riak CS wiki!
 * [[User Management]]
 * [[Querying Access Stats]]
 * [[Querying Storage Stats]]
-* [[API Mappings|UrlMapping]]
+* [[S3 to Riak CS API Mapping|UrlMapping]]
 
 ## Setup
 * [[Riak Configuration]]
