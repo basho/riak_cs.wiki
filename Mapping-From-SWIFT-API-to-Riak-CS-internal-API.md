@@ -1,6 +1,6 @@
 ## Overview
 
-*NOTE:* This document is still a work in progress and only is subject
+*NOTE:* This document is still a work in progress and is subject
  to change.
 
 This document outlines a mapping of the SWIFT API (version 1.0) URLs
