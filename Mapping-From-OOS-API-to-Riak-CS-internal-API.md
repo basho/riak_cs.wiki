@@ -3,7 +3,7 @@
 *NOTE:* This document is still a work in progress and is subject
  to change.
 
-This document outlines a mapping of the SWIFT API (version 1.0) URLs
+This document outlines a mapping of the OpenStack Object Storage (OOS) API (version 1.0) URLs
 to their rewritten format that is processed by Webmachine and Riak CS.
 
 ## URL Mapping
