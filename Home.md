@@ -32,3 +32,4 @@ Welcome to the Riak CS wiki!
 
 ## TODO
 * [[Refactorings]]
+* [[Code-repository-reorganization]]
