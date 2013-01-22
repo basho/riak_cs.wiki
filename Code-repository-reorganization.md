@@ -16,3 +16,4 @@ The list of dependency repos is as follows (naming subject to debate):
 
 * I think `gc` goes in with the lfs, but maybe not. Need to consider that more.
 * Maybe the API stuff should be broken out into individual repos. *e.g.* `riak_cs_s3`, `riak_cs_oos`
+* In case of `riak_cs_web`, what if any other interface not using http, such as NFS, AFP - or is it odd?
