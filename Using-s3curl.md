@@ -231,7 +231,7 @@ my @endpoints = ( 's3.amazonaws.com',
                   'your.root.domain' );
 ```
 
-A fork [s3curl.pl](https://github.com/ksauzz/s3curl) has `--endpoint` option. It doesn't need to edit s3curl.pl to use your domain.
+[The fork](https://github.com/ksauzz/s3curl) has `--endpoint` option. It doesn't need to edit s3curl.pl to use your domain.
 
 ```
 s3curl.pl --endpoint your.domain.name --id admin -- -s -v -X PUT http://new.bucket.your.domain.name/
