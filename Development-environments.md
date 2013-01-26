@@ -97,3 +97,7 @@ make stage
 cd sbin
 ./stanchion console (or run)
 ```
+
+
+
+## next: [Specified Admin User](http://docs.basho.com/riakcs/latest/cookbooks/configuration/Configuring-Riak-CS/#Specifying-the-Admin-User)
