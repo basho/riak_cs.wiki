@@ -8,7 +8,7 @@ default, only the admin user may create new user accounts.
 To create a user account you simply need to provide a unique email
 address and a username and do an HTTP PUT or POST. Here's an example:
 
-    curl -H 'Content-Type: application/json' -X POST http://localhost:8080/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
+    curl -H 'Content-Type: application/json' -X POST http://localhost:8080/riak-cs/user --data '{"email":"foobar@foobar.com", "name":"foo bar"}'
 
 The submitted user document may be either JSON or XML, but the type
 should match the value of the `Content-Type` header used. Examples for
