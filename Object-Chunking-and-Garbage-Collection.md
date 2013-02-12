@@ -119,6 +119,78 @@ NOTE/TO-UPDATE: `riak_moss_manifest_resolution.erl` has been changed by the gc14
     1. Mark them as `scheduled_delete`
 
 
+## Multipart Upload Support
+
+*Multipart uploads*: There is one additional detail here.  There is
+effectively a new manifest state (call it a "substate") during the
+transition from `writing` state to the `active` state.  It is possible
+for an upload ID to have 5 parts (call them 1-5), but the completed
+object would only use parts 1, 4, and 5.  In such a case, we must
+somehow garbage collect parts 2 and 3.
+
+In the case when we must garbage collect some parts as we move to the
+`active` state, there is an additional property added to the
+`?MANIFEST.props` property list.  The properties are:
+
+* `multipart`.  The value for the `multipart` key is a
+  `?MULTIPART_MANIFEST` record.  This record contains all of the extra
+  metadata required for multipart upload support.
+
+* `multipart_clean`.  When this property is present, the GC daemon has
+  been notified of all parts that require garbage collection.  The
+  presence (or absence) of this property defines a substate-like
+  difference in the `active` state.
+
+If the "upload finished" command uses all parts, then the manifest
+will be written with both state=`active` and also the
+`multipart_clean` property present in the `?MANIFEST.props` property
+list.
+
+If the "upload finished" command does not use all parts, then the
+manifest will first be written with state=`active` but the
+`multipart_clean` property will be *absent*.  After the GC has been
+successfully scheduled, the `multipart_clean` property will be added
+to the `props` list, and the manifest will be updated.
+
+When an object is fetched, and it is state=`active` but does not have
+the `multipart_clean` property, then GC for the unused parts is
+rescheduled.
+
+### Design of the multipart upload support
+
+In the deep mists of time, there were a couple of designs discussed.
+They are listed at https://github.com/basho/riak_cs/issues/300
+... they were "Reid's Strawman" and "Scott's Strawman".
+
+In the end, Scott mostly implemented Reid's proposal.
+
+The `?MANIFEST` record remains unchanged: the `#lfs_manifest_v3`
+record was not changed.  All multipart information is stored in the
+`?MANIFEST.props` property list.  The roles of the `multipart` and
+`multipart_clean` properies are explained above.
+
+A `?MULTIPART_MANIFEST` record contains the basic extra metadata for
+multipart uploads.  Also, there are three lists of parts, each with a
+member in the `?MULTIPART_MANIFEST` record.
+
+* `?MULTIPART_MANIFEST.parts` -- Info about all parts.
+* `?MULTIPART_MANIFEST.done_parts` -- All parts that have finished
+  successfullly.
+* `?MULTIPART_MANIFEST.cleanup_parts` -- All unused parts, after an
+  "upload finished" operation
+
+The blocks for each part are stored using the same scheme as a
+single-part file:
+
+* Each part has a UUID
+* The data for the part is divided into app.config `lfs_block_size`
+  size blocks/chunks (default = 1 MByte).
+* Each block/chunk has a `{UUID, BlockId}` name, where `BlockId` is
+  an integer >= 0.
+
+It was then a small change to make the `riak_cs_block_server` module
+use the `{UUID, BlockId}` naming scheme everywhere.
+
 ## Garbage Collection
 
 ### Overview

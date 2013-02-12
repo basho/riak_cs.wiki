@@ -100,6 +100,20 @@ a single actor can take a given manifest
 from the `W` to `A` state. We should assert
 this.
 
+*Multipart uploads*: There is one additional detail here.  There is
+effectively a new manifest state (call it a "substate") during the
+transition from `writing` state to the `active` state.  It is possible
+for an upload ID to have 5 parts (call them 1-5), but the completed
+object would only use parts 1, 4, and 5.  In such a case, we must
+somehow garbage collect parts 2 and 3.
+
+For merging purposes, if manifest `M1` contains the `multipart_clean`
+property in the `props` list, but manifest `M2` does not, then `M1` is
+a newer manifest.
+
+See also: [[Object-Chunking-and-Garbage-Collection]], the "Multipart
+Upload Support" section.
+
 ## {A, P} = P
 
 Simply choose the `P` manifest, as `P` _must_
