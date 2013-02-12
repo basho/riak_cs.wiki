@@ -75,7 +75,7 @@ is pruned lazily.
 
 When two manifests with the same UUID are in conflict
 (because they came from manifest-collection siblings),
-they are resolved with [this code](https://github.com/basho/riak_moss/blob/1.0.0/src/riak_moss_manifest_resolution.erl#L50-L110).
+they are resolved with [this code](https://github.com/basho/riak_cs/blob/1.0.0/src/riak_moss_manifest_resolution.erl#L50-L110).
 NOTE/TO-UPDATE: `riak_moss_manifest_resolution.erl` has been changed by the gc147-gc feature branch.
 
 ## Operations
