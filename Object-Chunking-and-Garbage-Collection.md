@@ -44,7 +44,7 @@ set on this bucket, so there may be several siblings, each which
 are a collection of manifests. Depending on the operation, a piece
 of code may examine all of the manifests, or only a particular one.
 The erlang record definition for manifests is well commented
-[here](https://github.com/basho/riak_moss/blob/1.0.0/include/riak_moss.hrl#L65-L186).
+[here](https://github.com/basho/riak_cs/blob/1.0.0/include/riak_moss.hrl#L65-L186).
 
 Individual blocks are immutable, as they include the UUID
 as part of their key. They can however, be deleted.
