@@ -10,6 +10,7 @@ Welcome to the Riak CS wiki!
 * [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
 * [[Using s3curl]]
 * [[Riak CS Cabal Mumble Notes|https://github.com/basho/internal_wiki/wiki/Riak-CS-cabal-mumble-notes]]
+* [[Multi Data Center Proxy Gets|https://github.com/basho/internal_wiki/wiki/Multi-Data-Center-Proxy-Gets]]
 
 ## Setup
 * [[Riak Configuration]]
