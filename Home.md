@@ -23,6 +23,7 @@ Welcome to the Riak CS wiki!
 * [[Release Verification]]
 * [[1.0 Testing Checklist|1.0-Testing-Checklist]]
 * [[DTrace Scripts]]
+* [[Running riak_test]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
