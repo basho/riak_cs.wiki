@@ -18,7 +18,7 @@
     ## sections, you can place these variables also directly there
 
     ## replace with e.g. "localhost" to run against local software
-    host = kellycs.net
+    host = s3.amazonaws.com
 
     ## uncomment the port to use something other than 80
     port = 8080
@@ -54,6 +54,7 @@
     access_key = 3GI6PK5IRFZPE4HZBSZF
     secret_key = JX85QTKSbMeghN6QxqkF8ZnIQCONGDp_H9L5Qg==
     ```
+1. There is currently not a proxy option for running the tests so you will need to modify local dns so that the chosen domain resolves to localhost.
 1. Run some tests:
     * To run all of the tests: `S3TEST_CONF=*your.conf* ./virtualenv/bin/nosetests`
     * To run the functional tests: `S3TEST_CONF=*your.conf* ./virtualenv/bin/nosetests s3tests.functional.test_s3`
