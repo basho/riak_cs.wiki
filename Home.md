@@ -24,6 +24,7 @@ Welcome to the Riak CS wiki!
 * [[1.0 Testing Checklist|1.0-Testing-Checklist]]
 * [[DTrace Scripts]]
 * [[Running riak_test]]
+* [[Running the ceph s3-tests|Running-Ceph-S3-Tests]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
