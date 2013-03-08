@@ -90,8 +90,8 @@ verbosity = WARNING
 </pre>
 
 ### Script to create a Riak CS user account and output an `.s3cfg` file with `access_key` and `secret_key` populated
-
-```
+<code>
+<pre>
 #!/bin/sh
 
 usage()
@@ -173,4 +173,5 @@ use_https = False
 verbosity = WARNING"
 
 echo "$CONFIG"
-```
+</pre>
+</code>
