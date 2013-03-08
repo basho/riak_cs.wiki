@@ -88,3 +88,89 @@ use_https = True
 verbosity = WARNING
 </code>
 </pre>
+
+### Script to create a Riak CS user account and output an `.s3cfg` file with `access_key` and `secret_key` populated
+
+```
+#!/bin/sh
+
+usage()
+{
+    echo "$0 <user-name> <email> [<host> <port>]"
+}
+
+if [ -z "$1" ]
+  then
+    usage
+    exit
+fi
+if [ -z "$2" ]
+  then
+    usage
+    exit
+fi
+if [ -z "$3" ]
+  then
+    HOST="localhost"
+else
+      HOST=$3
+fi
+if [ -z "$4" ]
+  then
+    PORT=8080
+else
+    PORT=$4
+fi
+
+PARSECREDS="import json
+import sys
+user_input = sys.stdin.read()
+user_json = json.loads(user_input)
+sys.stdout.write(user_json['key_id'] + ' ' + user_json['key_secret'])
+sys.stdout.flush()"
+
+CREDS=`curl -s --data "{\"email\":\"$2\", \"name\":\"$1\"}" -H 'Content-Type: application/json' "http://$HOST:$PORT/riak-cs/user" | python -c "$PARSECREDS"`
+KEYID=`echo $CREDS | awk '{print $1}'`
+KEYSECRET=`echo $CREDS | awk '{print $2}'`
+
+CONFIG="[default]
+access_key = $KEYID
+secret_key = $KEYSECRET
+bucket_location = US
+cloudfront_host = cloudfront.amazonaws.com
+cloudfront_resource = /2010-07-15/distribution
+default_mime_type = binary/octet-stream
+delete_removed = False
+dry_run = False
+encoding = UTF-8
+encrypt = False
+follow_symlinks = False
+force = False
+get_continue = False
+gpg_command = /usr/local/bin/gpg
+gpg_decrypt = %(gpg_command)s -d --verbose --no-use-agent --batch --yes --passphrase-fd %(passphrase_fd)s -o %(output_file)s %(input_file)s
+gpg_encrypt = %(gpg_command)s -c --verbose --no-use-agent --batch --yes --passphrase-fd %(passphrase_fd)s -o %(output_file)s %(input_file)s
+gpg_passphrase = password
+guess_mime_type = True
+host_base = s3.amazonaws.com
+host_bucket = %(bucket)s.s3.amazonaws.com
+human_readable_sizes = False
+list_md5 = False
+log_target_prefix =
+preserve_attrs = True
+progress_meter = True
+proxy_host = localhost
+proxy_port = 8080
+recursive = False
+recv_chunk = 4096
+reduced_redundancy = False
+send_chunk = 4096
+simpledb_host = sdb.amazonaws.com
+skip_existing = False
+socket_timeout = 300
+urlencoding_mode = normal
+use_https = False
+verbosity = WARNING"
+
+echo "$CONFIG"
+```
