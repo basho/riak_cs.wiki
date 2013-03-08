@@ -46,13 +46,13 @@ verbosity = WARNING
 </pre>
 
 ### Script to create a Riak CS user account and output an `.s3cfg` file with `access_key` and `secret_key` populated
-<code>
+
 <pre>
 #!/bin/sh
 
 usage()
 {
-    echo "$0 <user-name> <email> [<host> <port>]"
+    echo "$0 USERNAME EMAIL [HOST PORT]"
 }
 
 if [ -z "$1" ]
