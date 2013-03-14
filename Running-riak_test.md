@@ -142,5 +142,5 @@ make compile-riak-test
 
 cd your-path/riak_test
 make
-./riak_test -c rtdev -d /your-riak_cs-path/riak_test/ebin -t /your-riak_cs-path/ebin
+./riak_test -c rtdev -d /your-riak_cs-path/riak_test/ebin
 ```
