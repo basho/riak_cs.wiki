@@ -1,6 +1,6 @@
 ### Instructions on how to run the Ceph S3 tests on OSX against a local Riak CS install
 
-1. Clone the [s3-tests](https://github.com/ceph/s3-tests) repo
+1. Clone the Basho fork of the [s3-tests](https://github.com/basho/s3-tests) repo. The canonical repo is [here](https://github.com/ceph/s3-tests).
 1. Install pip: `sudo easy_install pip`
 1. Install virtualenv: `sudo pip install virtualenv`
 1. Install virtualenvwrapper: `sudo pip install virtualenvwrapper`
