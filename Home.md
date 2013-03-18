@@ -13,7 +13,6 @@ Welcome to the Riak CS wiki!
 * [[Riak Configuration]]
 * [[S3cmd Configuration]]
 * [[Package Downloads]]
-* [[Development Environments]]
 
 ## Testing
 * [[Running the automated tests]]
