@@ -10,14 +10,13 @@ Welcome to the Riak CS wiki!
 * [[Using s3curl]]
 
 ## Setup
+* [[Package Downloads]]
 * [[Riak Configuration]]
 * [[S3cmd Configuration]]
-* [[Package Downloads]]
 
 ## Testing
 * [[Running the automated tests]]
 * [[Release Verification]]
-* [[1.0 Testing Checklist|1.0-Testing-Checklist]]
 * [[DTrace Scripts]]
 * [[Running riak_test]]
 * [[Running the ceph s3-tests|Running-Ceph-S3-Tests]]
