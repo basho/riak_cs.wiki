@@ -7,12 +7,12 @@ Welcome to the Riak CS wiki!
 * [[Querying Storage Stats]]
 * [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
 * [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
-* [[Using s3curl]]
 
 ## Setup
 * [[Package Downloads]]
 * [[Riak Configuration]]
 * [[S3cmd Configuration]]
+* [[Using s3curl]]
 
 ## Testing
 * [[Running the automated tests]]
