@@ -16,10 +16,9 @@ Welcome to the Riak CS wiki!
 
 ## Testing
 * [[Running the automated tests]]
-* [[Release Verification]]
-* [[DTrace Scripts]]
 * [[Running riak_test]]
 * [[Running the ceph s3-tests|Running-Ceph-S3-Tests]]
+* [[DTrace Scripts]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
