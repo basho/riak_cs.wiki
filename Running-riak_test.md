@@ -89,7 +89,7 @@ bin/rtdev-all.sh
 ### Setting up RiakEDS
 
 ```
-git checkout git@github.com:basho/riak_ee.git
+git clone git@github.com:basho/riak_ee.git
 cd riak_ee
 make rel devrel
 ```
@@ -105,7 +105,7 @@ mkdir -p ~/rt/riak_ee
 ### Setting up Stanchion
 
 ```
-git checkout git@github.com:basho/stanchion.git
+git clone git@github.com:basho/stanchion.git
 cd stanchion
 make rel devrel
 ```
@@ -120,7 +120,7 @@ mkdir -p ~/rt/stanchion
 ### Setting up RiakCS
 
 ```
-git checkout git@github.com:basho/riak_cs.git
+git clone git@github.com:basho/riak_cs.git
 cd riak_cs
 make rel stagedevrel
 ```
