@@ -5,8 +5,6 @@ Welcome to the Riak CS wiki!
 * [[User Management]]
 * [[Querying Access Stats]]
 * [[Querying Storage Stats]]
-* [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
-* [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
 
 ## Setup
 * [[Package Downloads]]
@@ -28,6 +26,8 @@ Welcome to the Riak CS wiki!
 * [[Authentication]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
+* [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
+* [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
 
 ## TODO
 * [[Refactorings]]
