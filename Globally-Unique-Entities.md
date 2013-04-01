@@ -7,8 +7,8 @@ account using an email address as an identifier and takes steps to
 ensure that an email address has not already been used before
 accepting a user creation request.
 
-The other entity is *bucket names*. Bucket names must unique within a
-Riak CS system and attempts to create a bucket with a name that is
+The other entity is *bucket names*. Bucket names must be unique within
+a Riak CS system and attempts to create a bucket with a name that is
 already in use are rejected.
 
 The uniqueness of these entities is enforced by serializing creation
@@ -17,11 +17,23 @@ application for the Riak CS system is
 [*Stanchion*](https://github.com/basho/stanchion). More specific
 details on its implementation can be found in its
 [README](https://github.com/basho/stanchion/blob/master/README.org)
-file. One result of this forced serialization is that user creation
-requests and bucket creation or modification (*i.e.* deletion)
-requests are not highly available like other Riak CS system
-operations. If the Stanchion application is unavailable or cannot be
-reach for any reason then the aforementioned user and bucket
-operations will not be allowed to complete. As such, the use of these
-operations should be used as preparation for a workflow and not
-actually included as part of a workflow.
+file. Uniqueness is further enforced by mandating that all of the
+primary vnodes of the underlying Riak cluster that are responsible for
+the user or bucket being created be available at creation time. One
+result of this enforcement is that user creation requests and bucket
+creation or modification (*i.e.* deletion) requests are not highly
+available like other Riak CS system operations. If the Stanchion
+application is unavailable or cannot be reached for any reason then
+the aforementioned user and bucket operations will not be allowed to
+complete. Additionally, instability in the Riak cluster may lead to
+user and bucket requests being disallowed.  This would be indicated by
+error messages similar to this in the Stanchion console or error log
+files:
+
+```
+2013-01-03 05:24:24.028 [warning] <0.110.0>@stanchion_utils:bucket_available:501 Error occurred trying to check if the bucket <<"mybucket">> exists. Reason: <<"{pr_val_unsatisfied,3,2}">>
+```
+
+As such, these operations should be used as preparation for
+a workflow and not actually included as part of a highly available
+workflow.
