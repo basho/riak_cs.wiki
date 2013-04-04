@@ -1,6 +1,7 @@
 Welcome to the Riak CS wiki!
 
 ## General
+* [[Roadmap]]
 * [[Migrating from other Providers|Cloud Migration]]
 * [[User Management]]
 * [[Querying Access Stats]]
