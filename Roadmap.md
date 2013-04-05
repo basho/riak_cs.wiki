@@ -1,6 +1,6 @@
 # Riak CS Roadmap
 
-## 1.4 (Tenative release target: June)
+## 1.4 (Tentative release target: June)
 * OpenStack Integration
     * Authentication module for Keystone authentication service
     * Support for OpenStack Object Storage API (v1)
@@ -15,14 +15,14 @@
       with an Riak CS user account.
 * Add support for all bucket policy principals and conditions.
 
-## 1.5 (Tenative release target: September)
+## 1.5 (Tentative release target: September)
 * Object versioning support.
 * Need to reexamine the storage backend solution and provide
   alternative for bitcask. The fs2 backend needs another look and
   probably some more work or we may need to go back to the drawing
   board.
 
-## 1.6 (Tenative release target: Late 2013/Early 2014)
+## 1.6 (Tentative release target: Late 2013/Early 2014)
 * API expansion. POST support for storing objects, ability to delete
   multiple objects in a single request, and website hosting support
   similar to S3 are candidates. Object versioning leads the list if it
