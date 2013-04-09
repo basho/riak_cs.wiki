@@ -8,8 +8,8 @@ described in the original git-flow post.
 
 The standard git-flow model makes use of three standard branch
 prefixes with names that are indicative of the branch's purpose. These
-are: `release/`, `feature/`, and `hotfix/` (*Note*: The `/` is our
-chosen delimiter. Others may choose to use `-` or some other delimiter).
+are: `release/`, `feature/`, and `hotfix/`. *Note*: The `/` is our
+chosen delimiter. Others may choose to use `-` or some other delimiter.
 
 Additionally, there are other branch prefixes we use. These are:
 `bugfix/` and `refactor/`.
@@ -30,13 +30,18 @@ aimed soley at improving the clarity and maintainability of the code.
 The git-flow model also prescribes that release branches should be
 deleted once the release is merged and tagged on `master` and the
 release branch is also merged to `develop`. We have instead decided to
-have long-running release branches for a `Major.Minor` release. All
-relevant `bugfix/` branches should be branched from the most recent
-release branch and then merged into that release branch once accepted.
-This ensures that all appropriate changes are present if the decision
-is made to cut another point release. The most recent release branch
-should also be merged to the `develop` branch as needed to keep
-`develop` current with the latest bug fixes.
+have long-running release branches for a `Major.Minor` release.
+
+Branches for bug fixes that are eligible for inclusion in a point
+release for the current `Major.Minor` version should be branched from
+the most recent release branch and then merged into that release
+branch once accepted. This ensures that all appropriate changes are
+present if the decision is made to cut another point release. The
+determination of eligibility for inclusion in a point release may be
+obvious or may require discussion among team members.
+
+The most recent release branch should also be merged to the `develop`
+branch as needed to keep `develop` current with the latest bug fixes.
 
 In the case that there is a need to have more than one long-running
 release branch, only changes to the most recent release branch should
