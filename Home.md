@@ -2,6 +2,7 @@ Welcome to the Riak CS wiki!
 
 ## General
 * [[Roadmap]]
+* [[Git Workflow|Git Flow]]
 * [[Migrating from other Providers|Cloud Migration]]
 * [[User Management]]
 * [[Querying Access Stats]]
