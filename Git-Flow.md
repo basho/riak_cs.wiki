@@ -45,7 +45,7 @@ branch as needed to keep `develop` current with the latest bug fixes.
 
 If a bugfix is minor and not eligible for inclusion in a point
 release, the bugfix branch should be both branched off of and merged
-directly into develop.
+directly into `develop`.
 
 In the case that there is a need to have more than one long-running
 release branch, only changes to the most recent release branch should
