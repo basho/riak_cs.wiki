@@ -2,7 +2,7 @@
 
  * Use idiomatic erlang
  * Use consistent calling conventions 
- * Domain specific code should go in it's own modules
+ * Domain specific code should go in its own modules
  * Domain specific api response modules should return a valid response or error to the client. This includes HTTP error codes, since S3 is non-standard in that respect.
 
 # Error Handling
