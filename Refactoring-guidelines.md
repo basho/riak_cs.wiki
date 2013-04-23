@@ -9,7 +9,7 @@
 
   * Keep it minimal!
   * Fail fast, but correctly - Follow a few conventions
-x    * Match for the good case
+     * Match for the good case
      * try/catch at the top of the call stack to catch any expected errors and return a 400 level error code.
      * Only use try/catch at the top of the callstack, unless you need to wrap an unwieldy library to return the proper error format ```{error, Reason}```.
      * Only try pattern match against errors you expect. Errors you expect should be ```{badmatch, {error, Reason}}```
