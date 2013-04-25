@@ -23,15 +23,16 @@ Welcome to the Riak CS wiki!
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Logging Access Stats]]
 * [[Logging Storage Stats]]
-* [[Authentication]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
+* [[Refactoring Guidelines]]
 
 ## API and Authentication
+* [[Authentication]]
 * [[Api and authentication options]]
 * [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
 * [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
-* [[Refactoring Guidelines]]
+
 
 ## OpenStack Integration
 * [[Using-Riak-CS-With-Keystone]]
