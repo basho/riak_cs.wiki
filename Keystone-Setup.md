@@ -49,10 +49,37 @@ For testing it can be easier to configure keystone to use UUID as the token form
 token_format = UUID
 ```
 
+## Configure Keystone
+
+The next step is to select the appropriate options in the
+`keystone.conf` configuration file. A sample configuration that is
+useful for local testing with Riak CS can be found
+[[here|Keyston-Conf-Sample]]. This configuration file sets up logging
+to `./log/keystone/keystone.log` and uses the templated catalog
+backend to set up the Riak CS object store service. This catalog
+backend uses a local file to populate the service catalog. The default
+file in the previously referenced sample `keystone.conf` file uses
+`etc/default_catalog.templates`, but this can be changed. Set the
+contents of `etc/default_catalog.templates` to be the following:
+
+```
+# config for TemplatedCatalog, using camelCase because I don't want to do
+# translations for keystone compat
+catalog.RegionOne.identity.publicURL = http://localhost:$(public_port)s/v2.0
+catalog.RegionOne.identity.adminURL = http://localhost:$(admin_port)s/v2.0
+catalog.RegionOne.identity.internalURL = http://localhost:$(public_port)s/v2.0
+catalog.RegionOne.identity.name = Identity Service
+
+catalog.RegionOne.object-store.publicURL = http://localhost:8080/v1/AUTH_$(tenant_id)s
+catalog.RegionOne.object-store.adminURL = http://localhost:8080/
+catalog.RegionOne.object-store.internalURL = http://localhost:8080/v1/AUTH_$(tenant_id)s
+catalog.RegionOne.object-store.name = 'Object Store Service'
+```
+
 ## Run Keystone
 
 ```
-./bin/keystone-all --config-file /<absolute-path-to-keystone-repo>/keystone/etc/keystone.conf --log-config /<absolute-path-to-keystone-repo>/keystone/etc/logging.conf -d --debug
+./bin/keystone-all --config-file /<absolute-path-to-keystone-repo>/keystone/etc/keystone.conf -d --debug
 ```
 
 The following script can be used to set a number of useful environment

@@ -69,17 +69,201 @@ default roles are `admin` and `swiftoperator`.
  brackets preceding and following each role value.
 
 #### Root host
-catalog.RegionOne.object_store.publicURL = http://swiftproxy:8080/v1/AUTH_$(tenant_id)s
-catalog.RegionOne.object_store.adminURL = http://swiftproxy:8080/
-catalog.RegionOne.object_store.internalURL = http://swiftproxy:8080/v1/AUTH_$(tenant_id)s
-#### Admin token
--define(DEFAULT_OS_ADMIN_TOKEN, "ADMIN").
-#### Auth URL
--define(DEFAULT_OS_AUTH_URL, "http://localhost:5000/v2.0/").
-#### Tokens Resource
--define(DEFAULT_TOKENS_RESOURCE, "tokens/").
 
-#### S3 Tokens Resource
--define(DEFAULT_S3_TOKENS_RESOURCE, "s3tokens/").
-#### Users Resource
--define(DEFAULT_OS_USERS_RESOURCE, "users/").
+Make sure the value of the `cs_root_host` key in the Riak CS
+configuration matches the root host used for the object store in the
+Keystone configuration.
+
+*e.g.* Given the following config snippet from a Keystone configuration file, the value for `cs_root_host`
+should be set to `object.store.host`:
+
+```
+catalog.RegionOne.object_store.publicURL = http://object.store.host/v1/AUTH_$(tenant_id)s
+catalog.RegionOne.object_store.adminURL = http://object.store.host/
+catalog.RegionOne.object_store.internalURL = http://object.store.host/v1/AUTH_$(tenant_id)s
+```
+
+The entry in the Riak CS config would be as follows:
+
+```
+{cs_root_host, "object.store.host"}
+```
+
+#### Admin token
+
+Riak CS needs to know the administration token so that it can
+successfully validate user tokens with Keystone. If no value for
+`os_admin_token` is specified the default value is `ADMIN`. The value
+can be set by adding the following the Riak CS configuration file:
+
+```
+{os_admin_token, "SNARFSNARFSNARF"}
+```
+
+#### Auth URL
+
+Riak CS also needs to know the authentication URL to use to
+communicate with Keystone. The default value is
+`"http://localhost:5000/v2.0"`. To override this value add the following
+to the Riak CS configuration file:
+
+```
+{os_auth_url, "http://host.with.the.most.com/5000/v2.0"}
+```
+
+#### Keystone Resources
+
+Riak CS needs to be be aware of a few resources to be able to perform
+authentication with Keystone. These resources are unlikely to need to
+be changed from their defaults, but that capability is provided in
+case the need arises.
+
+* Tokens Resources
+
+The default is `"tokens/"`. To override this add the following to the
+Riak CS configuration file:
+
+```
+{os_tokens_resource, "mytokens/"}
+```
+
+* S3 Tokens Resources
+
+This resource is only used when the S3 API is used in conjunction with
+Keystone authentication. The default is `"s3tokens/"`. To override
+this add the following to the Riak CS configuration file:
+
+```
+{os_s3_tokens_resource, "mys3tokens/"}
+```
+
+* Users Resources
+
+The default is `"users/"`. To override
+this add the following to the Riak CS configuration file:
+
+```
+{os_users_resource, "users/"}
+```
+
+## Testing
+
+### Keystone Setup
+
+1. Follow the procedures given [[here|Keystone-Setup]] to setup and run Keystone.
+1. Create a tenant called `test`
+    ```
+    keystone tenant-create --name test
+    ```
+1. Using the tenant id of the tenant created in the previous step and
+create a user called `test` that is a member of tenant `test`:
+    ```
+    keystone user-create --name test --pass test --email test@test.com --tenant-id <tenant-id> --enabled true
+    ```
+1. Create a role called `swiftoperator`:
+    ```
+    keystone role-create --name swiftoperator
+    ```
+1. Add the `swiftoperator` role for user `test`:
+    ```
+    keystone user-role-add --user-id <user-id>  --role-id <role-id>   --tenant-id <tenant-id>
+    ```
+1. Create ec2 credentials for the user `test`:
+    ```
+    keystone ec2-credentials-create --user_id <user-id> --tenant_id <tenant-id>
+    ```
+
+### Testing Openstack API and Keystone authentication
+1. Start Riak, Riak CS, and Stanchion. Make sure the values for
+the`rewrite_module` and `auth_module` options in the Riak CS
+app.config file are as follows:
+    ```
+    {rewrite_module, riak_cs_oos_rewrite},
+    {auth_module, riak_cs_keystone_auth},
+    ```
+1. Get an auth token for the `test` user to use in requests to Riak CS:
+    ```
+    curl -s -d '{"auth": {"tenantName": "test", "passwordCredentials": {"username": "test", "password": "test"}}}' -H 'Content-type: application/json' http://localhost:5000/v2.0/tokens | python -mjson.tool
+    ```
+
+    The value of the `id` field of the `token` object in the response
+    is used as the value for the `X-Auth-Token` header in all
+    subsequent requests to Riak CS. The `publicURL` for the
+    `object-store` service listed in the `serviceCatalog` of the
+    response is the base URL used for all API requests to Riak CS.
+
+    The remainder of the examples in this section assume that this
+    request returned a token id of `20f1a9e46ebd42a3bdd03e009722eeb8`
+    and a `publicURL` of
+    `http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db`.
+1. Create a bucket (S3 bucket == OpenStack container)
+    ```
+    curl -X PUT -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    ```
+1. List the buckets
+    ```
+    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db
+    ```
+1. Put an object into the bucket
+    ```
+    curl -X PUT --data 'abcdefghi123456789' -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    ```
+ 1. List the objects in the bucket
+    ```
+    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    ```
+1. Fetch the object from the bucket
+    ```
+    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    ```
+1. Delete the object
+    ```
+    curl -X DELETE -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    ```
+1. Delete the bucket
+    ```
+    curl -X DELETE -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    ```
+
+### Testing S3 API and Keystone authentication
+1. If Riak and Stanchion are not relady running, start them now.
+1. Edit the Riak CS app.config file and restart Riak CS. The values
+for `rewrite_module` and `auth_module` should be be as follows:
+    ```
+    {rewrite_module, riak_cs_s3_rewrite},
+    {auth_module, riak_cs_keystone_auth},
+    ```
+1. Use the values of `access` and `secret` from the ec2 credentials
+created for the `test` user as the `key_id` and `key_secret` for
+signing requests. *e.g.* If using `s3cmd` then use these credentials
+for the `access_key` and `secret_key` fields of the `.s3cfg` file. The
+subsequent examples are done using `s3cmd` since it is a fairly
+ubiquitous tool.
+1. Create a sample file to upload
+    ```
+    echo "ilovechickenilovelivermeowmixmeowmixwilldeliver" > upload.txt
+    ```
+1. Create a bucket (*i.e.* container)
+    ```
+    s3cmd mb s3://bucket2
+    ```
+1. List the buckets
+    ```
+    s3cmd ls
+    ```
+1. Put an object into the bucket
+    ```
+    s3cmd put upload.txt s3://bucket2
+    ```
+1. Fetch the object from the bucket
+    ```
+    s3cmd get s3://bucket2/upload.txt download.txt
+    ```
+1. Delete the object
+    ```
+    s3cmd del s3://bucket2/upload.txt
+    ```
+1. Delete the bucket
+    ```
+    s3cmd rb s3://bucket2
+    ```
