@@ -208,7 +208,7 @@ app.config file are as follows:
     ```
     curl -X PUT --data 'abcdefghi123456789' -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
     ```
- 1. List the objects in the bucket
+1. List the objects in the bucket
     ```
     curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
     ```
