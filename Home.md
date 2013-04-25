@@ -28,8 +28,7 @@ Welcome to the Riak CS wiki!
 * [[Refactoring Guidelines]]
 
 ## API and Authentication
-* [[Authentication]]
-* [[Api and authentication options]]
+* [[API and authentication options]]
 * [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
 * [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
 
