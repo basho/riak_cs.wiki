@@ -26,9 +26,16 @@ Welcome to the Riak CS wiki!
 * [[Authentication]]
 * [[ACLs]]
 * [[Globally-Unique-Entities]]
+
+## API and Authentication
+* [[Api-And-Authentication-Options]]
 * [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
 * [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
 * [[Refactoring Guidelines]]
+
+## OpenStack Integration
+[[Using-Riak-CS-With-Keystone]]
+[[KeyStone-Setup]]
 
 ## TODO
 * [[Refactorings]]
