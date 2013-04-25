@@ -35,7 +35,7 @@ Welcome to the Riak CS wiki!
 
 ## OpenStack Integration
 * [[Using Riak CS With Keystone]]
-* [[KeyStone-Setup]]
+* [[Keystone Setup]]
 
 ## TODO
 * [[Refactorings]]
