@@ -54,7 +54,7 @@ token_format = UUID
 The next step is to select the appropriate options in the
 `keystone.conf` configuration file. A sample configuration that is
 useful for local testing with Riak CS can be found
-[[here|Keyston-Conf-Sample]]. This configuration file sets up logging
+[[here|Keystone-Conf-Sample]]. This configuration file sets up logging
 to `./log/keystone/keystone.log` and uses the templated catalog
 backend to set up the Riak CS object store service. This catalog
 backend uses a local file to populate the service catalog. The default
