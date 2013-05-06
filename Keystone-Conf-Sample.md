@@ -81,7 +81,7 @@ driver = keystone.identity.backends.sql.Identity
 # static, file-based backend (does *NOT* support any management commands)
 driver = keystone.catalog.backends.templated.TemplatedCatalog
 
-template_file = /Users/kelly/Documents/repos/keystone/etc/default_catalog.templates
+template_file = ./etc/default_catalog.templates
 
 [token]
 # driver = keystone.token.backends.kvs.Token
