@@ -76,6 +76,12 @@ catalog.RegionOne.object-store.internalURL = http://localhost:8080/v1/AUTH_$(ten
 catalog.RegionOne.object-store.name = 'Object Store Service'
 ```
 
+## Prepare the database
+
+```
+./bin/keystone-manage db_sync
+```
+
 ## Run Keystone
 
 ```
