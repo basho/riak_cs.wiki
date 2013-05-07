@@ -192,37 +192,40 @@ app.config file are as follows:
     `object-store` service listed in the `serviceCatalog` of the
     response is the base URL used for all API requests to Riak CS.
 
-    The remainder of the examples in this section assume that this
-    request returned a token id of `20f1a9e46ebd42a3bdd03e009722eeb8`
-    and a `publicURL` of
-    `http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db`.
+    Now export the token and public URL, for example:
+
+    ```
+    export ID=20f1a9e46ebd42a3bdd03e009722eeb8
+    export URL=http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db
+    ```
+
 1. Create a bucket (S3 bucket == OpenStack container)
     ```
-    curl -X PUT -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    curl -X PUT -H 'X-Auth-Token: '$ID $URL/bucket1
     ```
 1. List the buckets
     ```
-    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db
+    curl -H 'X-Auth-Token: '$ID $URL
     ```
 1. Put an object into the bucket
     ```
-    curl -X PUT --data 'abcdefghi123456789' -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    curl -X PUT --data 'abcdefghi123456789' -H 'X-Auth-Token: '$ID $URL/bucket1/object1
     ```
 1. List the objects in the bucket
     ```
-    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    curl -H 'X-Auth-Token: '$ID $URL/bucket1
     ```
 1. Fetch the object from the bucket
     ```
-    curl -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    curl -H 'X-Auth-Token: '$ID $URL/bucket1/object1
     ```
 1. Delete the object
     ```
-    curl -X DELETE -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1/object1
+    curl -X DELETE -H 'X-Auth-Token: '$ID $URL/bucket1/object1
     ```
 1. Delete the bucket
     ```
-    curl -X DELETE -H 'X-Auth-Token: 20f1a9e46ebd42a3bdd03e009722eeb8' http://localhost:8080/v1/AUTH_8d84a17ac99d49fcb6f35c767dd562db/bucket1
+    curl -X DELETE -H 'X-Auth-Token: '$ID $URL/bucket1
     ```
 
 ### Testing S3 API and Keystone authentication
