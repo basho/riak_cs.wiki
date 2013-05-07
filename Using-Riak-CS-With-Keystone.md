@@ -226,7 +226,7 @@ app.config file are as follows:
     ```
 
 ### Testing S3 API and Keystone authentication
-1. If Riak and Stanchion are not relady running, start them now.
+1. If Riak and Stanchion are not already running, start them now.
 1. Edit the Riak CS app.config file and restart Riak CS. The values
 for `rewrite_module` and `auth_module` should be be as follows:
     ```
