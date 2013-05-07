@@ -41,14 +41,6 @@ work with that tag. Use `pip` to install the depencies as follow:
 pip install -r tools/pip-requires
 ```
 
-## Optional configuration
-
-For testing it can be easier to configure keystone to use UUID as the token format. To do this edit `keystone.conf` and set the following:
-
-```
-token_format = UUID
-```
-
 ## Configure Keystone
 
 The next step is to select the appropriate options in the
@@ -74,6 +66,14 @@ catalog.RegionOne.object-store.publicURL = http://localhost:8080/v1/AUTH_$(tenan
 catalog.RegionOne.object-store.adminURL = http://localhost:8080/
 catalog.RegionOne.object-store.internalURL = http://localhost:8080/v1/AUTH_$(tenant_id)s
 catalog.RegionOne.object-store.name = 'Object Store Service'
+```
+
+## Optional configuration
+
+For testing it can be easier to configure keystone to use UUID as the token format. To do this edit `keystone.conf` and set the following:
+
+```
+token_format = UUID
 ```
 
 ## Prepare the database
