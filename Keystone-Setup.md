@@ -43,7 +43,7 @@ pip install -r tools/pip-requires
 
 ## Optional configuration
 
-For testing it can be easier to configure keystone to use UUID as the token format. To do this edit `keystone.confg` and set the following:
+For testing it can be easier to configure keystone to use UUID as the token format. To do this edit `keystone.conf` and set the following:
 
 ```
 token_format = UUID
