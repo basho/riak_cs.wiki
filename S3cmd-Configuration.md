@@ -82,14 +82,16 @@ PARSECREDS="import json
 import sys
 user_input = sys.stdin.read()
 user_json = json.loads(user_input)
-sys.stdout.write(user_json['key_id'] + ' ' + user_json['key_secret'])
+sys.stdout.write(user_json['key_id'] + ' ' + user_json['key_secret'] + ' ' + user_json['id'])
 sys.stdout.flush()"
 
 CREDS=`curl -s --data "{\"email\":\"$2\", \"name\":\"$1\"}" -H 'Content-Type: application/json' "http://$HOST:$PORT/riak-cs/user" | python -c "$PARSECREDS"`
 KEYID=`echo $CREDS | awk '{print $1}'`
 KEYSECRET=`echo $CREDS | awk '{print $2}'`
+CANONICALID=`echo $CREDS | awk '{print $3}'`
 
 CONFIG="[default]
+#canonical_id=$CANONICALID
 access_key = $KEYID
 secret_key = $KEYSECRET
 bucket_location = US
