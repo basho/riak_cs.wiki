@@ -16,6 +16,7 @@ Welcome to the Riak CS wiki!
 ## Testing
 * [[Running the automated tests]]
 * [[Running the ceph s3-tests|Running-Ceph-S3-Tests]]
+* [[Automated performance testing]]
 * [[DTrace Scripts]]
 
 ## Internals
