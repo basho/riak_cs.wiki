@@ -18,6 +18,7 @@ Welcome to the Riak CS wiki!
 * [[Running the ceph s3-tests|Running-Ceph-S3-Tests]]
 * [[Automated performance testing]]
 * [[DTrace Scripts]]
+* [[1.4 Testing]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
