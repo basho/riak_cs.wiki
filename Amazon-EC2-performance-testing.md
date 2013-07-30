@@ -34,7 +34,9 @@ The riak_cluster section should look like the following when complete:
 
   2. Under [haproxy] swap the ip address for an EC2 instance that is not one of the cluster nodes
   3. Under [stanchion] pick a node from your riak cluster to use as the stanchion node and replace the ip address.
-  4. Under [all:vars] change the username to match your setup. For most ubuntu VMs, the user is ubuntu. There is no password, as your EC2 instances are configured to use an RSA keypair. Your [all:vars] section should look like the following when using Ubuntu 12.04.
+  4. Under [all:vars] change the username to match your setup. For most ubuntu VMs, the user is ubuntu. There is no password, as your EC2 instances are configured to use an RSA keypair. 
+
+Your [all:vars] section should look like the following when using Ubuntu 12.04:
 
     [all:vars]
     ansible_ssh_user=ubuntu
