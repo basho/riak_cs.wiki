@@ -19,7 +19,7 @@ Welcome to the Riak CS wiki!
 * [[Automated performance testing]]
 * [[DTrace Scripts]]
 * [[1.4 Testing]]
-* [[Amazon S3 performance testing]]
+* [[Amazon EC2 performance testing]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
