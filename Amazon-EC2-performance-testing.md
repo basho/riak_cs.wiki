@@ -8,7 +8,7 @@ This document will describe the basics setting up clusters on Amazon EC2 and run
 ### EC2 Setup
 Launch a bunch of nodes on EC2 with your tool of choice. Make sure they are very beefy nodes. I've been using **cr1.8xlarge** nodes running Ubuntu 12.04.
 
-All instances should be launched in the same security group. Ensure that you have port 22 (ssh) open to 0.0.0.0/0 for your security group. Also, open port 8080 to the 0.0.0.0/0 so you can talk to individual CS instances from the HTTP interface. 
+All instances should be launched in the same security group and should use the same keypair. Make sure you have the private key stored locally and ensure that you have port 22 (ssh) open to 0.0.0.0/0 for your security group so Ansible can talk to the machines. Also, open port 8080 to the 0.0.0.0/0 so clients can talk to individual CS instances from the HTTP interface, as well as HAProxy.
 
 ### Modifying Ansible Config
 Currently all configuration files live inside the repo and you will need to modify a few files in order to get ansible working properly on AWS. The files to modify are the following:
@@ -32,5 +32,11 @@ The riak_cluster section should look like the following when complete:
     ec2-54-227-41-158.compute-1.amazonaws.com node_type=middle
     ec2-184-73-104-243.compute-1.amazonaws.com node_type=last
 
+  2. Under [haproxy] swap the ip address for an EC2 instance that is not one of the cluster nodes
+  3. Under [stanchion] pick a node from your riak cluster to use as the stanchion node and replace the ip address.
+  4. Under [all:vars] change the username to match your setup. For most ubuntu VMs, the user is ubuntu. There is no password, as your EC2 instances are configured to use an RSA keypair. Your [all:vars] section should look like the following when using Ubuntu 12.04.
+
+    [all:vars]
+    ansible_ssh_user=ubuntu
 
 #### Modifying group_vars/all
