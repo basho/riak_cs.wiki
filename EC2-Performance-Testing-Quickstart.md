@@ -49,7 +49,7 @@ Your [all:vars] section should look like the following when using Ubuntu 12.04:
 
 #### Modifying group_vars/all
 
-Ubuntu on EC2 uses eth0 for the network interface on EC2, so you'll have to set ```iface: eth0``` for all nodes. Furthermore, the versions are currently set with CentOS package names. They will need to be changed to the Ubuntu versions listed below:
+Ubuntu on EC2 uses eth0 for the network interface, so you'll have to set ```iface: eth0``` for all nodes. Furthermore, the versions are currently set with CentOS package names. They will need to be changed to the Ubuntu versions listed below:
 
     riak:
       version: 1.3.2~precise1
