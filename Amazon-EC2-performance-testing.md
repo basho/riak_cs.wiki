@@ -60,3 +60,10 @@ You also need to comment out the redhat partition line and add in the ubuntu ver
     partition: /dev/mapper/ubuntu--server--1204--x64-root #for ubuntu
 
 Don't worry about the admin key and secrets. Ansible will set those and rewrite the file for you.
+
+### Running Ansible
+Once your instances have been launched and you have modified the ansible config files, you are ready to configure your machines. You can do that with the following command:
+
+    ansible-playbook -vv projects/riakcs/setup.yml -i projects/riakcs/inventory/hosts --private-key ~/.ssh/riakcs.pem
+
+The above line installs and starts riak, riak cs, stanchion and haproxy on the configured nodes. It utilizes the private key that is part of the keypair you configured your EC2 instances with. When the command completes you should have a riak cluster with riak cs running on top being fronted by haproxy. An s3cfg file will be generated for you in '/tmp/s3cfg-ansible' and can be used to talk to the new cluster.
