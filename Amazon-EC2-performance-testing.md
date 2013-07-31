@@ -14,6 +14,7 @@ All instances should be launched in the same security group and should use the s
 Some of what is written below will almost certainly change in the future. It is all based off of [ansible-riak-benchmarking](https://github.com/basho/ansible-riak-benchmarking). The code is written in python and no build step is required. Just clone the code and follow the instructions below.
 
     git clone git@github.com:basho/ansible-riak-benchmarking.git
+    cd ansible-riak-benchmarking
 
 ### Modifying Ansible Config
 Currently all configuration files live inside the repo and you will need to modify a few files in order to get ansible working properly on AWS. The files to modify are the following:
