@@ -50,7 +50,7 @@ AWS typically uses eth0, so you'll have to change the iface value to **eth0** fo
     riakcs:
       version: 1.3.1-1
     stanchion:
-      version: 1.3.1
+      version: 1.3.1-1
 
 You can also use different package versions provided they are in an accessible repository. It may be beneficial in the future to run our own private repos for unreleased packages that we are testing or allow arbitrary package upload and install.
 
