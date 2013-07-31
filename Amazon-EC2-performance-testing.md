@@ -10,6 +10,11 @@ Launch a bunch of nodes on EC2 with your tool of choice. Make sure they are very
 
 All instances should be launched in the same security group and should use the same keypair. Make sure you have the private key stored locally and ensure that you have port 22 (ssh) open to 0.0.0.0/0 for your security group so Ansible can talk to the machines. Also, open port 8080 to the 0.0.0.0/0 so clients can talk to individual CS instances from the HTTP interface, as well as HAProxy.
 
+### Getting the ansible code
+Some of what is written below will almost certainly change in the future. It is all based off of [ansible-riak-benchmarking](https://github.com/basho/ansible-riak-benchmarking). The code is written in python and no build step is required. Just clone the code and follow the instructions below.
+
+    git clone git@github.com:basho/ansible-riak-benchmarking.git
+
 ### Modifying Ansible Config
 Currently all configuration files live inside the repo and you will need to modify a few files in order to get ansible working properly on AWS. The files to modify are the following:
  
