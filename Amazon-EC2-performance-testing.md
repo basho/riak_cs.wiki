@@ -20,7 +20,7 @@ Some of what is written below will almost certainly change in the future. It is 
 Currently all configuration files live inside the repo and you will need to modify a few files in order to get ansible working properly on AWS. The files to modify are the following:
  
   * **projects/riakcs/inventory/hosts**: Defines all hosts in the system and gives them symbolic names
-  * **projects/riakcs/inventory/group_vars/all**: All variables using symbolic hosts as described in the **hosts** file
+  * **projects/riakcs/inventory/group_vars/all**: All settings for hosts as named in the **hosts** file
 
 #### Modifying the hosts file
 
@@ -49,7 +49,7 @@ Your [all:vars] section should look like the following when using Ubuntu 12.04:
 
 #### Modifying group_vars/all
 
-AWS typically uses eth0, so you'll have to change the iface value to **eth0** for all nodes. Furthermore, the versions are currently set with CentOS package names. They will need to be changed to the versions listed below:
+Ubuntu on EC2 uses eth0 for the network interface on EC2, so you'll have to set ```iface: eth0``` for all nodes. Furthermore, the versions are currently set with CentOS package names. They will need to be changed to the Ubuntu versions listed below:
 
     riak:
       version: 1.3.2~precise1
