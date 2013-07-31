@@ -42,3 +42,21 @@ Your [all:vars] section should look like the following when using Ubuntu 12.04:
     ansible_ssh_user=ubuntu
 
 #### Modifying group_vars/all
+
+AWS typically uses eth0, so you'll have to change the iface value to **eth0** for all nodes. Furthermore, the versions are currently set with CentOS package names. They will need to be changed to the versions listed below:
+
+    riak:
+      version: 1.3.2~precise1
+    riakcs:
+      version: 1.3.1-1
+    stanchion:
+      version: 1.3.1
+
+You can also use different package versions provided they are in an accessible repository. It may be beneficial in the future to run our own private repos for unreleased packages that we are testing or allow arbitrary package upload and install.
+
+You also need to comment out the redhat partition line and add in the ubuntu version as shown below:
+
+    # partition: /dev/mapper/VolGroup-lv_root # for redhat
+    partition: /dev/mapper/ubuntu--server--1204--x64-root #for ubuntu
+
+Don't worry about the admin key and secrets. Ansible will set those and rewrite the file for you.
