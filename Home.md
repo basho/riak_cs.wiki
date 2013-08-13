@@ -1,17 +1,13 @@
 Welcome to the Riak CS wiki!
 
+This wiki contains information about the workflow and processes used
+for Riak CS development. Package downloads and documentation about
+installing, configuring, and using Riak CS are available
+[here](http://docs.basho.com/riakcs/latest/).
+
 ## General
 * [[Git Workflow|Git Flow]]
 * [[Migrating from other Providers|Cloud Migration]]
-* [[User Management]]
-* [[Querying Access Stats]]
-* [[Querying Storage Stats]]
-
-## Setup
-* [[Package Downloads]]
-* [[Riak Configuration]]
-* [[S3cmd Configuration]]
-* [[Using s3curl]]
 
 ## Testing
 * [[Running the automated tests]]
@@ -24,21 +20,7 @@ Welcome to the Riak CS wiki!
 ## Internals
 * [[Object Chunking and Garbage Collection]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
-* [[Logging Access Stats]]
-* [[Logging Storage Stats]]
-* [[ACLs]]
-* [[Globally-Unique-Entities]]
 * [[Refactoring Guidelines]]
-
-## API and Authentication
-* [[API and authentication options]]
-* [[S3 to Riak CS API Mapping|Mapping-From-S3-API-to-Riak-CS-internal-API]]
-* [[OpenStack Object Storage to Riak CS API Mapping|Mapping-From-OOS-API-to-Riak-CS-internal-API]]
-
-
-## OpenStack Integration
-* [[Using Riak CS With Keystone]]
-* [[Keystone Setup]]
 
 ## TODO
 * [[Refactorings]]
