@@ -12,33 +12,76 @@ Centos 6.
 ## Prerequisites
 
 1. [Install ansible](http://www.ansibleworks.com/docs/gettingstarted.html)
-1. Clone the [ansible-riakcs](https://github.com/basho/ansible-riakcs)
-repo and checkout the `klm-benchmarking-suites` branch.
-1. Edit `group_vars/all` to specify hosts to be used for the RiakCS
-cluster as well as the haproxy server.
+1. Clone the
+[ansible-riak-benchmarking](https://github.com/basho/ansible-riak-benchmarking)
+repo. The repo uses the `git-flow` branching model so use `master` for
+a stable snapshot or `develop` for more bleeding edge changes.
 
 ## Setup
 
-Run the following command to install and configure a RiakCS cluster
-fronted by haproxy.
-
-```
-ansible-playbook -v playbooks/setup/site.yml -i smartos-hosts
-```
+Follow the documentation
+[here](https://github.com/basho/ansible-riak-benchmarking/blob/develop/docs/riakcs.md)
+for setting up a Riak CS cluster for testing.
 
 ## Testing
 
-## Cleanup
+Follow the documentation
+[here](https://github.com/basho/ansible-riak-benchmarking/blob/develop/docs/runner/using.md)
+to start running tests.
 
-Run the following command to purge the Riak, RiakCS, and Stanchion
-packages from the hosts. This also removes all data.
+## Available Tests
 
-**Warning** There is a
-[bug](https://github.com/basho/node_package/pull/68) in `node_package`
-that causes package purging to fail on Ubuntu. Planning to make some
-modifications so that the `purge_riakcs` playbook will function as
-best it can despite the bug.
+**WARNING** Currently, this is *WIP* list of tests that need to be created.
 
-```
-ansible-playbook -v playbooks/setup/purge_riakcs.yml -i smartos-hosts
-```
+*Question* Should we also include worker concurrency as a variable or
+ for a first pass is just getting this set of tests using a constant
+ level of concurrency sufficient?
+
+* riakcs_read-100KB-1hr
+* riakcs_read-1MB-1hr
+* riakcs_read-1GB-1hr
+* riakcs_read-100KB-3hr
+* riakcs_read-1MB-3hr
+* riakcs_read-1GB-3hr
+* riakcs_read-100KB-6hr
+* riakcs_read-1MB-6hr
+* riakcs_read-1GB-6hr
+
+* riakcs_write-100KB-1hr
+* riakcs_write-1MB-1hr
+* riakcs_write-1GB-1hr
+* riakcs_write-100KB-3hr
+* riakcs_write-1MB-3hr
+* riakcs_write-1GB-3hr
+* riakcs_write-100KB-6hr
+* riakcs_write-1MB-6hr
+* riakcs_write-1GB-6hr
+
+* riakcs_read-write-100KB-1hr
+* riakcs_read-write-1MB-1hr
+* riakcs_read-write-1GB-1hr
+* riakcs_read-write-100KB-3hr
+* riakcs_read-write-1MB-3hr
+* riakcs_read-write-1GB-3hr
+* riakcs_read-write-100KB-6hr
+* riakcs_read-write-1MB-6hr
+* riakcs_read-write-1GB-6hr
+
+* riakcs_read-write-delete-100KB-1hr
+* riakcs_read-write-delete-1MB-1hr
+* riakcs_read-write-delete-1GB-1hr
+* riakcs_read-write-delete-100KB-3hr
+* riakcs_read-write-delete-1MB-3hr
+* riakcs_read-write-delete-1GB-3hr
+* riakcs_read-write-delete-100KB-6hr
+* riakcs_read-write-delete-1MB-6hr
+* riakcs_read-write-delete-1GB-6hr
+
+* riakcs_list_objects_1M
+* riakcs_list_objects_5M
+* riakcs_list_objects_10M
+
+* riakcs_mp_upload_10GB
+* riakcs_mp_upload_100GB
+* riakcs_mp_upload_1TB
+* riakcs_mp_upload_5TB
