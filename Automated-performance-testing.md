@@ -37,6 +37,8 @@ to start running tests.
  for a first pass is just getting this set of tests using a constant
  level of concurrency sufficient?
 
+### Read tests
+
 * riakcs_read-100KB-1hr
 * riakcs_read-1MB-1hr
 * riakcs_read-1GB-1hr
@@ -46,6 +48,8 @@ to start running tests.
 * riakcs_read-100KB-6hr
 * riakcs_read-1MB-6hr
 * riakcs_read-1GB-6hr
+
+### Write tests
 
 * riakcs_write-100KB-1hr
 * riakcs_write-1MB-1hr
@@ -57,6 +61,8 @@ to start running tests.
 * riakcs_write-1MB-6hr
 * riakcs_write-1GB-6hr
 
+### Mixed operation tests
+
 * riakcs_read-write-100KB-1hr
 * riakcs_read-write-1MB-1hr
 * riakcs_read-write-1GB-1hr
@@ -66,7 +72,6 @@ to start running tests.
 * riakcs_read-write-100KB-6hr
 * riakcs_read-write-1MB-6hr
 * riakcs_read-write-1GB-6hr
-
 * riakcs_read-write-delete-100KB-1hr
 * riakcs_read-write-delete-1MB-1hr
 * riakcs_read-write-delete-1GB-1hr
@@ -77,9 +82,13 @@ to start running tests.
 * riakcs_read-write-delete-1MB-6hr
 * riakcs_read-write-delete-1GB-6hr
 
+### Object listing performance tests
+
 * riakcs_list_objects_1M
 * riakcs_list_objects_5M
 * riakcs_list_objects_10M
+
+### Multipart upload performance tests
 
 * riakcs_mp_upload_10GB
 * riakcs_mp_upload_100GB
