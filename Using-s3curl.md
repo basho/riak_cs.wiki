@@ -169,7 +169,7 @@ s3curl.pl --id admin -- -s -v -x localhost:8080 http://usage.s3.amazonaws.com/NQ
 }
 ```
 
-### get stoage statistics [docs](http://docs.basho.com/riakcs/latest/cookbooks/Querying-Storage-Statistics/)
+### get storage statistics [docs](http://docs.basho.com/riakcs/latest/cookbooks/Querying-Storage-Statistics/)
 
 ```javascript
 % s3curl.pl --id admin -- -s -x localhost:8080 http://usage.s3.amazonaws.com/NQR5J_9GICYRLWEBIYUO/\?b\&s\=20121023T000000Z\&e\=20121024T160000Z | underscore print --color
