@@ -1,7 +1,7 @@
 [s3curl](http://aws.amazon.com/code/128)
 
 ###### Note
-- use `--contentType` and `--post` instead of `-X POST`, `-H 'Content-Type: application/json'`. Otherwise you get Access Denied because s3curl doesn't use curl options to generate signature.
+- use `--contentType` and `--post` instead of `-X POST`, `-H 'Content-Type: application/json'`. Otherwise you get Access Denied because s3curl doesn't use curl options to generate the signature.
 - s3curl has a issue about locale. (no effect to RiakCS) [issue report](https://forums.aws.amazon.com/thread.jspa?messageID=51691), [fixed fork](https://github.com/ksauzz/s3curl)
 
 ## configuration
