@@ -85,7 +85,7 @@ s3curl.pl --id admin --put <filename> -- -x localhost:8080 'http://bucket-name.s
 s3curl.pl --id admin --post <filename> -- -x localhost:8080 'http://bucket-name.s3.amazonaws.com/object-name?uploadId=IUE0izZUSDe2bOsmUakq2g==' -s
 ```
 
-file format for completion.
+File format for completion:
 
 ```
 <CompleteMultipartUpload>
@@ -96,6 +96,9 @@ file format for completion.
   ...
 </CompleteMultipartUpload>
 ```
+
+You can collect all of pairs of partNumber and ETag using List Part API.
+
 
 ## Misc
 
