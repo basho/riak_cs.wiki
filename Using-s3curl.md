@@ -4,7 +4,7 @@
 - use `--contentType` and `--post` instead of `-X POST`, `-H 'Content-Type: application/json'`. Otherwise you get Access Denied because s3curl doesn't use curl options to generate the signature.
 - s3curl has a issue about locale. (no effect to RiakCS) [issue report](https://forums.aws.amazon.com/thread.jspa?messageID=51691), [fixed fork](https://github.com/ksauzz/s3curl)
 
-## configuration
+## Configuration
 
 create `~/.s3curl`
 
@@ -18,47 +18,86 @@ create `~/.s3curl`
 
 ```
 
-## bucket operation
+## Bucket Operation
 
-### create bucket
+### Create Bucket
 
 ```
 s3curl.pl --id admin -- -s -v -x localhost:8080 -X PUT http://new.bucket.s3.amazonaws.com/
 ```
 
-### get bucket
+### Get Bucket
 
 ```
 s3curl.pl --id admin -- -s -v -x localhost:8080 http://new.bucket.s3.amazonaws.com/
 ```
 
-### delete bucket
+### Delete Bucket
 
 ```
 s3curl.pl --id admin -- -s -v -x localhost:8080 -X DELETE http://new.bucket.s3.amazonaws.com/
 ```
 
-### bucket list
+### Bucket List
 
 ```
 s3curl.pl --id admin -- -s -v -x localhost:8080 http://s3.amazonaws.com/
 ```
 
-## object operation
+## Object Operation
 
-### object list
+### Object List
 
 ```
 s3curl.pl --id admin -- -s -v -x localhost:8080 http://bucket-name.s3.amazonaws.com/
 ```
 
-### get object with Range header
+### Get Object with Range header
 
 ```
 s3curl.pl --id admin  -- -s -v -x localhost:8080 -H "Range: bytes=0-256"  http://bucket-name.s3.amazonaws.com/object-name
 ```
 
-## misc
+## Multipart Upload
+
+### Initiate Multipart Upload
+
+```
+% s3curl.pl --id admin -- -X POST -x localhost:8080 "http://bucket-name.s3.amazonaws.com/object-name?uploads" -s | tidy -xml -indent -q
+<?xml version="1.0" encoding="utf-8"?>
+<InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+
+  <Bucket>bucket-name</Bucket>
+  <Key>object-name</Key>
+  <UploadId>IUE0izZUSDe2bOsmUakq2g==</UploadId>
+</InitiateMultipartUploadResult>
+```
+
+### Part Upload
+
+```
+s3curl.pl --id admin --put <filename> -- -x localhost:8080 'http://bucket-name.s3.amazonaws.com/object-name?uploadId=IUE0izZUSDe2bOsmUakq2g==&partNumber=1' -s
+```
+
+### Complete Multipart Upload
+
+```
+s3curl.pl --id admin --post <filename> -- -x localhost:8080 'http://bucket-name.s3.amazonaws.com/object-name?uploadId=IUE0izZUSDe2bOsmUakq2g==' -s
+```
+
+file format for completion.
+
+```
+<CompleteMultipartUpload>
+  <Part>
+    <PartNumber>part number</PartNumber>
+    <ETag>etag</ETag>
+  </Part>
+  ...
+</CompleteMultipartUpload>
+```
+
+## Misc
 
 ### stats
 
