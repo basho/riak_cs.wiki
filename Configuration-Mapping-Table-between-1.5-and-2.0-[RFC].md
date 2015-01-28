@@ -16,11 +16,11 @@ value but an example is added.
 |      1.5                           |        2.0                            |
 |:-----------------------------------|:--------------------------------------|
 |`{cs_ip, "127.0.0.1"}`              |`listener = 127.0.0.1:8080`            |
-|`{cs_port, 8080}`                   |included above                         |
+|`{cs_port, 8080}`                   |                                       |
 |`{riak_ip, "127.0.0.1"}`            |`riak_host = 127.0.0.1:8087`           |
-|`{riak_pb_port, 8087}`              |included above                         |
+|`{riak_pb_port, 8087}`              |                                       |
 |`{stanchion_ip, "127.0.0.1"}`       |`stanchion_host = 127.0.0.=:8085`      |
-|`{stanchion_port, 8085 }`           |included above                         |
+|`{stanchion_port, 8085 }`           |                                       |
 |`{stanchion_ssl, false }`           |`stanchion_ssl = off`                  |
 |`{anonymous_user_creation, false}`  |`anonymous_user_creation = off`        |
 |`{admin_key, "admin-key"}`          |`admin.key = admin-key`                |
@@ -52,9 +52,21 @@ value but an example is added.
 |:-----------------------------------|:--------------------------------------|
 |`{server_name, "Riak CS"}`          |`server_name = Riak CS`                |
 
-### Items hidden or commented out in 2.0 by default
+### Items hidden out in 2.0 by default
 
-The default value is not changed, but can be added in to `riak_cs.config`
+The default value is not changed.
+
+| 1.5                                   | 2.0                        |
+|:--------------------------------------|:---------------------------|
+|`{rewrite_module, riak_cs_s3_rewrite }`|`rewrite_module`            |
+|`{auth_module, riak_cs_s3_auth },`     |`auth_module`               |
+|`{fold_objects_for_list_keys, true}`   |`fold_objects_for_list_keys`|
+|`{n_val_1_get_requests, true}`         |`n_val_1_get_requests`      |
+|`{gc_paginated_indexes, true},`        |`gc.pagenated_indexes`      |
+
+### Items commented out in 2.0 by default
+
+Thus all of them are undefined and disabled.
 
 | 1.5                                   | 2.0                        |
 |:--------------------------------------|:---------------------------|
@@ -63,11 +75,6 @@ The default value is not changed, but can be added in to `riak_cs.config`
 |`{ssl, [`                              |                            |
 |`  {certfile, "./etc/cert.pem"}`       |`ssl.certfile`              |
 |`  {keyfile, "./etc/key.pem"}`         |`ssl.keyfile`               |
-|`{rewrite_module, riak_cs_s3_rewrite }`|`rewrite_module`            |
-|`{auth_module, riak_cs_s3_auth },`     |`auth_module`               |
-|`{fold_objects_for_list_keys, true}`   |`fold_objects_for_list_keys`|
-|`{n_val_1_get_requests, true}`         |`n_val_1_get_requests`      |
-|`{gc_paginated_indexes, true},`        |`gc.pagenated_indexes`      |
 
 ### `webmachine` section
 
@@ -78,26 +85,31 @@ The default value is not changed, but can be added in to `riak_cs.config`
               ]},
 
 They will be defined in to `log.access.dir` and the output directory will
-just replaced. *TODO* we have to make kill switch for webmachine access logs.
+just replaced. **TODO** we have to make kill switch for webmachine access logs.
 
 
 ### Items not supported in `riak_cs.conf` and should be written in `advanced.config`
 
 # Stanchion
 
-`stanchion` section in app.config
+`stanchion` section in app.config.
 
 |      1.5                           |        2.0                            |
 |:-----------------------------------|:--------------------------------------|
 |`{stanchion_ip, "127.0.0.1"}`       |`listener = 127.0.0.1:8080`            |
-|`{stanchion_port, 8085}`            |included above                         |
+|`{stanchion_port, 8085}`            |                                       |
 |`{riak_ip, "127.0.0.1"}`            |`riak_host = 127.0.0.1:8087`           |
-|`{riak_pb_port, 8087}`              |included above                         |
+|`{riak_pb_port, 8087}`              |                                       |
+|`{admin_key, "admin-key"}`          |`admin.key = admin-key`                |
+|`{admin_secret, "admin-secret"}`    |`admin.secret = admin-secret`          |
+
+Commented out by default and consequently `undefined` so as to disable SSL.
+
+|      1.5                           |        2.0                            |
+|:-----------------------------------|:--------------------------------------|
 |`{ssl, [`                           |                                       |
 |`  {certfile, "./etc/cert.pem"}`    |`ssl.certfile`                         |
 |`  {keyfile, "./etc/key.pem"}`      |`ssl.keyfile`                          |
-|`{admin_key, "admin-key"}`          |`admin.key = admin-key`                |
-|`{admin_secret, "admin-secret"}`    |`admin.secret = admin-secret`          |
 
 # Misc
 
@@ -105,7 +117,7 @@ Common both in Stanchion and CS
 
 ## lager
 
-TBD; but mostly same as Riak
+TBD; but mostly same as Riak or even should be same as copy-and-pasted from Riak.
 
 ```erlang
  {lager, [
