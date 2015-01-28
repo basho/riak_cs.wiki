@@ -58,18 +58,20 @@ The default value is not changed.
 
 | 1.5                                   | 2.0                        |
 |:--------------------------------------|:---------------------------|
-|`{rewrite_module, riak_cs_s3_rewrite }`|`rewrite_module`            |
-|`{auth_module, riak_cs_s3_auth },`     |`auth_module`               |
 |`{fold_objects_for_list_keys, true}`   |`fold_objects_for_list_keys`|
 |`{n_val_1_get_requests, true}`         |`n_val_1_get_requests`      |
 |`{gc_paginated_indexes, true},`        |`gc.pagenated_indexes`      |
 
 ### Items commented out in 2.0 by default
 
-Thus all of them are undefined and disabled.
+Thus all of them are undefined and disabled, except modules. `rewrite_module` and
+`auth_module` will be commented out but the default value won't change from 1.5.
+This is for indicating operators how to change these to OOS API.
 
 | 1.5                                   | 2.0                        |
 |:--------------------------------------|:---------------------------|
+|`{rewrite_module, riak_cs_s3_rewrite }`|`rewrite_module`            |
+|`{auth_module, riak_cs_s3_auth },`     |`auth_module`               |
 |`{admin_ip, "127.0.0.1"}`              |`admin.ip`                  |
 |`{admin_port, 8000 }`                  |`admin.port`                |
 |`{ssl, [`                              |                            |
