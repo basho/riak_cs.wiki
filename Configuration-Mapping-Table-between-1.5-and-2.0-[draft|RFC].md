@@ -105,6 +105,8 @@ Common both in Stanchion and CS
 
 ## lager
 
+TBD; but mostly same as Riak
+
 ```erlang
  {lager, [
           %% What handlers to install with what arguments
