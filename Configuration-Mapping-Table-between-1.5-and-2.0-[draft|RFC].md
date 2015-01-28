@@ -11,6 +11,8 @@ The file name has changed from `app.config` and `vm.args` to only `riak_cs.conf`
 Note: `storage.stats.schedule.$time` does not have any default
 value but an example is added.
 
+`riak_cs` section in app.config
+
 |      1.5                           |        2.0                            |
 |:-----------------------------------|:--------------------------------------|
 |`{cs_ip, "127.0.0.1"}`              |`listener = 127.0.0.1:8080`            |
@@ -41,82 +43,65 @@ value but an example is added.
 |`{storage_schedule, []}`            |`storage.stats.schedule.$time = "06:00`|
 |`{storage_archive_period, 86400}`   |`storage.stats.archive_period = 1d`    |
 |`{usage_request_limit, 744}`        |`storage.stats.request_limit = 31d`    |
+|`{cs_version, 10300 }`              |`cs_version = 10300`                   |
+|`{dtrace_support, false}`           |`dtrace_support = off`                 |
 
+`webmachine` section in app.config
 
+|      1.5                           |        2.0                            |
+|:-----------------------------------|:--------------------------------------|
+|`{server_name, "Riak CS"}`          |`server_name = Riak CS`                |
 
 ### Items hidden or commented out in 2.0 by default
 
-wip
+The default value is not changed, but can be added in to `riak_cs.config`
 
-              %% Port and IP address to listen on for system
-              %% administration tasks. Uncomment the following lines
-              %% to use a separate IP and port for administrative
-              %% API calls.
-              %% {admin_ip, "127.0.0.1"},
-              %% {admin_port, 8000 } ,
+| 1.5                                   | 2.0                        |
+|:--------------------------------------|:---------------------------|
+|`{admin_ip, "127.0.0.1"}`              |`admin.ip`                  |
+|`{admin_port, 8000 }`                  |`admin.port`                |
+|`{ssl, [`                              |                            |
+|`  {certfile, "./etc/cert.pem"}`       |`ssl.certfile`              |
+|`  {keyfile, "./etc/key.pem"}`         |`ssl.keyfile`               |
+|`{rewrite_module, riak_cs_s3_rewrite }`|`rewrite_module`            |
+|`{auth_module, riak_cs_s3_auth },`     |`auth_module`               |
+|`{fold_objects_for_list_keys, true}`   |`fold_objects_for_list_keys`|
+|`{n_val_1_get_requests, true}`         |`n_val_1_get_requests`      |
+|`{gc_paginated_indexes, true},`        |`gc.pagenated_indexes`      |
 
-              %% If SSL needed, un-comment. Without SSL
-              %% section, CS will be accessible via http.
-              %% {ssl, [
-              %%        {certfile, "./etc/cert.pem"},
-              %%        {keyfile, "./etc/key.pem"}
-              %%       ]},
+### `webmachine` section
 
-
-
-
-
-              %% == API and Authentication ==
-             {rewrite_module, riak_cs_s3_rewrite },
-             {auth_module, riak_cs_s3_auth },
-
-              %% == Bucket (List Objects) ==
-
-              %% Set this to false if you're running
-              %% Riak nodes prior to version 1.4.0.
-              {fold_objects_for_list_keys, true},
-
-              %% == n-val 1 GET requests ==
-
-              {n_val_1_get_requests, true},
-
-              %% == Rolling upgrade support ==
-
-              %% Riak CS version number. This is used to selectively
-              %% enable new features for the current version to better
-              %% support rolling upgrades. New installs should not
-              %% need to modify this. If peforming a rolling upgrade
-              %% then keep the original value (if not defined, Riak CS
-              %% uses 0 instead) of old app.config until all nodes
-              %% have been upgraded and then set to the new value.
-              {cs_version, 10300 },
-
-              %% == Usage recording ==
-
-  
-              {gc_paginated_indexes, true},
-               %% == DTrace ==
-
-              %% If your Erlang virtual machine supports DTrace (or
-              %% user-space SystemTap), set dtrace_support to true.
-              {dtrace_support, false}
-
-             ]},
-
- {webmachine, [
-               %% custom server name at http response header "Server: Riak CS"
-               {server_name, "Riak CS"},
-
-               %% The webmachine_log_handler entry can be
-               %% commented-out or removed to disable access
-               %% logging. Do not remove the
-               %% riak_cs_access_log_handler entry.
                {log_handlers, [
-%%                               {webmachine_perf_log_handler, ["./log"]},
                                {webmachine_log_handler, ["./log"]},
                                {riak_cs_access_log_handler, []}
                               ]}
               ]},
+
+They will be defined in to `log.access.dir` and the output directory will
+just replaced. *TODO* we have to make kill switch for webmachine access logs.
+
+
+### Items not supported in `riak_cs.conf` and should be written in `advanced.config`
+
+# Stanchion
+
+`stanchion` section in app.config
+
+|      1.5                           |        2.0                            |
+|:-----------------------------------|:--------------------------------------|
+|`{stanchion_ip, "127.0.0.1"}`       |`listener = 127.0.0.1:8080`            |
+|`{stanchion_port, 8085}`            |included above                         |
+|`{riak_ip, "127.0.0.1"}`            |`riak_host = 127.0.0.1:8087`           |
+|`{riak_pb_port, 8087}`              |included above                         |
+|`{ssl, [`                           |                                       |
+|`  {certfile, "./etc/cert.pem"}`    |`ssl.certfile`                         |
+|`  {keyfile, "./etc/key.pem"}`      |`ssl.keyfile`                          |
+|`{admin_key, "admin-key"}`          |`admin.key = admin-key`                |
+|`{admin_secret, "admin-secret"}`    |`admin.secret = admin-secret`          |
+
+# Misc
+
+## lager
 
  {lager, [
           %% What handlers to install with what arguments
@@ -139,11 +124,6 @@ wip
                                             {level, error},
                                             {size, 10485760}, 
 
-
-
-# Stanchion
-
-# Misc
-
-## lager
 ## vm.args
+
+Same as Riak. See default [erlang_vm.schema](https://github.com/basho/cuttlefish/blob/develop/priv/erlang_vm.schema) for conversion.
