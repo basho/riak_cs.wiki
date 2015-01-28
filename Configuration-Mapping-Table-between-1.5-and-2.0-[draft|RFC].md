@@ -101,8 +101,11 @@ just replaced. *TODO* we have to make kill switch for webmachine access logs.
 
 # Misc
 
+Common both in Stanchion and CS
+
 ## lager
 
+```erlang
  {lager, [
           %% What handlers to install with what arguments
           %% The defaults for the logfiles are to rotate the files when
@@ -123,6 +126,7 @@ just replaced. *TODO* we have to make kill switch for webmachine access logs.
                       {lager_file_backend, [{file, "./log/error.log"},
                                             {level, error},
                                             {size, 10485760}, 
+```
 
 ## vm.args
 
