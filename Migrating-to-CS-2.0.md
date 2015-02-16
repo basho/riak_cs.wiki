@@ -123,7 +123,7 @@ If multibag is to be used, add multibag ebin path:
 ]}.
 ```
 
-### Riak CS 1.5 to 2.0
+### Riak CS 1.5 to 2.0, including Stanchion
 
 Consult
 [Configuration Mapping Table](https://github.com/basho/riak_cs/wiki/Configuration-Mapping-Table-between-1.5-and-2.0-%5BRFC%5D)
@@ -135,6 +135,11 @@ If obsolete configurations like `fold_objects_for_list_keys`,
 recommended at Riak CS 2.0, because those configuration items are to
 preserve old and slow behaviours of Riak CS and have no bad effect on
 performance.
+
+#### Multibag configurations
+
+Multibag configurations are to be moved to `advanced.config` for both
+Riak CS and Stanchion.
 
 ## Notes on Upgrading from Riak CS < 1.5.4
 
