@@ -3,7 +3,7 @@ Upgrade Guide to Riak CS 2.0 [Draft]
 Upgrading Riak CS system involves upgrading underlying Riak and
 Stanchion process. Upgrade process might be complicated depending on
 system configuration and version combination. This document describes
-general procedure of upgrading the whole system to Riak CS 2.0, and
+general instructions of upgrading the whole system to Riak CS 2.0, and
 notices on upgrading.
 
 For minor use cases and more detail information, consult Riak and Riak
@@ -13,6 +13,7 @@ CS's release notes.
 * [Riak 2.0 series release notes](https://github.com/basho/riak/blob/2.0/RELEASE-NOTES.md)
 * [Riak CS 1.4 series release notes](https://github.com/basho/riak_cs/blob/develop/RELEASE-NOTES.md#riak-cs-145-release-notes)
 * [Riak CS 1.5 series release notes](https://github.com/basho/riak_cs/blob/develop/RELEASE-NOTES.md#riak-cs-154-release-notes)
+* Riak CS 2.0 release notes here
 
 ## Upgrading From Riak CS < 1.4
 
@@ -23,8 +24,8 @@ document.
 
 To upgrade to 2.0 from these versions, operators need another extra
 step to upgrade the whole system to Riak CS 1.4.5 or Riak
-CS 1.5.4. Upgrading to 1.5.4 would rather be recommented
-than 1.4.5. Thus underlying Riak would also better upgraded to 1.4
+CS 1.5.4. Upgrading to 1.5.4 would rather be recommented than
+to 1.4.5. Thus underlying Riak would also better upgraded to 1.4
 series - hopefully the latest 1.4.12.
 
 Notes TBD: any caveats on upgrading to CS 1.4/1.5? or references.
@@ -45,7 +46,7 @@ General Instructions are to repeat this overview on every node:
 8. Start Riak
 9. Start Riak CS
 
-Stanchion could be updated at any time during the system upgrade. Be
+Stanchion can be updated at any time during the system upgrade. Be
 careful enough not to run multiple live Stanchion nodes at once where
 both are referred from CS nodes.
 
@@ -123,6 +124,17 @@ If multibag is to be used, add multibag ebin path:
 ```
 
 ### Riak CS 1.5 to 2.0
+
+Consult
+[Configuration Mapping Table](https://github.com/basho/riak_cs/wiki/Configuration-Mapping-Table-between-1.5-and-2.0-%5BRFC%5D)
+to preserve same configuration between CS 1.5 and 2.0.
+
+If obsolete configurations like `fold_objects_for_list_keys`,
+`n_val_1_get_requests` or `gc_paginated_indexes` are still set as
+`false`, **removing any of them from configuraiton file** is strongly
+recommended at Riak CS 2.0, because those configuration items are to
+preserve old and slow behaviours of Riak CS and have no bad effect on
+performance.
 
 ## Notes on Upgrading from Riak CS < 1.5.4
 
