@@ -35,7 +35,7 @@ If active block deletion is enabled in replication-enabled cluster,
 
 * Make sure block tombstones are being replicated in realtime: **not having a line** `{replicate_cs_block_tombstone, false}` in `advanced.config` of Riak configuration.
 * If block tombstones dropped at RTQ, there could happen blocks leaked in sink side. This is because a corresponding object manifest will be erased and replicated to sink cluster.
-* If some old manifests resides in fallback nodes and returned by handoff, old manifests could resurrect...
+* To handle old manifests resides in fallback nodes and returned by handoff, manifests are to be kept in history so as not to let them resurrect.
 
 ## Operations to compensate in case of blocks leaked
 
