@@ -29,10 +29,14 @@ Or if you do not want to stop the CS node, attaching to the node by `riak-cs att
 
 ## Things to be cared in production
 
-Concurrent reads may bothered by block deletion especially if the threshold is larger as to cover multiple blocks under single object.
+Concurrent reads may be bothered by block deletion especially if the threshold is larger as to cover multiple blocks under single object, resulting in read stall or unreasonable connection close. This is because leeway period is not considered and delete of blocks happen immediately.
 
-If a CS cluster with active block deletion enabled is also being configured as replication-enabled, 
+If active block deletion is enabled in replication-enabled cluster,
 
-* Make sure block tombstones should be replicated in realtime: **not having a line** `{replicate_cs_block_tombstone, false}` in `advanced.config` of Riak configuration.
+* Make sure block tombstones are being replicated in realtime: **not having a line** `{replicate_cs_block_tombstone, false}` in `advanced.config` of Riak configuration.
 * If block tombstones dropped at RTQ, there could happen blocks leaked in sink side. This is because a corresponding object manifest will be erased and replicated to sink cluster.
 
+
+## Operations to compensate in case of blocks leaked
+
+Riak CS has (un)official toolkit to find inconsistent block and manifests.
