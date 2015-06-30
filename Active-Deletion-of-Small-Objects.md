@@ -39,4 +39,4 @@ If active block deletion is enabled in replication-enabled cluster,
 
 ## Operations to compensate in case of blocks leaked
 
-Riak CS has (un)official toolkit to find inconsistent block and manifests.
+Riak CS has (un)official toolkit to find inconsistent block and manifests. Refer to [documentation](https://github.com/basho/riak_cs/blob/develop/priv/tools/internal/README.md) for usages and further information.
