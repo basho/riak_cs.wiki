@@ -23,12 +23,14 @@ To Stanchion a new corresponding command and HTTP/JSON API endpoint have been ad
 
 ## Terminology and categories 
 
+Terms:
+
 * in, out - these are for each API call, metrics taken when a request has started and when a request has finished.
 * error - if a term 'error' is in metric item name, it stands that the request has failed. Successful requests are for corresponding item that does not include 'error'. Note that most irregular responses with code 50x are not being counted neither.
-* one, total - 'one' stands for a time window that is decided by exometer; while 'total' stands for accumulated value since a node has started.
-* time - stats for latency from when a request has started and has finished.
+* one, total - Major suffix for counting. 'one' stands for a time window that is decided by exometer; while 'total' stands for accumulated value since a node has started.
+* time - stats for latency from when a request has started and has finished. All followed by suffix `95`, `99`, `100`, `mean` and `median`.
 
-Note some may be spill out
+Categories:
 
 - S3 API stats - items staring with prefix `service`, `bucket`, `list`, `multiple_delete`, `object` and `multipart` (names for S3 APIs) are stats for those APIs, typically followed by a term like `put`, `get` or `delete`.
 - Stanchion access stats - items starting with prefix `velvet` stand for latency and counts accusing Stanchion process for creating/updating/deleting buckets or creating users. They are useful to know major latency of slow requests are in Stanchion or not.
@@ -38,223 +40,93 @@ Note some may be spill out
 
 As there are > 1000 items, this section is for describing major prefixes.
 
-- service_get
-- bucket_put
-- bucket_head
-- bucket_delete
-- bucket_acl_get
-- bucket_acl_put
-- bucket_policy_get
-- bucket_policy_put
-- bucket_policy_delete
-- bucket_location
-- bucket_lifecycle
-- bucket_versioning
-- list_uploads
-- multiple_delete
-- list_objects
-- object_get
-- object_put
-- object_put_copy
-- object_head
-- object_delete
-- object_acl
-- multipart_post
-- multipart_upload_put
-- multipart_upload_post
-- multipart_upload_delete
-- multipart_upload_get
-- velvet_creat_user
-- velvet_update_user
-- velvet_create_bucket
-- velvet_delete_bucket
-- velvet_set_bucket_acl
-- velvet_set_bucket_policy
-- velvet_delete_bucket_policy
+- service_get - GET Service
+- bucket_(put|head|delete) - PUT, HEAD, DELETE Bucket
+- bucket_acl_(get|put) - PUT, GET Bucket ACL
+- bucket_policy_(get|put|delete) - PUT, GET, DELETE Bucket Policy
+- bucket_location_get - GET Bucket Location
+- list_uploads - listing all multipart uploads
+- multiple_delete - Delete Multiple Objects
+- list_objects - listing all objects in a bucket, equally GET Bucket
+- object_(get|put|delete) - GET, PUT, DELETE, HEAD Objects
+- object_put_copy - PUT Copy Object
+- object_acl - GET, PUT Object ACL
+- multipart_post - Initiate a multipart upload
+- multipart_upload_put - PUT Multipart Upload, putting a part of an object by copying from existing object
+- multipart_upload_post - complete a multipart upload
+- multipart_upload_delete - delete a part of a multipart upload
+- multipart_upload_get - get a list of parts in a multipart upload
+- velvet_create_user - requesting creating a user to Stanchion
+- velvet_update_user - requesting updating a user to Stanchion
+- velvet_create_bucket - requesting creating a bucket to Stanchion
+- velvet_delete_bucket - requesting deleting a bucket to Stanchion
+- velvet_set_bucket_acl - requesting updating a bucket ACL to Stanchion
+- velvet_set_bucket_policy - requesting putting a new bucket policy to Stanchion
+- velvet_delete_bucket_policy - requesting deleting a policy of the bucket to Stanchion
 
-- riakc_ping
-- riakc_get_cs_bucket
-- riakc_get_cs_user_strong
-- riakc_get_cs_user
-- riakc_put_cs_user
-- riakc_get_manifest
-- riakc_put_manifest
-- riakc_delete_manifest
-- riakc_get_block_n_one
-- riakc_get_block_n_all
-- riakc_get_block_remote
-- riakc_get_block_legacy
-- riakc_put_block
-- riakc_put_block_resolved
-- riakc_head_block
-- riakc_delete_block_constrained
-- riakc_delete_block_secondary
-- riakc_gc_get_manifest_set
-- riakc_gc_put_manifest_set
-- riakc_gc_dleete_manifest_set
-- riakc_(get|put)_access
-- riakc_(get|put)_storage
-- riakc_fold_manifest_objs
-- riakc_mapred_storage
-- riakc_list_all_user_keys
-- riakc_list_all_manifest_keys
-- riakc_list_users_receive_chunk
+- riakc_ping - `ping` PB API. invoked by `/riak-cs/ping`
+- riakc_get_cs_bucket - getting a bucket record
+- riakc_get_cs_user_strong - getting a user record with PR=all
+- riakc_get_cs_user - getting a user record with R=quorum and PR=one
+- riakc_put_cs_user - putting a user record after create/deleting a bucket
+- riakc_get_manifest - getting a manifest
+- riakc_put_manifest - putting a manifest
+- riakc_delete_manifest - deleting a manifest (invoked via GC)
+- riakc_get_block_n_one - getting a block with N=1 without sloppy quorum
+- riakc_get_block_n_all - getting a block with N=3 after N=1 get failed
+- riakc_get_block_remote - getting a block after N=3 get resulted in not found
+- riakc_get_block_legacy - getting a block when N=1 get is turned off
+- riakc_put_block - putting a block
+- riakc_put_block_resolved - putting a block when block siblings resolution is invoked
+- riakc_head_block - heading a block, invoked via GC
+- riakc_delete_block_constrained - first trial to delete block with PW=all
+- riakc_delete_block_secondary - second trial to delete block with PW=quorum, after PW=all failed
+- riakc_(get|put)_gc_manifest_set - invoked when a manifest is being moved to GC bucket
+- riakc_(get|delete)_gc_manifest_set - invoked when manifests are being collected
+- riakc_(get|put)_access - getting access stats, putting access stats
+- riakc_(get|put)_storage - getting storage stats, putting storage stats
+- riakc_fold_manifest_objs - invoked inside GET Bucket (listing objects within a bucket)
+- riakc_mapred_storage - stats on each MapReduce job performance
+- riakc_list_all_user_keys - all users are listed out when starting storage calculation
+- riakc_list_all_manifest_keys - only used when deleting a bucket to verify it's empty
+- riakc_list_users_receive_chunk - listing users invoked via `/riak-cs/users` API.
 - riakc_get_uploads_by_index
 - riakc_get_user_by_index
 - riakc_get_gc_keys_by_index
 - riakc_get_cs_buckets_by_index
-- riakc_get_clusterid
+- riakc_get_clusterid - invoked when for the first time when a proxy_get is performed
 - manifest_siblings_bp_sleep
 - *_pool_*
-- object_web_active_sockets : 0
-- object_web_waiting_acceptors : 16
-- object_web_port : 8080
-- memory_*
-- nodename
-- connected_nodes
-- sys_*
+- object_web_active_sockets
+- object_web_waiting_acceptors - number of inactive acceptor processes in mochiweb
+- object_web_port
+- memory_* - memory stats same as Riak
+- nodename, connected_nodes - same as Riak, but useless in CS
+- sys_* - system stats same as Riak
 
 ## Stanchion
 
-bucket_create_one : 0
-bucket_create_total : 0
-bucket_create_time_mean : 0
-bucket_create_time_median : 0
-bucket_create_time_95 : 0
-bucket_create_time_99 : 0
-bucket_create_time_100 : 0
-bucket_delete_one : 0
-bucket_delete_total : 0
-bucket_delete_time_mean : 0
-bucket_delete_time_median : 0
-bucket_delete_time_95 : 0
-bucket_delete_time_99 : 0
-bucket_delete_time_100 : 0
-bucket_put_acl_one : 0
-bucket_put_acl_total : 0
-bucket_put_acl_time_mean : 0
-bucket_put_acl_time_median : 0
-bucket_put_acl_time_95 : 0
-bucket_put_acl_time_99 : 0
-bucket_put_acl_time_100 : 0
-user_create_one : 1
-user_create_total : 1
-user_create_time_mean : 41874
-user_create_time_median : 41874
-user_create_time_95 : 41874
-user_create_time_99 : 41874
-user_create_time_100 : 41874
-user_update_one : 0
-user_update_total : 0
-user_update_time_mean : 0
-user_update_time_median : 0
-user_update_time_95 : 0
-user_update_time_99 : 0
-user_update_time_100 : 0
-riakc_ping_one : 0
-riakc_ping_total : 0
-riakc_ping_time_mean : 0
-riakc_ping_time_median : 0
-riakc_ping_time_95 : 0
-riakc_ping_time_99 : 0
-riakc_ping_time_100 : 0
-riakc_get_cs_bucket_one : 0
-riakc_get_cs_bucket_total : 0
-riakc_get_cs_bucket_time_mean : 0
-riakc_get_cs_bucket_time_median : 0
-riakc_get_cs_bucket_time_95 : 0
-riakc_get_cs_bucket_time_99 : 0
-riakc_get_cs_bucket_time_100 : 0
-riakc_put_cs_bucket_one : 0
-riakc_put_cs_bucket_total : 0
-riakc_put_cs_bucket_time_mean : 0
-riakc_put_cs_bucket_time_median : 0
-riakc_put_cs_bucket_time_95 : 0
-riakc_put_cs_bucket_time_99 : 0
-riakc_put_cs_bucket_time_100 : 0
-riakc_delete_cs_bucket_one : 0
-riakc_delete_cs_bucket_total : 0
-riakc_delete_cs_bucket_time_mean : 0
-riakc_delete_cs_bucket_time_median : 0
-riakc_delete_cs_bucket_time_95 : 0
-riakc_delete_cs_bucket_time_99 : 0
-riakc_delete_cs_bucket_time_100 : 0
-riakc_get_cs_user_strong_one : 0
-riakc_get_cs_user_strong_total : 0
-riakc_get_cs_user_strong_time_mean : 0
-riakc_get_cs_user_strong_time_median : 0
-riakc_get_cs_user_strong_time_95 : 0
-riakc_get_cs_user_strong_time_99 : 0
-riakc_get_cs_user_strong_time_100 : 0
-riakc_get_cs_user_one : 0
-riakc_get_cs_user_total : 0
-riakc_get_cs_user_time_mean : 0
-riakc_get_cs_user_time_median : 0
-riakc_get_cs_user_time_95 : 0
-riakc_get_cs_user_time_99 : 0
-riakc_get_cs_user_time_100 : 0
-riakc_put_cs_user_one : 1
-riakc_put_cs_user_total : 1
-riakc_put_cs_user_time_mean : 15379
-riakc_put_cs_user_time_median : 15379
-riakc_put_cs_user_time_95 : 15379
-riakc_put_cs_user_time_99 : 15379
-riakc_put_cs_user_time_100 : 15379
-riakc_get_manifest_one : 0
-riakc_get_manifest_total : 0
-riakc_get_manifest_time_mean : 0
-riakc_get_manifest_time_median : 0
-riakc_get_manifest_time_95 : 0
-riakc_get_manifest_time_99 : 0
-riakc_get_manifest_time_100 : 0
-riakc_list_all_user_keys_one : 0
-riakc_list_all_user_keys_total : 0
-riakc_list_all_user_keys_time_mean : 0
-riakc_list_all_user_keys_time_median : 0
-riakc_list_all_user_keys_time_95 : 0
-riakc_list_all_user_keys_time_99 : 0
-riakc_list_all_user_keys_time_100 : 0
-riakc_list_all_manifest_keys_one : 0
-riakc_list_all_manifest_keys_total : 0
-riakc_list_all_manifest_keys_time_mean : 0
-riakc_list_all_manifest_keys_time_median : 0
-riakc_list_all_manifest_keys_time_95 : 0
-riakc_list_all_manifest_keys_time_99 : 0
-riakc_list_all_manifest_keys_time_100 : 0
-riakc_list_users_receive_chunk_one : 0
-riakc_list_users_receive_chunk_total : 0
-riakc_list_users_receive_chunk_time_mean : 0
-riakc_list_users_receive_chunk_time_median : 0
-riakc_list_users_receive_chunk_time_95 : 0
-riakc_list_users_receive_chunk_time_99 : 0
-riakc_list_users_receive_chunk_time_100 : 0
-riakc_get_user_by_index_one : 1
-riakc_get_user_by_index_total : 1
-riakc_get_user_by_index_time_mean : 22776
-riakc_get_user_by_index_time_median : 22776
-riakc_get_user_by_index_time_95 : 22776
-riakc_get_user_by_index_time_99 : 22776
-riakc_get_user_by_index_time_100 : 22776
-riakc_get_gc_keys_by_index_one : 0
-riakc_get_gc_keys_by_index_total : 0
-riakc_get_gc_keys_by_index_time_mean : 0
-riakc_get_gc_keys_by_index_time_median : 0
-riakc_get_gc_keys_by_index_time_95 : 0
-riakc_get_gc_keys_by_index_time_99 : 0
-riakc_get_gc_keys_by_index_time_100 : 0
-riakc_get_cs_buckets_by_index_one : 0
-riakc_get_cs_buckets_by_index_total : 0
-riakc_get_cs_buckets_by_index_time_mean : 0
-riakc_get_cs_buckets_by_index_time_median : 0
-riakc_get_cs_buckets_by_index_time_95 : 0
-riakc_get_cs_buckets_by_index_time_99 : 0
-riakc_get_cs_buckets_by_index_time_100 : 0
-stanchion_server_msgq_len : 0
-waiting_time_mean : 9
-waiting_time_median : 9
-waiting_time_95 : 9
-waiting_time_99 : 9
-waiting_time_100 : 9
+- bucket_create
+- bucket_delete
+- bucket_put_acl
+- user_create
+- user_update
+- riakc_ping
+- riakc_get_cs_bucket
+- riakc_put_cs_bucket
+- riakc_delete_cs_bucket
+- riakc_get_cs_user_strong
+- riakc_get_cs_user
+- riakc_put_cs_user
+- riakc_get_manifest
+- riakc_list_all_user_keys
+- riakc_list_all_manifest_keys
+- riakc_list_users_receive_chunk
+- riakc_get_user_by_index
+- riakc_get_gc_keys_by_index
+- riakc_get_cs_buckets_by_index
+- stanchion_server_msgq_len
+- waiting_time
 
 ## Related Issues
 
