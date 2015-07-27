@@ -30,5 +30,22 @@ Note some may be spill out
 
 ## Stanchion
 
+## Related Issues
+
+Riak CS
+
+- Enrich stats items [JIRA: RCS-217] #961
+- Introduce Exometer #1165
+- Add latency stats items to S3 API and velvet calls [JIRA: RCS-220] #1180
+- Add latency stats for riak pb client operations [JIRA: RCS-243] #1189
+- Add status around PB pools, memory, system and mochiweb [RCS-244] #1194
+- Add stanchion stats test for API and command #1199
+
+Stanchion
+
+- Introduce metrics. #92
+- Add stats to Stanchion #98
+- Feature/stats2 #99
+
 
 - [http://docs.basho.com/riakcs/latest/cookbooks/Monitoring-and-Metrics/]
