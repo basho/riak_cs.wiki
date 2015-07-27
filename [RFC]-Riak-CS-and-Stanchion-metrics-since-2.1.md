@@ -1,6 +1,8 @@
-Developer docs
+Developer docs;
 
-Since 2.1, Riak CS has introduced a new metric system to monitor the system in much better way and to diagnose system issues. Stanchion has also introduced a metric system that is analogous to that of Riak CS, including `stanchion-admin` command and `/stats` HTTP endpoint.
+**Summary**: Since 2.1, Riak CS has introduced a new metric system to monitor the system in much better way and to diagnose system issues. Stanchion has also introduced a metric system that is analogous to that of Riak CS, including `stanchion-admin` command and `/stats` HTTP endpoint.
+
+**Status of this document**: Requesting for comments. Although most implementation has been finished, it is still easy to add/remove items to cover minor improvements that reflect real need from operation viewpoint. As well as changing item names for comprehensive English would be appreciated.
 
 The new metric system has more items than previous system to see
 
