@@ -40,6 +40,8 @@ Categories:
 
 As there are > 1000 items, this section is for describing major prefixes.
 
+S3 API stats
+
 - service_get - GET Service
 - bucket_(put|head|delete) - PUT, HEAD, DELETE Bucket
 - bucket_acl_(get|put) - PUT, GET Bucket ACL
@@ -56,6 +58,9 @@ As there are > 1000 items, this section is for describing major prefixes.
 - multipart_upload_post - complete a multipart upload
 - multipart_upload_delete - delete a part of a multipart upload
 - multipart_upload_get - get a list of parts in a multipart upload
+
+Stanchion Access
+
 - velvet_create_user - requesting creating a user to Stanchion
 - velvet_update_user - requesting updating a user to Stanchion
 - velvet_create_bucket - requesting creating a bucket to Stanchion
@@ -63,6 +68,8 @@ As there are > 1000 items, this section is for describing major prefixes.
 - velvet_set_bucket_acl - requesting updating a bucket ACL to Stanchion
 - velvet_set_bucket_policy - requesting putting a new bucket policy to Stanchion
 - velvet_delete_bucket_policy - requesting deleting a policy of the bucket to Stanchion
+
+Riak Access
 
 - riakc_ping - `ping` PB API. invoked by `/riak-cs/ping`
 - riakc_get_cs_bucket - getting a bucket record
@@ -95,6 +102,9 @@ As there are > 1000 items, this section is for describing major prefixes.
 - riakc_get_gc_keys_by_index
 - riakc_get_cs_buckets_by_index
 - riakc_get_clusterid - invoked when for the first time when a proxy_get is performed
+
+Others
+
 - manifest_siblings_bp_sleep
 - *_pool_*
 - object_web_active_sockets
@@ -106,11 +116,16 @@ As there are > 1000 items, this section is for describing major prefixes.
 
 ## Stanchion
 
+Access by Riak CS process
+
 - bucket_create
 - bucket_delete
 - bucket_put_acl
 - user_create
 - user_update
+
+Riak Access
+
 - riakc_ping
 - riakc_get_cs_bucket
 - riakc_put_cs_bucket
@@ -125,8 +140,11 @@ As there are > 1000 items, this section is for describing major prefixes.
 - riakc_get_user_by_index
 - riakc_get_gc_keys_by_index
 - riakc_get_cs_buckets_by_index
-- stanchion_server_msgq_len
-- waiting_time
+
+Others
+
+- stanchion_server_msgq_len - Message queue length of a serialiser process in Stanchion. This should be very close to 0 for immediate response on creating/deleting/updating buckets.
+- waiting_time - Waiting time of a request, from request arrived at Stanchion until a serialiser process started processing the request. This shouldn't be so long compared to Riak access latency.
 
 ## Related Issues
 
