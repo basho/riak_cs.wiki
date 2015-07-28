@@ -204,24 +204,19 @@ Others
 
 Access by Riak CS process
 
-- `bucket_create`
-- `bucket_delete`
-- `bucket_put_acl`
-- `user_create`
-- `user_update`
+- `bucket_create`, `bucket_delete` - bucket creation and deletion
+- `bucket_put_acl` - updating bucket ACL or Policy
+- `user_create`, `user_update` - user creation and update
 
 Riak Access
 
-- `riakc_ping`
-- `riakc_get_cs_bucket`
-- `riakc_put_cs_bucket`
-- `riakc_delete_cs_bucket`
-- `riakc_get_cs_user_strong`
-- `riakc_get_cs_user`
-- `riakc_put_cs_user`
-- `riakc_get_manifest`
-- `riakc_list_all_user_keys`
-- `riakc_list_all_manifest_keys`
+- `riakc_ping` - Not used.
+- `riakc_(get|put)_cs_bucket` - Updated via `PUT Bucket` and `DELETE Bucket` call.
+- `riakc_get_cs_user_strong`, `riakc_(get|put)_cs_user` - Updated on updating user.
+- `riakc_get_manifest` - Updaed via `DELETE Bucket` and `PUT Bucket`
+  to verify the bucket is really empty.
+- `riakc_list_all_user_keys` - Ditto.
+- `riakc_list_all_manifest_keys` - Ditto.
 - `riakc_list_users_receive_chunk`
 - `riakc_get_user_by_index`
 - `riakc_get_gc_keys_by_index`
