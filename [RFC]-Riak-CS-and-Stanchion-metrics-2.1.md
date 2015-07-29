@@ -213,7 +213,7 @@ Riak Access
 - `riakc_ping` - Not used.
 - `riakc_(get|put)_cs_bucket` - Updated via `PUT Bucket` and `DELETE Bucket` call.
 - `riakc_get_cs_user_strong`, `riakc_(get|put)_cs_user` - Updated on updating user.
-- `riakc_get_manifest` - Update via `DELETE Bucket` and `PUT Bucket`
+- `riakc_get_manifest` - Updated via `DELETE Bucket` and `PUT Bucket`
   to verify the bucket is really empty.
 - `riakc_list_all_user_keys` - Ditto.
 - `riakc_list_all_manifest_keys` - Ditto.
