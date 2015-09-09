@@ -273,6 +273,8 @@ my @endpoints = ( 's3.amazonaws.com',
                   'your.root.domain' );
 ```
 
+If using a custom `root_host` in `riak-cs.conf` or `cs_root_host` in `advanced.config`, it must be listed in endpoints for proper authentication with Riak CS.
+
 [The fork](https://github.com/ksauzz/s3curl) has `--endpoint` option. It doesn't need to edit s3curl.pl to use your domain.
 
 ```
