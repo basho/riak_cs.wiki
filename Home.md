@@ -7,18 +7,38 @@ installing, configuring, and using Riak CS are available
 
 ## General
 * [[Git Workflow|Git Flow]]
+* [[Making-a-Release]]
+* [[Package-Downloads]]
 
 ## Internals
+* [[ [RFC]-Riak-CS-and-Stanchion-metrics-2.1 ]]
 * [[Object Chunking and Garbage Collection]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Refactoring Guidelines]]
+* [[Active-Deletion-of-Small-Objects]]
+* [[Logging-Access-Stats]], [[Logging-Storage-Stats]]
+* [[Querying-Access-Stats]], [[Querying-Storage-Stats]]
+* [[Native-API]]
+* [[Replication-Internals]]
 
 ## Testing
 
 See `riak_test/README.md` in the code tree.
 
+## Misc
+
+* [[S3cmd-Configuration]]
+* [[Using-s3curl]]
+* [[Ricon-2012-Talk]]
+
 ## Stale
 
+* [[Riak-Configuration]]
+* [[Release-Verification]]
+* [[2.0-Testing]]
+* [[1.0-Testing-Checklist]]
+* [[Configuration-Mapping-Table-between-1.5-and-2.0]]
+* [[Large-Files]], [[Large-file-fsm-checkpointing]], [[Large-file-process-responsibilities]], [[Garbage-Collection]]
 * [[EC2 Performance Testing Quickstart]]
 * [[1.4 Testing]]: most of tests written here is included in automated
   integration test (aka `riak_test`), except 5TB object upload test.
@@ -33,28 +53,3 @@ See `riak_test/README.md` in the code tree.
   `client_tests/python/ceph_tests` in the code tree.
 * [[Refactorings]]
 * [[Code repository reorganization]]
-
-## All pages
-
-[[1.0-Testing-Checklist]]
-[[2.0-Testing]]
-[[Active-Deletion-of-Small-Objects]]
-[[Configuration-Mapping-Table-between-1.5-and-2.0-[RFC]]]
-[[Garbage-Collection]]
-[[Large-Files]]
-[[Large-file-fsm-checkpointing]]
-[[Large-file-process-responsibilities]]
-[[Logging-Access-Stats]]
-[[Logging-Storage-Stats]]
-[[Making-a-Release]]
-[[Native-API]]
-[[Package-Downloads]]
-[[Querying-Access-Stats]]
-[[Querying-Storage-Stats]]
-[[Release-Verification]]
-[[Replication-Internals]]
-[[Riak-Configuration]]
-[[Ricon-2012-Talk]]
-[[S3cmd-Configuration]]
-[[Using-s3curl]]
-[[ [RFC]-Riak-CS-and-Stanchion-metrics-2.1 ]]
