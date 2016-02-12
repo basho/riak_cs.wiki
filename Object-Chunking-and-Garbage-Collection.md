@@ -1,4 +1,5 @@
 ### Note:
+
 The large file material here should
 be valid for Riak CS 1.0, and the GC
 implementation described is currently
@@ -8,7 +9,7 @@ Riak CS 1.1.
 ## Goals
 
 The simple goal is the support objects
-up to 5GB in size,
+up to 5TB in size,
 with the same API and behavioral characteristics
 as S3. S3 offers eventually consistent access
 to objects, with no concurrency control other
@@ -44,7 +45,7 @@ set on this bucket, so there may be several siblings, each which
 are a collection of manifests. Depending on the operation, a piece
 of code may examine all of the manifests, or only a particular one.
 The erlang record definition for manifests is well commented
-[here](https://github.com/basho/riak_cs/blob/1.0.0/include/riak_moss.hrl#L65-L186).
+[here](https://github.com/basho/riak_cs/blob/2.1.1/include/riak_cs.hrl#L173-L302).
 
 Individual blocks are immutable, as they include the UUID
 as part of their key. They can however, be deleted.
@@ -73,10 +74,9 @@ thus scheduling the file blocks for deletion. The manifest
 stays around for as long as `leeway_seconds`, and
 is pruned lazily.
 
-When two manifests with the same UUID are in conflict
-(because they came from manifest-collection siblings),
-they are resolved with [this code](https://github.com/basho/riak_cs/blob/1.0.0/src/riak_moss_manifest_resolution.erl#L50-L110).
-NOTE/TO-UPDATE: `riak_moss_manifest_resolution.erl` has been changed by the gc147-gc feature branch.
+When two manifests with the same UUID are in conflict (because they
+came from manifest-collection siblings), they are resolved with
+[this code](https://github.com/basho/riak_cs/blob/2.1.1/src/riak_cs_manifest_resolution.erl#L59-L62).
 
 ## Operations
 
@@ -117,7 +117,6 @@ NOTE/TO-UPDATE: `riak_moss_manifest_resolution.erl` has been changed by the gc14
     as `pending_delete`.
     1. "Move" these manifests to the GC bucket
     1. Mark them as `scheduled_delete`
-
 
 ## Multipart Upload Support
 

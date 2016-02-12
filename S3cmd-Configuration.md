@@ -1,8 +1,8 @@
 `s3cmd` uses a configuration file *.s3cfg* which should be located in the user's home directory. Running `s3cmd --configure` launches an interactive tool to generate a configuration. Here are a couple of sample .s3cfg files that can be used to configure `s3cmd` to interact with Riak CS.
 
 ### Sample *.s3cfg* file to interact with Riak CS locally via port 8080
-<pre>
-<code>
+
+```
 [default]
 access_key = 8QON4KC7BMAYYBCEX5J+
 bucket_location = US
@@ -42,8 +42,8 @@ socket_timeout = 300
 urlencoding_mode = normal
 use_https = False
 verbosity = WARNING
-</code>
-</pre>
+signature_v2=True
+```
 
 ### Script to create a Riak CS user account and output an `.s3cfg` file with `access_key` and `secret_key` populated
 
@@ -128,7 +128,8 @@ skip_existing = False
 socket_timeout = 300
 urlencoding_mode = normal
 use_https = False
-verbosity = WARNING"
+verbosity = WARNING
+signature_v2=True"
 
 echo "$CONFIG"
 </pre>

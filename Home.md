@@ -9,19 +9,19 @@ installing, configuring, and using Riak CS are available
 * [[Git Workflow|Git Flow]]
 * [[Making-a-Release]]
 * [[Package-Downloads]]
+* [[Refactoring Guidelines]]
 
 ## Internals
-* [[ [RFC]-Riak-CS-and-Stanchion-metrics-2.1 ]]
 * [[Object Chunking and Garbage Collection]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
-* [[Refactoring Guidelines]]
 * [[Active-Deletion-of-Small-Objects]]
+* [[ [RFC]-Riak-CS-and-Stanchion-metrics-2.1 ]]
 * [[Logging-Access-Stats]], [[Logging-Storage-Stats]]
 * [[Querying-Access-Stats]], [[Querying-Storage-Stats]]
 * [[Native-API]]
 * [[Replication-Internals]]
 
-## Testing
+## Integration Testing
 
 See `riak_test/README.md` in the code tree.
 
