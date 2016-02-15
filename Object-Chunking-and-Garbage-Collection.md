@@ -110,12 +110,20 @@ came from manifest-collection siblings), they are resolved with
     we resolve siblings, and write back with the correct
     vector clock.
 
+* `PUT Copy`: actually a combination of `GET` and `PUT`
+    1. Spawn a PUT fsm and a GET fsm
+    1. Deliver block data fetched from GET fsm, to PUT fsm
+    1. On every block check the socket by reading 0 bytes to detect
+       disconnected clients and to avoid unnecessary copy
+
 * `DELETE`:
     1. Retrieve manifests
     1. Resolve siblings
     1. Select all `active` and `writing`  manifests, and mark them
     as `pending_delete`.
-    1. "Move" these manifests to the GC bucket
+    1. "Move" these manifests to the GC bucket, or delete blocks on
+    the fly if the object size is below `active_delete_threshold`. See
+    [[Active-Deletion-of-Small-Objects]] for details.
     1. Mark them as `scheduled_delete`
 
 There are three types of processes involved in get/put/delete. They're

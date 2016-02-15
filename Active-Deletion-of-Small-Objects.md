@@ -40,3 +40,31 @@ If active block deletion is enabled in replication-enabled cluster,
 ## Operations to compensate in case of blocks leaked
 
 Riak CS has (un)official toolkit to find inconsistent block and manifests. Refer to [documentation](https://github.com/basho/riak_cs/blob/develop/priv/tools/internal/README.md) for usages and further information.
+
+
+## Misc
+
+From `riak_cs_gc.erl`,
+
+```
+                %% We do synchronous delete after it is marked
+                %% pending_delete, to reduce the possibility where
+                %% concurrent requests find active manifest (UUID) and
+                %% go find deleted blocks resulting notfound stuff.
+                %% However, there are still corner cases where
+                %% concurrent requests interleaves between marking
+                %% pending_delete here and deleting blocks, like:
+                %%
+                %% 1. Request A refers to a manifest finding active UUID x
+                %% 2. Request B deletes an object marking active UUID x as pending_delete
+                %% 3. Request B deletes blocks of UUID x according to this synchronous delete -> ok
+                %% 4. Request A refers to blocks pointed by UUID x -> notfound
+                %%
+                %% Manifests with blocks deleted here, have
+                %% `scheduled_delete' state here. They won't be
+                %% collected by garbage collector, as they are not
+                %% stored in GC bucket. Instead they will be collected
+                %% in `riak_cs_manifest_utils:prune/1' invoked via GET
+                %% object, after leeway period has passed.
+                maybe_delete_small_objects(PDManifests0, RcPid, Threshold);
+```
