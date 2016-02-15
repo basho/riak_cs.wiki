@@ -15,7 +15,7 @@ installing, configuring, and using Riak CS are available
 * [[Object Chunking and Garbage Collection]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Active-Deletion-of-Small-Objects]]
-* [[ [RFC]-Riak-CS-and-Stanchion-metrics-2.1 ]]
+* [[Riak-CS-and-Stanchion-metrics]]
 * [[Logging-Access-Stats]], [[Logging-Storage-Stats]]
 * [[Querying-Access-Stats]], [[Querying-Storage-Stats]]
 * [[Native-API]]
@@ -33,6 +33,7 @@ See `riak_test/README.md` in the code tree.
 
 ## Stale
 
+* `[RFC]-Riak-CS-and-Stanchion-metrics-2.1`
 * [[Riak-Configuration]]
 * [[Release-Verification]]
 * [[2.0-Testing]]
