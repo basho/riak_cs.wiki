@@ -13,6 +13,7 @@ installing, configuring, and using Riak CS are available
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
+* [[Buckets-and-Users]]
 * [[Manifest Resolution|Manifest Sibling Resolution]]
 * [[Active-Deletion-of-Small-Objects]]
 * [[Riak-CS-and-Stanchion-metrics]]

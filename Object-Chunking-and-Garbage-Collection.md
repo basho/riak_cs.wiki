@@ -316,64 +316,74 @@ garbage collection process is concluded and a response is return to the
 user who issued the request.
 
 ### Garbage Collection Daemon
+
 The asynchronous portion of the garbage collection process is
-orchestrated by the garbage collection daemon that wakes up at
-specific intervals and checks the `riak-cs-gc` bucket for any
-scheduled entries that are eligible for reaping. The daemon enters a
-*working* state and begins to delete the object blocks associated with
-the eligible keys and continues until all keys have been
-processed. The duration of this *working* state varies depending on
-the number of keys involved and the size of the objects they
-represent. The daemon checks for messages after processing each object
-so that the work interval may be manually interrupted if needed.
+orchestrated by the garbage collection daemon ( `riak_cs_gc_manager` )
+that wakes up at specific intervals and spawns a batch process (
+`riak_cs_gc_batch` ) process that has multiple workers underneath. It
+checks the `riak-cs-gc` bucket for any scheduled entries that are
+eligible for reaping, and assigns keys to each worker. Whan a worker
+gets GC bucket keys assigned by batch process, it processes block
+deletion and manifest reaping.
 
-Deletion eligibility is determined using the key values in
-the `riak-cs-gc` bucket which are time values. If the current time
-according to the daemon is later than the time represented by a key
-plus the leeway interval (`gc_seconds_per_slice` * `num_leeway_slices`
-seconds), the blocks for the object manifest stored at that key are
-eligible for deletion and the daemon attempts to delete them.
 
-The daemon gathers the eligible keys for deletion by performing a
+```
+ +----------+            +--------+
+ |gc_manager+--(spawn)-->|gc_batch| ..(fetch keys by 2i query)
+ +----------+            +---+----+
+       \                /    |  +-----------+
+        <-report finish/     +--+ gc_worker | ..(process keys assiend by batch)
+                             |  +-----------+
+                             |  +-----------+
+                             +--+ gc_worker |
+                             |  +-----------+
+                             .....
+                             |  +-----------+
+                             +--+ gc_worker |
+                                +-----------+
+```
+
+
+The  enters a *running* state and begins to delete the object
+blocks associated with the eligible keys and continues until all keys
+have been processed. The duration of this *running* state varies
+depending on the number of keys involved and the size of the objects
+they represent. The daemon checks for messages after processing each
+object so that the work interval may be manually interrupted if
+needed.
+
+Deletion eligibility is determined using the key values in the
+`riak-cs-gc` bucket which are time values. If the current time minus
+leeway period according to the daemon is later than the time
+represented by a key, the blocks for the object manifest stored at
+that key are eligible for deletion and the daemon attempts to delete
+them.
+
+The batch gathers the eligible keys for deletion by performing a
 secondary index range query on the `$key` index with a lower bound of
-time *0* and an upper bound of the current time. This allows the
-daemon to collect all the keys that are eligible for deletion and have
-some way of accounting for clock skew.
+time *0* and an upper bound of the current time minus leeway
+period. This allows the batch to collect all the keys that are
+eligible for deletion and have some way of accounting for clock skew.
 
 Once the object blocks represented by a key in the `riak-cs-gc` bucket
 have all been deleted, the key is deleted from the `riak-cs-gc` bucket.
 
-### Controlling the GC Daemon
-The garbage collection daemon may be queried and manipulated using the
-`riak-cs-gc` script. The script is installed to the `sbin` directory
-along with the primary `riak-cs` script. The available commands that can
-be used with the `riak-cs-gc` script are listed below. Running the script
-with no command provided displays a list of the available commands.
-
-* **batch** - Manually start garbage collection for a batch of
-    eligible objects
-* **status** - Get the current status of the garbage collection
-    daemon. The output is dependent on the current state of the
-    daemon.
-* **pause** - Pause the current batch of object garbage collection. It
-    has no effect if there is no active batch.
-* **resume** - Resume a paused garbage collection batch. It has no
-    effect if there is no previously paused batch.
-
 ### Manifest Updates
+
 Manifest versions are retrieved and updated by the
-`riak_moss_manifest_fsm` module with very few exceptions. This module
+`riak_cs_manifest_fsm` module with very few exceptions. This module
 encapsulates the logic needed to retrieve the manifests, resolve any
 conflicts due to siblings, and write updated manifest versions back to
 Riak.
 
 ### Object Block Reaping
+
 The actual deletion of the blocks of an object is managed by the
 `riak_cs_delete_fsm` module. It starts up a number of delete workers
 (based on the configured delete concurrency) and passes off object
 block information to those workers who in turn carry out the actual
 delete operation for that block. The delete workers are instances of
-the `riak_moss_block_server` module.
+the `riak_cs_block_server` module.
 
 Once a worker deletes a block it notifies the delete fsm and waits for
 notification about another block to delete.  Once all blocks of an
@@ -385,6 +395,7 @@ of this final step is to avoid the cost of scanning through empty
 manifest keys that could linger indefinitely.
 
 ### Trade-offs
+
 1. An **slow** reader may have blocks GC'd as it is reading an
 object if the read exceeds the leeway interval.
 1. There is some reliance on system clocks and this could lead to object
@@ -394,13 +405,3 @@ dictates due to clock skew.
 `leeway_seconds` could cause a manifest to "come back to life"
 and appear active, it would then continually serve requests whose
 blocks could not be found.
-
-### Configuration
-The GC implementation gives the deployer two knobs to tune things
-like *slow*, used previously:
-
-1. `leeway_seconds`
-1. `gc_interval`
-1. `gc_retry_interval`
-
-They are commented [here](https://github.com/basho/riak_cs/blob/gh147-gc/include/riak_moss.hrl#L308).
