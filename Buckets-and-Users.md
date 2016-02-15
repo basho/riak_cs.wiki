@@ -51,3 +51,6 @@ Nothing special afaik
 ## ACLs and Policies
 
 Bucket object (`r_o`) is updated via Stanchion.
+
+* [Access Control Lists](http://docs.basho.com/riakcs/latest/cookbooks/Access-Control-Lists/)
+* [Bucket Policy example](http://docs.basho.com/riakcs/latest/references/apis/storage/s3/RiakCS-PUT-Bucket-policy/)
