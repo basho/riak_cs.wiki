@@ -182,7 +182,37 @@ The blocks gen_server is a simple wrapper around `riakc_pb_socket`
 that has knowledge of how to reply to the coordinator FSM and how to
 turn block identifiers into Riak BKeys. This may be multiple processes
 to fetch blocks concurrenlty (configured by
-`(fetch|put|delete)_concurrency`).
+`(fetch|put|delete)_concurrency`). The fallback logic and error
+handling are compilicated, regarding quorum, replication fallback and
+timeouts; this subsection try to demonstrate it.
+
+**GET blocks**: As blocks are all write-once (as well as delete-once)
+  and immutable, there is few need to perform `n=all` on get
+  request. In most normal cases without failure the factor of N is
+  just unnecessary load to network throughput in a large object
+  storage use case. Thus CS fetches blocks with `n=one` get option,
+  with sloppy quorum disabled. It first tries `n=one` local get, if it
+  fails in `notfound`, then it second tries to fetch with
+  `n=all`. Even it does not work then it tries to perform `proxy_get`
+  if it is enterprise edition. There are several retry logic, but this
+  is repeated for all blocks in an object. Sibling resolutions are
+  nasty, see `riak_cs_block_server:resolve_block_object/2`. After
+  sibling resolution the fetched block is delivered to GET fsm.
+
+**PUT blocks**: Blocks are put to Riak with `n=all, pr=1` to keep it
+  visible from reads.
+
+**DELETE blocks**: This might be performed by GC-spawned delete fsm,
+  or put fsm where `active_delete_threshold` is enabled. To prevent
+  block leak (block leak is an inconsistent state where no reference
+  from any manifest to the block is lost), HEAD operation to know the
+  vector clock is performed with `n=all, pr=quorum`. If nothing is
+  found there it is treated as deleted. First trial to delete is with
+  `n=all, pr=all, pw=all`. If it fails second trial is with `n=all`
+  and all other options are default of Riak. Operators must be sure
+  that few handoffs are running or waiting (the actual number depends
+  upon N), to prevent such block leaks.
+
 
 ## Multipart Upload Support
 

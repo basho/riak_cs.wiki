@@ -20,7 +20,6 @@ installing, configuring, and using Riak CS are available
 * [[Logging-Access-Stats]], [[Logging-Storage-Stats]]
 * [[Querying-Access-Stats]], [[Querying-Storage-Stats]]
 * [[Native-API]]
-* [[Replication-Internals]]
 
 ## Integration Testing
 
