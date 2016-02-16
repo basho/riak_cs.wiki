@@ -34,6 +34,7 @@ See `riak_test/README.md` in the code tree.
 
 ## Stale
 
+* [Stanchion README](https://github.com/basho/stanchion/blob/develop/README.org)
 * `[RFC]-Riak-CS-and-Stanchion-metrics-2.1`
 * [[Riak-Configuration]]
 * [[Release-Verification]]
