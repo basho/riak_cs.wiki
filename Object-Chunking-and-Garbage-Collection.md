@@ -126,6 +126,21 @@ came from manifest-collection siblings), they are resolved with
     [[Active-Deletion-of-Small-Objects]] for details.
     1. Mark them as `scheduled_delete`
 
+Note: at any of these paths, before retrieving manifests there is a phase of
+
+1. Authentication. Fetching user in `moss.users` whose key defined in
+   `Authorization` header in HTTP request.
+1. Owner identification. Fetching bucket record in `moss.buckets` from
+   bucket name, which has owner's access key in its contents. Fetching
+   owner's record at `moss.users` if it is not same as the accessing
+   user.
+1. Authorization. Extracting ACLs and Policies defined in bucket
+   record metadata and evaluating all of them with accessor, owner and
+   other information.
+
+After all of these passed, get/put/delete code may run and otherwise
+the whole request fails.
+
 There are three types of processes involved in get/put/delete. They're
 responsibilities are detailed below.
 
