@@ -25,7 +25,7 @@ Sibling resolution of user record is implemented in
 
 Buckets are represented as
 [a record](https://github.com/basho/riak_cs/blob/develop/include/riak_cs.hrl#L67-L74)
-in user record. It also has an entry in `moss.buckets` bucket with a
+in user record. It also has another entry in `moss.buckets` bucket with a
 key represented by bucket name.　Note that
 [bucket ACLs](http://docs.basho.com/riakcs/latest/cookbooks/Access-Control-Lists/)
 and
