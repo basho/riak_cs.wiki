@@ -46,23 +46,5 @@ is for managing users such as create, disable/enable and update meta
 information. Internals are partially described in [[Buckets-and-Users]].
 
 [[Native-API]] is a document to describe the URL rewrite of S3 API to
-webmachine-defined resources. As described in
-[CS#1040](https://github.com/basho/riak_cs/pull/1040), especially
-object name rewrite involves double URL encoding.
-
-```
-quote state     RAW    escaped(1)  escaped(2)    example
-
-                 *                               'baz/foo bar'        'baz/foo+bar'
-client app       +--------+
-                          |
-HTTP wire                 |                      'baz/foo%20bar'      'baz/foo%2Bbar'
-                          |
-webmachine                |
-rewrite                   +------------+
-                                       |         'baz%2Ffoo%2520bar'  'baz%2Ffoo%252Bbar'
-extract_key      +---------------------+
-                 |
-                 v
-                 *                               'baz/foo bar'        'baz/foo+bar'
-```
+webmachine resource definition. To read through the put/get/delete
+paths, `riak_cs_web.erl` would be a good start.
