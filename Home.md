@@ -10,6 +10,7 @@ installing, configuring, and using Riak CS are available
 * [[Making-a-Release]]
 * [[Package-Downloads]]
 * [[Refactoring Guidelines]]
+* [[Architecture Overview]]
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
