@@ -46,9 +46,24 @@ is for managing users such as create, disable/enable and update meta
 information. Internals are partially described in [[Buckets-and-Users]].
 
 As an HTTP web service, Riak CS uses Webmachine. To learn Webmachine,
-[its wiki pages](https://github.com/basho/webmachine/wiki) is a good
-guidance to start with. S3 APIs are mapped to internal [[Native-API]]
-with rewrite rules. Each native API implementation is in
-`riak_cs_wm_*.erl` code, where we don't have further documentation.
+[its wiki pages](https://github.com/basho/webmachine/wiki) are very
+good guidance to start with. S3 APIs are mapped to internal
+[[Native-API]] with rewrite rules. Each native API implementation is
+in `riak_cs_wm_*.erl` code, where we don't have further documentation.
 To read through the put/get/delete paths, `riak_cs_web.erl` would be a
 good start, because it describes native API URL routing.
+
+Other internal services in supervision tree, are listed here:
+
+* `riak_cs_access_archiver_manager` - access archiver periodically
+  flushed local access stats to Riak.
+* `riak_cs_storage_d` - storage daemon invokes storage calculation job
+  according to configuration. Storage calculation job is just a series
+  of MapReduce requests to Riak, for *all* CS buckets (manifest
+  buckets as Riak), all users.
+* `riak_cs_gc_manager` - GC manager periodically checks GC schedule,
+  or accepts manual operation through `riak-cs-admin gc` to spawn and
+  to control `riak_cs_gc_batch`.
+* `riak_cs_quota_sup` supervises state managers of
+  [quota system](https://github.com/basho/riak_cs/blob/2.1/src/riak_cs_quota.erl#L21-L64).
+* and Multibag supervisor.
