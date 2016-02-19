@@ -45,6 +45,10 @@ usage. For their internals, see [[Logging-Access-Stats]],
 is for managing users such as create, disable/enable and update meta
 information. Internals are partially described in [[Buckets-and-Users]].
 
-[[Native-API]] is a document to describe the URL rewrite of S3 API to
-webmachine resource definition. To read through the put/get/delete
-paths, `riak_cs_web.erl` would be a good start.
+As an HTTP web service, Riak CS uses Webmachine. To learn Webmachine,
+[its wiki pages](https://github.com/basho/webmachine/wiki) is a good
+guidance to start with. S3 APIs are mapped to internal [[Native-API]]
+with rewrite rules. Each native API implementation is in
+`riak_cs_wm_*.erl` code, where we don't have further documentation.
+To read through the put/get/delete paths, `riak_cs_web.erl` would be a
+good start, because it describes native API URL routing.
