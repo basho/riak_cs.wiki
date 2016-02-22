@@ -11,6 +11,7 @@ installing, configuring, and using Riak CS are available
 * [[Package-Downloads]]
 * [[Refactoring Guidelines]]
 * [[Architecture Overview]]
+* [Quickstarting Development](https://github.com/basho/riak_cs/wiki/QuickStart)
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
