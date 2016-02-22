@@ -14,10 +14,17 @@ $ cd cs-2.1
 $ git clone git://github.com/basho/riak_ee -b 2.1
 $ git clone git://github.com/basho/stanchion -b 2.1
 $ git clone git://github.com/basho/riak_cs -b 2.1
+$ export RIAK_CS_EE_DEPS=true
 $ make -C riak_ee stage
 $ make -C stanchion stage
 $ make -C riak_cs stage
 ```
+
+`make stagedevrel` is also available. Instead you'll get 8-node dev
+cluster build.
+
+For non-Basho people: use `git://github.com/basho/riak` instead, and
+don't set `RIAK_CS_EE_DEPS`.
 
 ## Configure
 
@@ -54,3 +61,10 @@ $ riak_cs/rel/riak_cs attach
 Then you'll get a new account with its key "admin-key" and secret
 "admin-secret". Set up you clients like s3cmd [[S3cmd-Configuration]]
 or s3curl [[Using-s3curl]].
+
+
+## Running tests
+
+For unit tests use `make test`. For other small verifications, use
+`make xref dialyzer`. Integration tests are a bit complicated. See
+`riak_test/README.md` in the code tree to know how to run it.

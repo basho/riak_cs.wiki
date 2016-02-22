@@ -23,10 +23,6 @@ installing, configuring, and using Riak CS are available
 * [[Querying-Access-Stats]], [[Querying-Storage-Stats]]
 * [[Native-API]]
 
-## Integration Testing
-
-See `riak_test/README.md` in the code tree.
-
 ## Misc
 
 * [[S3cmd-Configuration]]
