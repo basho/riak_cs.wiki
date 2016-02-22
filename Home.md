@@ -1,5 +1,8 @@
 Welcome to the Riak CS wiki!
 
+* [[Architecture Overview]]
+* [Quickstarting Development](https://github.com/basho/riak_cs/wiki/QuickStart)
+
 This wiki contains information about the workflow and processes used
 for Riak CS development. Package downloads and documentation about
 installing, configuring, and using Riak CS are available
@@ -10,8 +13,6 @@ installing, configuring, and using Riak CS are available
 * [[Making-a-Release]]
 * [[Package-Downloads]]
 * [[Refactoring Guidelines]]
-* [[Architecture Overview]]
-* [Quickstarting Development](https://github.com/basho/riak_cs/wiki/QuickStart)
 
 ## Internals
 * [[Object Chunking and Garbage Collection]]
