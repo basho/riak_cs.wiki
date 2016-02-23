@@ -51,6 +51,8 @@ $ stanchion/rel/stanchion/bin/stanchion start
 $ riak_cs/rel/riak_cs/bin/riak_cs start
 ```
 
+Make sure local port 8080 is open by running `nc localhost 8080` or `curl http://localhost:8080`, and TCP connection is accepted. [The cURL command must return HTTP error](https://github.com/basho/riak_cs/issues/394).
+
 ## Create first admin user
 
 ```
