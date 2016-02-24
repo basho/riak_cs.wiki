@@ -11,9 +11,9 @@ boosts quality because Riak CS includes several QuickCheck tests.
 ```sh
 $ mkdir cs-2.1
 $ cd cs-2.1
-$ git clone git://github.com/basho/riak_ee -b 2.1
-$ git clone git://github.com/basho/stanchion -b 2.1
-$ git clone git://github.com/basho/riak_cs -b 2.1
+$ git clone git://github.com/basho/riak_ee.git -b 2.1
+$ git clone git://github.com/basho/stanchion.git -b 2.1
+$ git clone git://github.com/basho/riak_cs.git -b 2.1
 $ export RIAK_CS_EE_DEPS=true
 $ make -C riak_ee stage
 $ make -C stanchion stage
@@ -37,9 +37,9 @@ $ echo "buckets.default.merge_strategy = 2" >> riak_ee/rel/riak/etc/riak.conf
 If you use MapReduce in Riak (e.g. storage calcualtion), tell Riak CS
 beam path to Riak, in `advanced.config`.
 
-```erlang
+```Erlang
 {riak_kv, [
-  {add_paths, ["/your/abs/path/to/riak_cs/rel/riak_cs/ebin"]}
+  {add_paths, ["/your/abs/path/to/riak_cs/rel/riak-cs/ebin"]}
 ]},
 ```
 
@@ -48,7 +48,7 @@ beam path to Riak, in `advanced.config`.
 ```sh
 $ riak_ee/rel/riak/bin/riak start
 $ stanchion/rel/stanchion/bin/stanchion start
-$ riak_cs/rel/riak_cs/bin/riak_cs start
+$ riak_cs/rel/riak-cs/bin/riak-cs start
 ```
 
 Make sure local port 8080 is open by running `nc localhost 8080` or `curl http://localhost:8080`, and TCP connection is accepted. [The cURL command must return HTTP error](https://github.com/basho/riak_cs/issues/394).
@@ -56,7 +56,7 @@ Make sure local port 8080 is open by running `nc localhost 8080` or `curl http:/
 ## Create first admin user
 
 ```
-$ riak_cs/rel/riak_cs attach
+$ riak_cs/rel/riak-cs/bin/riak-cs attach
 > riak_cs_user:create_user("admin", "admin@example.com", "admin-key", "admin-secret").
 ```
 
