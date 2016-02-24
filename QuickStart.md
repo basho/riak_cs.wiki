@@ -30,6 +30,7 @@ don't set `RIAK_CS_EE_DEPS`.
 
 ```sh
 $ sed -i.back 's/storage_backend = bitcask/storage_backend = prefix_multi/' riak_ee/rel/riak/etc/riak.conf
+$ sed -i.back 's/## cs_version = 20000/cs_version = 20000/' riak_ee/rel/riak/etc/riak.conf
 $ echo "buckets.default.allow_mult = true" >> riak_ee/rel/riak/etc/riak.conf
 $ echo "buckets.default.merge_strategy = 2" >> riak_ee/rel/riak/etc/riak.conf
 ```
