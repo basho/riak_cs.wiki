@@ -11,7 +11,7 @@ boosts quality because Riak CS includes several QuickCheck tests.
 ```sh
 $ mkdir cs-2.1
 $ cd cs-2.1
-$ git clone git://github.com/basho/riak_ee.git -b 2.1
+$ git clone git@github.com:/basho/riak_ee.git -b 2.1 # private repo, not served by git:// protocol
 $ git clone git://github.com/basho/stanchion.git -b 2.1
 $ git clone git://github.com/basho/riak_cs.git -b 2.1
 $ export RIAK_CS_EE_DEPS=true
