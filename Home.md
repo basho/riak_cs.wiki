@@ -38,7 +38,7 @@ installing, configuring, and using Riak CS are available
 * [[Release-Verification]]
 * [[2.0-Testing]]
 * [[1.0-Testing-Checklist]]
-* [[Configuration-Mapping-Table-between-1.5-and-2.0]]
+* [Configuration-Mapping-Table-between-1.5-and-2.0](https://github.com/basho/riak_cs/blob/2.0.0pre1/RELEASE-NOTES.md#configuration-mapping-table-between-15-and-20)
 * [[Large-Files]], [[Large-file-fsm-checkpointing]], [[Large-file-process-responsibilities]], [[Garbage-Collection]]
 * [[EC2 Performance Testing Quickstart]]
 * [[1.4 Testing]]: most of tests written here is included in automated
