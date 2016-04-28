@@ -120,7 +120,7 @@ s3curl.pl --id admin --post --contentType application/json -- -s -v -x localhost
 s3curl.pl --id admin -- -s -v -x localhost:8080 http://usage.s3.amazonaws.com/NQR5J_9GICYRLWEBIYUO
 ```
 
-### get access statistics  [docs](http://docs.basho.com/riakcs/latest/cookbooks/Querying-Access-Statistics/)
+### get access statistics  [docs](http://docs.basho.com/riak/cs/latest/cookbooks/querying-access-statistics/)
 
 ```javascript
 % s3curl.pl --id admin -- -s -x localhost:8080 http://riak-cs.s3.amazonaws.com/usage/NQR5J_9GICYRLWEBIYUO/aj/20121023T000000Z/20121024T160000Z | underscore print --color
@@ -211,7 +211,7 @@ s3curl.pl --id admin -- -s -v -x localhost:8080 http://usage.s3.amazonaws.com/NQ
 }
 ```
 
-### get storage statistics [docs](http://docs.basho.com/riakcs/latest/cookbooks/Querying-Storage-Statistics/)
+### get storage statistics [docs](http://docs.basho.com/riak/cs/latest/cookbooks/querying-storage-statistics/)
 
 ```javascript
 % s3curl.pl --id admin -- -s -x localhost:8080 http://riak-cs.s3.amazonaws.com/usage/NQR5J_9GICYRLWEBIYUO/bj/20121023T000000Z/20121024T160000Z | underscore print --color
