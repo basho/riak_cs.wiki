@@ -27,7 +27,7 @@ keys that needs strong consistency (CS buckets) in Riak KV.
 covers all supported API functionalities and good start point to learn
 how it can be used. To know what's behind Object-level operations,
 [[Object Chunking and Garbage Collection]] is the best document. To
-know what's behind Bukcet-level operations, [[Buckets-and-Users]]
+know what's behind Bucket-level operations, [[Buckets-and-Users]]
 might be the best document.
 
 There are also administrative APIs that are not in S3.
